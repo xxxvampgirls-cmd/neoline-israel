@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-11-29T10:53:26Z",
+  "updated": "2026-11-29T19:30:37Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-11-29T01:34:41Z",
+  "searchUpdated": "2026-11-29T19:30:37Z",
   "sources": [
     {
       "id": "news13",
@@ -34,17 +34,31 @@
   ],
   "items": [
     {
-      "id": "eYjoqXefO2I",
-      "title": "ניצל ברגע האחרון: ניסה להספיק לרכבת שלו וכמעט נדרס ע\"י רכבת אחרת",
-      "date": "2026-11-28T17:55:11Z",
+      "id": "tWjCM1v1FTc",
+      "title": "5 פעוטות אותרו ברחוב ברמלה: \"יצאו מהגן ומסתובבים בכביש, אני בשוק\"",
+      "date": "2026-11-29T12:17:33Z",
       "source": "ynet",
       "publisher": "ynet",
+      "category": "reports",
+      "url": "https://www.youtube.com/watch?v=tWjCM1v1FTc",
+      "tags": [
+        "reports"
+      ],
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
+    {
+      "id": "eYjoqXefO2I",
+      "title": "ניצל ברגע האחרון: ניסה להספיק לרכבת שלו וכמעט נדרס ע\"י רכבת אחרת",
+      "source": "ynet",
+      "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "accidents",
-      "url": "https://www.youtube.com/watch?v=eYjoqXefO2I",
       "tags": [
         "accidents"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-11-28T17:55:11Z",
+      "url": "https://www.youtube.com/watch?v=eYjoqXefO2I"
     },
     {
       "id": "Ykn109j_K9s",
