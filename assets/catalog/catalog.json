@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://neoline.ru/shop/",
-  "updated": "2026-11-23T14:45:04.822494+00:00",
+  "updated": "2026-11-30T15:34:51.557424+00:00",
   "products": [
     {
       "id": 133214697389,
@@ -2040,15 +2040,19 @@
           "value": "Корея"
         },
         {
+          "label": "Международная база радаров для Spectrum",
+          "value": "Ссылка"
+        },
+        {
           "label": "Мобильное приложение Neoline Connect v.1.5.3 (Android)",
           "value": "Скачать"
         },
         {
-          "label": "Прошивка DVR 15 для Spectrum от 19.11.26",
+          "label": "Прошивка RD 6 для Spectrum от 19.11.26",
           "value": "Скачать"
         },
         {
-          "label": "Прошивка RD 6 для Spectrum от 19.11.26",
+          "label": "Прошивка DVR 15 для Spectrum от 19.11.26",
           "value": "Скачать"
         },
         {
@@ -2805,6 +2809,10 @@
         {
           "label": "Инструкция по обновлению X-COP 6200s EXD2.5 Wi-Fi",
           "value": "Скачать"
+        },
+        {
+          "label": "Режим работы техподдержки",
+          "value": "пн-пт с 9.00 до 17.30 по МСК."
         }
       ],
       "source": "https://neoline.ru/shop/radar-detektor-neoline-x-cop-6200s-wi-fi/",
