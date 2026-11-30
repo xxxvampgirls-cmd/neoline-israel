@@ -1,5 +1,5 @@
 {
-  "attempted": "2026-11-29T22:44:58.370645Z",
+  "attempted": "2026-11-30T03:47:36.929201Z",
   "feeds": {
     "Walla · Авто": 30,
     "Walla · Безопасность": 30,
@@ -28,14 +28,14 @@
     "Полиция Израиля · Telegram": 0,
     "Ихуд Ацала · Telegram": 102,
     "Алексей Железнов · Telegram": 1,
-    "NEWSru.co.il · Telegram": 5,
+    "NEWSru.co.il · Telegram": 4,
     "Минтранс Израиля · Telegram": 0,
     "Calcalist · Telegram": 0,
     "Маген Давид Адом · ДТП · Telegram": 70
   },
   "facebook": {},
   "facebookState": "not_configured",
-  "new": 92,
+  "new": 88,
   "retained": 300,
   "discardedGoogleLinks": 0,
   "errors": {
