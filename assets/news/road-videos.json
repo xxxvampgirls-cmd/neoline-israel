@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-11-29T19:30:37Z",
+  "updated": "2026-11-30T01:36:15Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-11-29T19:30:37Z",
@@ -63,15 +63,16 @@
     {
       "id": "Ykn109j_K9s",
       "title": "בלב לונדון: מאות מפגינים פרו-פלסטינים חסמו כבישים בזמן הבלאק פריידי ופרצו לכלבו יוקרתי (דב גיל-הר)",
-      "date": "2026-11-28T07:18:21Z",
       "source": "kan11",
       "publisher": "כאן חדשות",
+      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg",
+      "localVerified": false,
       "category": "reports",
-      "url": "https://www.youtube.com/watch?v=Ykn109j_K9s",
       "tags": [
         "reports"
       ],
-      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg"
+      "date": "2026-11-28T07:18:21Z",
+      "url": "https://www.youtube.com/watch?v=Ykn109j_K9s"
     },
     {
       "id": "hOUzkcf9w5c",
