@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-11-30T12:08:35Z",
+  "updated": "2026-12-01T02:59:56Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-11-30T12:08:35Z",
+  "searchUpdated": "2026-12-01T02:59:56Z",
   "sources": [
     {
       "id": "news13",
@@ -34,6 +34,19 @@
   ],
   "items": [
     {
+      "id": "c7QBW8BMnCs",
+      "title": "רחפן מתעד עבירות בכביש 31",
+      "date": "2026-11-30T13:37:21Z",
+      "source": "police",
+      "publisher": "משטרת ישראל",
+      "category": "police",
+      "url": "https://www.youtube.com/watch?v=c7QBW8BMnCs",
+      "tags": [
+        "police"
+      ],
+      "channelId": "UCrwyHUb4iIrpknhP6MTvnww"
+    },
+    {
       "id": "KnoT4VaI_QE",
       "title": "677 חיות בר, כולל עכבישים ועקרבים  נתפסו במזוודותיהם של  תיירים בדרכם לסין",
       "date": "2026-11-30T10:16:25Z",
@@ -49,15 +62,16 @@
     {
       "id": "tWjCM1v1FTc",
       "title": "5 פעוטות אותרו ברחוב ברמלה: \"יצאו מהגן ומסתובבים בכביש, אני בשוק\"",
-      "date": "2026-11-29T12:17:33Z",
       "source": "ynet",
       "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "reports",
-      "url": "https://www.youtube.com/watch?v=tWjCM1v1FTc",
       "tags": [
         "reports"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-11-29T12:17:33Z",
+      "url": "https://www.youtube.com/watch?v=tWjCM1v1FTc"
     },
     {
       "id": "eYjoqXefO2I",
