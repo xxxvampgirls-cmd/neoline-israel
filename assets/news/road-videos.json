@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-01T21:52:05Z",
+  "updated": "2026-12-02T17:46:53Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-01T21:52:05Z",
+  "searchUpdated": "2026-12-02T17:46:53Z",
   "sources": [
     {
       "id": "news13",
@@ -33,6 +33,19 @@
     }
   ],
   "items": [
+    {
+      "id": "UzcuEz1cqIg",
+      "title": "תאונה חריגה בנצרת: נהגת התנגשה ביותר מעשר מכוניות ונפצעה בינוני",
+      "date": "2026-12-02T10:30:53Z",
+      "source": "ynet",
+      "publisher": "ynet",
+      "category": "accidents",
+      "url": "https://www.youtube.com/watch?v=UzcuEz1cqIg",
+      "tags": [
+        "accidents"
+      ],
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
     {
       "id": "ItNuJJEB3Vs",
       "title": "חצה רמזורים אדומים, נסע נגד התנועה ונתפס",
