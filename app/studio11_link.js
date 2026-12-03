@@ -19,13 +19,13 @@
  function open(force=false){
   const box=$id('fvBridgeToken');let t=box?.value.trim()||'';
   if(!/^[\w-]{24,120}$/.test(t)){try{t=sessionStorage.getItem('pd11-bridge-session')||''}catch{}}
-  if(!/^[\w-]{24,120}$/.test(t)){failure('Нет токена локального моста. Закройте окно PromptDock, запустите EXE из папки 12.0.1. Если не помогло — откройте launcher.log.');return}
+  if(!/^[\w-]{24,120}$/.test(t)){failure('Нет токена локального моста. Закройте окно PromptDock, запустите EXE из папки 12.0.2. Если не помогло — откройте launcher.log.');return}
   if(box)box.value=t;
   if(frame&&!force&&tokenUsed===t){send('pd11-host-state',{active:true,theme:theme()});return}
   if(frame&&ready&&force&&!confirm('Переподключение закроет текущую 3D-сцену. Продолжить?'))return;
   if(frame)frame.remove();clearTimeout(timer);ready=false;tokenUsed=t;help.hidden=false;retry.hidden=true;message.textContent='Подключение 3D Studio…';
   frame=document.createElement('iframe');frame.id='pd11Frame';frame.title='Встроенная 3D Studio';frame.referrerPolicy='no-referrer';frame.allow='clipboard-write; fullscreen';frame.setAttribute('allowfullscreen','');frame.src=BASE+'/3d/embed/#'+encodeURIComponent(t);panel.append(frame);
-  timer=setTimeout(()=>{if(!ready)failure('Не удалось подключить 3D Studio. Проверьте launcher.log и убедитесь, что запущен мост 12.0.1.')},12000);
+  timer=setTimeout(()=>{if(!ready)failure('Не удалось подключить 3D Studio. Проверьте launcher.log и убедитесь, что запущен мост 12.0.2.')},12000);
  }
  const prev=setView;setView=function(v){prev(v);panel.hidden=v!==VIEW;if(v===VIEW){resize();open()}else send('pd11-host-state',{active:false,theme:theme()});};
  new MutationObserver(()=>send('pd11-host-state',{active:!panel.hidden,theme:theme()})).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
