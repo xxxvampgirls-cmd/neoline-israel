@@ -1,0 +1,54 @@
+name: PromptDock Cinema 12 release
+on:
+  push:
+    branches: [promptdock-cinema12]
+    paths:
+      - 'PromptDock_12.0.1_Windows.zip'
+      - 'app/studio-edition.json'
+      - 'app/updater82.py'
+permissions:
+  contents: write
+concurrency:
+  group: promptdock-cinema12-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/promptdock-cinema12'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bootstrap verified program package
+        run: |
+          set -euo pipefail
+          package=PromptDock_12.0.1_Windows.zip
+          if [ -f "$package" ]; then
+            echo "492f916441aeb40a1c57a371cb20b6c7689e8c4f45cbe836ffaa4f700ec4fcd0  $package" | sha256sum -c -
+            test ! -e app/studio-edition.json
+            python -m zipfile -e "$package" app
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add app
+            git rm "$package"
+            git commit -m "Bootstrap verified Cinema 12 application sources"
+            git push origin HEAD:refs/heads/promptdock-cinema12
+          fi
+      - name: Validate and publish Cinema edition
+        working-directory: app
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python -c 'import json, updater82 as u; m=json.load(open("studio-edition.json")); assert m["edition"]==u.EDITION=="promptdock-cinema12"; assert m["version"]==u.VERSION; u.version(u.VERSION)'
+          version=$(python -c 'import updater82; print(updater82.VERSION)')
+          tag="promptdock-cinema12-v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Already published; bump version for a new release."
+            exit 0
+          fi
+          python publish82.py "$RUNNER_TEMP/promptdock-release"
+          python -c 'import tempfile,pathlib,os,updater82 as u; p=pathlib.Path(os.environ["RUNNER_TEMP"])/"promptdock-release"/f"PromptDock_{u.VERSION}_Windows.zip"; t=tempfile.TemporaryDirectory(); u.extract(p,pathlib.Path(t.name))'
+          gh release create "$tag" "$RUNNER_TEMP/promptdock-release/PromptDock_${version}_Windows.zip" "$RUNNER_TEMP/promptdock-release/promptdock-update.json" --target "$(git rev-parse HEAD)" --title "PromptDock Cinema $version" --notes "Cinema 12 isolated preview. Reference preview correction and preservation of existing user data." --prerelease
