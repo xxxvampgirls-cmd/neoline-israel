@@ -466,7 +466,7 @@ if __name__=='__main__':
             session.parent.mkdir(parents=True,exist_ok=True)
             with os.fdopen(os.open(session,os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600),'w',encoding='ascii') as f:f.write(TOKEN)
         except OSError:session=None
-    print('\nPromptDock local FreeVideo bridge / 12.0.1 Standalone',flush=True)
+    print('\nPromptDock local FreeVideo bridge / 12.0.2 Standalone',flush=True)
     print('Local address: http://127.0.0.1:8796',flush=True)
     print('Copy this one-time token into the FreeVideo tab. Do not share it:',flush=True)
     if not BOOT: print(TOKEN,flush=True)
