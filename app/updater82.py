@@ -1,9 +1,9 @@
 """Opt-in PromptDock updater. Public GitHub Releases, no credentials or user data sent."""
-import hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.request, zipfile
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.request, zipfile, traceback
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit, quote
 ROOT=Path(__file__).resolve().parent
-VERSION='12.0.1'
+VERSION='12.0.2'
 EDITION='promptdock-cinema12'
 TAG_PREFIX='promptdock-cinema12-v'
 MAX_ZIP=150*1024*1024
@@ -103,12 +103,20 @@ def stage(info):
         n,h=fetch(info['url'],info['size'],archive)
         if n!=info['size'] or h!=info['sha256']:raise ValueError('SHA-256 or size mismatch. Nothing installed.')
         names=extract(archive,dest)
+        if json.loads((dest/'studio-edition.json').read_text(encoding='utf-8')).get('version')!=info['version']:raise ValueError('Package version differs from manifest')
         archive.unlink();return folder,names
     except Exception:shutil.rmtree(folder,ignore_errors=True);raise
 def replace_file(src,dst):
     dst.parent.mkdir(parents=True,exist_ok=True)
     fd,tmp=tempfile.mkstemp(prefix='.pd-',dir=dst.parent);os.close(fd)
-    try:shutil.copy2(src,tmp);os.replace(tmp,dst)
+    try:
+        shutil.copy2(src,tmp)
+        deadline=time.monotonic()+15
+        while True:
+            try:os.replace(tmp,dst);break
+            except OSError as e:
+                if os.name!='nt' or getattr(e,'winerror',None) not in (5,32,33) or time.monotonic()>=deadline:raise
+                time.sleep(.5)
     finally:
         if os.path.exists(tmp):os.unlink(tmp)
 def install(root,folder,names):
@@ -139,18 +147,23 @@ def last_backup(root):
 def wait_exit(pid):
     if os.name!='nt':return
     import ctypes
-    k=ctypes.windll.kernel32;k.OpenProcess.restype=ctypes.c_void_p;k.WaitForSingleObject.argtypes=[ctypes.c_void_p,ctypes.c_uint32];k.CloseHandle.argtypes=[ctypes.c_void_p]
+    k=ctypes.windll.kernel32;k.OpenProcess.argtypes=[ctypes.c_uint32,ctypes.c_int,ctypes.c_uint32];k.OpenProcess.restype=ctypes.c_void_p;k.WaitForSingleObject.argtypes=[ctypes.c_void_p,ctypes.c_uint32];k.CloseHandle.argtypes=[ctypes.c_void_p]
     h=k.OpenProcess(0x00100000,False,pid)
     if h:
         try:
-            if k.WaitForSingleObject(h,30000)!=0:raise RuntimeError('Bridge did not stop')
+            if k.WaitForSingleObject(h,60000)!=0:raise RuntimeError('Bridge did not stop')
         finally:k.CloseHandle(h)
 def launch_helper(folder,action):
     # Copy helper outside files being replaced, then wait for the old bridge to exit.
     helper=folder/('helper-'+str(time.time_ns())+'.py');shutil.copy2(__file__,helper)
     args=[sys.executable,str(helper),'--apply',str(ROOT),str(folder),str(os.getpid()),action]
     kw={'creationflags':0x08000000} if os.name=='nt' else {'start_new_session':True}
-    with (folder/'update.log').open('a',encoding='utf-8') as log:subprocess.Popen(args,stdout=log,stderr=log,**kw)
+    result=ROOT/'.promptdock-updates'/'last-result.json'
+    result.write_text(json.dumps({'ok':False,'pending':True,'action':action,'message':'Update helper starting'}),encoding='utf-8')
+    try:
+        with (folder/'update.log').open('a',encoding='utf-8') as log:subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=log,stderr=log,**kw)
+    except Exception as e:
+        result.write_text(json.dumps({'ok':False,'action':action,'message':str(e)}),encoding='utf-8');raise
 if __name__=='__main__' and len(sys.argv)==6 and sys.argv[1]=='--apply':
     root,folder=Path(sys.argv[2]),Path(sys.argv[3]);action=sys.argv[5]
     result=root/'.promptdock-updates'/'last-result.json'
@@ -161,8 +174,12 @@ if __name__=='__main__' and len(sys.argv)==6 and sys.argv[1]=='--apply':
             install(root,folder,names);(folder/'installed.ok').touch()
         elif action=='restore':restore(root,folder);(folder/'restored.ok').touch()
         else:raise ValueError('Invalid update action')
-        result.write_text(json.dumps({'ok':True,'action':action,'message':'Completed'}),encoding='utf-8')
+        installed_version=json.loads((root/'studio-edition.json').read_text(encoding='utf-8'))['version']
+        result.write_text(json.dumps({'ok':True,'action':action,'version':installed_version,'message':'Completed'}),encoding='utf-8')
     except Exception as e:
         result.write_text(json.dumps({'ok':False,'message':str(e)}),encoding='utf-8');raise
     finally:
-        if os.name=='nt':subprocess.Popen([str(root/'PromptDock.exe')],cwd=str(root))
+        if os.name=='nt':
+            try:subprocess.Popen([str(root/'PromptDock.exe')],cwd=str(root),stdin=subprocess.DEVNULL)
+            except OSError as e:
+                data=json.loads(result.read_text(encoding='utf-8'));data['restart_error']=str(e);result.write_text(json.dumps(data),encoding='utf-8');traceback.print_exc()
