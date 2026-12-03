@@ -1,0 +1,37 @@
+name: PromptDock isolated release
+on:
+  push:
+    branches: [promptdock]
+    paths:
+      - 'studio-edition.json'
+      - 'updater82.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: promptdock-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/promptdock'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -c 'import json, updater82 as u; m=json.load(open("studio-edition.json")); assert m["edition"]==u.EDITION=="promptdock-studio11"; assert m["version"]==u.VERSION; u.version(u.VERSION)'
+          version=$(python -c 'import updater82; print(updater82.VERSION)')
+          tag="promptdock-studio11-v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Already published; bump version for a new release."
+            exit 0
+          fi
+          python publish82.py dist
+          python -c 'from pathlib import Path; import tempfile,updater82 as u; a=Path("dist")/f"PromptDock_{u.VERSION}_Windows.zip"; t=tempfile.TemporaryDirectory(); u.extract(a,Path(t.name))'
+          gh release create "$tag" "dist/PromptDock_${version}_Windows.zip" dist/promptdock-update.json --target "$GITHUB_SHA" --title "PromptDock $version" --notes "Isolated PromptDock Studio preview release." --prerelease
