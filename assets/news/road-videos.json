@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-02T17:46:53Z",
+  "updated": "2026-12-03T19:53:41Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-02T17:46:53Z",
+  "searchUpdated": "2026-12-03T19:53:41Z",
   "sources": [
     {
       "id": "news13",
@@ -34,17 +34,32 @@
   ],
   "items": [
     {
+      "id": "TDQjAPCTyzs",
+      "title": "מפקד משטרת התנועה והתאונה: רוכב האופניים שרגלו נקטעה מדבר",
+      "date": "2026-12-03T18:51:40Z",
+      "source": "i24he",
+      "publisher": "i24NEWS עברית",
+      "category": "accidents",
+      "url": "https://www.youtube.com/watch?v=TDQjAPCTyzs",
+      "tags": [
+        "accidents",
+        "police"
+      ],
+      "channelId": "UCisowXt5wZkp2sR3rFh9lnQ"
+    },
+    {
       "id": "UzcuEz1cqIg",
       "title": "תאונה חריגה בנצרת: נהגת התנגשה ביותר מעשר מכוניות ונפצעה בינוני",
-      "date": "2026-12-02T10:30:53Z",
       "source": "ynet",
       "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "accidents",
-      "url": "https://www.youtube.com/watch?v=UzcuEz1cqIg",
       "tags": [
         "accidents"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-12-02T10:30:53Z",
+      "url": "https://www.youtube.com/watch?v=UzcuEz1cqIg"
     },
     {
       "id": "ItNuJJEB3Vs",
@@ -278,19 +293,6 @@
       "publisher": "משטרת ישראל",
       "category": "police",
       "url": "https://www.youtube.com/watch?v=W-DCMoG3-L0",
-      "tags": [
-        "police"
-      ],
-      "channelId": "UCrwyHUb4iIrpknhP6MTvnww"
-    },
-    {
-      "id": "feYlQtGtGGc",
-      "title": "העיניים בטלפון ולא בכביש = סכנה ⚠️",
-      "date": "2026-11-03T12:45:00Z",
-      "source": "police",
-      "publisher": "משטרת ישראל",
-      "category": "police",
-      "url": "https://www.youtube.com/watch?v=feYlQtGtGGc",
       "tags": [
         "police"
       ],
