@@ -5,7 +5,6 @@ on:
     paths:
       - 'PromptDock_12.0.1_Windows.zip'
       - 'app/studio-edition.json'
-      - 'app/updater82.py'
 permissions:
   contents: write
 concurrency:
@@ -35,6 +34,21 @@ jobs:
             git commit -m "Bootstrap verified Cinema 12 application sources"
             git push origin HEAD:refs/heads/promptdock-cinema12
           fi
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Build Windows launcher and validate source
+        working-directory: app
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: '0'
+        run: |
+          set -euo pipefail
+          python -m py_compile updater82.py freevideo_bridge.py
+          node --check studio82.js
+          go build -trimpath -ldflags="-H windowsgui" -o PromptDock.exe build-source/launcher81.go
       - name: Validate and publish Cinema edition
         working-directory: app
         env:
@@ -51,4 +65,4 @@ jobs:
           fi
           python publish82.py "$RUNNER_TEMP/promptdock-release"
           python -c 'import tempfile,pathlib,os,updater82 as u; p=pathlib.Path(os.environ["RUNNER_TEMP"])/"promptdock-release"/f"PromptDock_{u.VERSION}_Windows.zip"; t=tempfile.TemporaryDirectory(); u.extract(p,pathlib.Path(t.name))'
-          gh release create "$tag" "$RUNNER_TEMP/promptdock-release/PromptDock_${version}_Windows.zip" "$RUNNER_TEMP/promptdock-release/promptdock-update.json" --target "$(git rev-parse HEAD)" --title "PromptDock Cinema $version" --notes "Cinema 12 isolated preview. Reference preview correction and preservation of existing user data." --prerelease
+          gh release create "$tag" "$RUNNER_TEMP/promptdock-release/PromptDock_${version}_Windows.zip" "$RUNNER_TEMP/promptdock-release/promptdock-update.json" --target "$(git rev-parse HEAD)" --title "PromptDock Cinema $version" --notes "Cinema 12 update reliability, exact version display and installation diagnostics." --prerelease
