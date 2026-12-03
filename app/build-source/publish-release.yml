@@ -1,0 +1,42 @@
+name: Publish PromptDock
+on:
+  push:
+    branches: [promptdock-cinema12]
+    paths: ['studio-edition.json', 'updater82.py']
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Publish as prerelease
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: promptdock-cinema12-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/promptdock-cinema12'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and publish version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW: ${{ inputs.preview }}
+        run: |
+          set -euo pipefail
+          version=$(python -c 'import updater82; print(updater82.VERSION)')
+          tag="promptdock-cinema12-v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; bump VERSION for another release."
+            exit 0
+          fi
+          python publish82.py dist
+          python -m zipfile -t "dist/PromptDock_${version}_Windows.zip"
+          args=()
+          if [ "$PREVIEW" != false ]; then args+=(--prerelease); fi
+          gh release create "$tag" dist/PromptDock_*.zip dist/promptdock-update.json --target "$GITHUB_SHA" --title "PromptDock $version" --generate-notes "${args[@]}"
