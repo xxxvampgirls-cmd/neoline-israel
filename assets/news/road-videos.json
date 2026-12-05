@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-04T19:23:29Z",
+  "updated": "2026-12-05T02:00:24Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-04T10:24:59Z",
+  "searchUpdated": "2026-12-05T02:00:24Z",
   "sources": [
     {
       "id": "news13",
@@ -36,16 +36,17 @@
     {
       "id": "TDQjAPCTyzs",
       "title": "מפקד משטרת התנועה והתאונה: רוכב האופניים שרגלו נקטעה מדבר",
-      "date": "2026-12-03T18:51:40Z",
       "source": "i24he",
       "publisher": "i24NEWS עברית",
+      "channelId": "UCisowXt5wZkp2sR3rFh9lnQ",
+      "localVerified": false,
       "category": "accidents",
-      "url": "https://www.youtube.com/watch?v=TDQjAPCTyzs",
       "tags": [
         "accidents",
         "police"
       ],
-      "channelId": "UCisowXt5wZkp2sR3rFh9lnQ"
+      "date": "2026-12-03T18:51:40Z",
+      "url": "https://www.youtube.com/watch?v=TDQjAPCTyzs"
     },
     {
       "id": "UzcuEz1cqIg",
