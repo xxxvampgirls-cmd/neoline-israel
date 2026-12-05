@@ -2,67 +2,67 @@
   "version": 1,
   "retentionDays": 30,
   "lawsRetentionMonths": 6,
-  "updated": "2026-12-05T01:55:38.268431Z",
+  "updated": "2026-12-05T09:57:32.063006Z",
   "items": [
     {
-      "id": "95f3b309e16e00ff6370",
-      "titleOriginal": "שישה פצועים בתאונת דרכים בין חמישה כלי רכב בדרום",
+      "id": "597a31d65f6fbb3d28b2",
+      "titleOriginal": "שישה פצועים בתאונה בין חמישה כלי רכב סמוך לצומת גורל",
       "sourceLanguage": "he",
-      "date": "2026-12-04T21:56:31Z",
-      "url": "https://www.maariv.co.il/breaking-news/article-1395463",
-      "publisher": "Maariv",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "שישה פצועים בתאונת דרכים בין חמישה כלי רכב בדרום",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "Шестеро пострадали в автокатастрофе между пятью автомобилями на юге страны",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "Six injured in a car accident between five vehicles in the south",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "ستة جرحى في حادث سير بين خمس مركبات بالجنوب",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "Шестеро пострадали в автокатастрофе между пятью автомобилями на юге страны",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
-      "id": "6f41d534625751ec4173",
-      "titleOriginal": "תאונה קשה סמוך לצומת ביל״ו: הולך רגל כבן 25 נפגע מרכב",
-      "sourceLanguage": "he",
-      "date": "2026-12-04T17:13:34Z",
-      "url": "https://www.news08.net/pedestrian-seriously-injured-bilu-junction-road-40-december-4-2026/",
+      "date": "2026-12-05T05:56:29Z",
+      "url": "https://www.news08.net/goral-junction-five-vehicles-six-injured-december-2026/",
       "publisher": "News08",
       "category": "accidents",
       "official": false,
       "translations": {
         "he": {
-          "title": "תאונה קשה סמוך לצומת ביל״ו: הולך רגל כבן 25 נפגע מרכב",
+          "title": "שישה פצועים בתאונה בין חמישה כלי רכב סמוך לצומת גורל",
           "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
         },
         "ru": {
-          "title": "Серьезное ДТП возле перекрестка БИЛО: 25-летнего пешехода сбила машина",
+          "title": "Шестеро пострадали в ДТП между пятью автомобилями возле перекрестка Горель",
           "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
         },
         "en": {
-          "title": "A serious accident near the BILO intersection: a 25-year-old pedestrian was hit by a vehicle",
+          "title": "Six injured in an accident between five vehicles near the Gorel intersection",
           "summary": "A reported road incident in Israel. Details and updates are in the original report."
         },
         "ar": {
-          "title": "حادث خطير بالقرب من تقاطع بيلو: صدمت سيارة أحد المشاة البالغ من العمر 25 عامًا",
+          "title": "ستة جرحى في حادث بين خمس مركبات قرب مفرق غوريل",
           "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
         }
       },
-      "title": "Серьезное ДТП возле перекрестка БИЛО: 25-летнего пешехода сбила машина",
+      "title": "Шестеро пострадали в ДТП между пятью автомобилями возле перекрестка Горель",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
+    },
+    {
+      "id": "76346a6a1e2ef1d760fe",
+      "titleOriginal": "גבר ושתי נשים נפצעו בינוני לאחר שרכבם הידרדר לתעלה מתחת לגשר אלוף שדה",
+      "sourceLanguage": "he",
+      "date": "2026-12-05T05:13:34Z",
+      "url": "https://www.maariv.co.il/breaking-news/article-1395476",
+      "publisher": "Maariv",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "גבר ושתי נשים נפצעו בינוני לאחר שרכבם הידרדר לתעלה מתחת לגשר אלוף שדה",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Мужчина и две женщины получили ранения средней степени тяжести после того, как их автомобиль съехал в кювет под мостом Алоф-Сде.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "A man and two women were moderately injured after their vehicle slid into a ditch under the Alof Sde Bridge",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "أصيب رجل وامرأتان بجروح متوسطة بعد أن انزلقت مركبتهم في حفرة أسفل جسر ألوف سدي",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Мужчина и две женщины получили ранения средней степени тяжести после того, как их автомобиль съехал в кювет под мостом Алоф-Сде.",
       "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
       "translated": true
     },
@@ -98,64 +98,64 @@
       "translated": true
     },
     {
-      "id": "f09c9d32e5d42fa52562",
-      "titleOriginal": "שמונה נפצעו בתאונה בין שני כלי רכב באשקלון, בהם ילדה בת 3 במצב בינוני",
+      "id": "c2a826cbe8ece05ca241",
+      "titleOriginal": "שמונה נפגעים בתאונה באשקלון, בהם ילדה בת 3 במצב בינוני",
       "sourceLanguage": "he",
-      "date": "2026-12-04T20:56:01Z",
-      "url": "https://www.maariv.co.il/breaking-news/article-1395448",
-      "publisher": "Maariv",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "שמונה נפצעו בתאונה בין שני כלי רכב באשקלון, בהם ילדה בת 3 במצב בינוני",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "В результате ДТП между двумя автомобилями в Ашкелоне пострадали восемь человек, в том числе 3-летняя девочка в состоянии средней степени тяжести.",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "Eight were injured in an accident between two vehicles in Ashkelon, including a 3-year-old girl in moderate condition",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "أصيب ثمانية أشخاص في حادث سير بين مركبتين في عسقلان، بينهم طفلة (3 سنوات) بحالة متوسطة",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "В результате ДТП между двумя автомобилями в Ашкелоне пострадали восемь человек, в том числе 3-летняя девочка в состоянии средней степени тяжести.",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
-      "id": "221843b33520f9aabad7",
-      "titleOriginal": "בנגב: רוכב טרקטורון בן 25 נפצע באורח בינוני",
-      "sourceLanguage": "he",
-      "date": "2026-12-04T17:12:39Z",
-      "url": "https://www.news08.net/negev-atv-rider-injured-december-4-2026/",
+      "date": "2026-12-05T05:53:25Z",
+      "url": "https://www.news08.net/ashkelon-eight-injured-car-crash-december-4-2026/",
       "publisher": "News08",
       "category": "accidents",
       "official": false,
       "translations": {
         "he": {
-          "title": "בנגב: רוכב טרקטורון בן 25 נפצע באורח בינוני",
+          "title": "שמונה נפגעים בתאונה באשקלון, בהם ילדה בת 3 במצב בינוני",
           "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
         },
         "ru": {
-          "title": "В Негеве: 25-летний водитель квадроцикла получил травмы средней степени тяжести",
+          "title": "В результате ДТП в Ашкелоне пострадали восемь человек, в том числе 3-летняя девочка в состоянии средней степени тяжести.",
           "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
         },
         "en": {
-          "title": "In the Negev: a 25-year-old ATV rider was moderately injured",
+          "title": "Eight were injured in the accident in Ashkelon, including a 3-year-old girl in moderate condition",
           "summary": "A reported road incident in Israel. Details and updates are in the original report."
         },
         "ar": {
-          "title": "وفي النقب: أصيب سائق دراجة نارية (25 عامًا) بجروح متوسطة",
+          "title": "وأصيب ثمانية أشخاص في الحادث الذي وقع في عسقلان، من بينهم طفلة تبلغ من العمر 3 سنوات في حالة متوسطة",
           "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
         }
       },
-      "title": "В Негеве: 25-летний водитель квадроцикла получил травмы средней степени тяжести",
+      "title": "В результате ДТП в Ашкелоне пострадали восемь человек, в том числе 3-летняя девочка в состоянии средней степени тяжести.",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
+    },
+    {
+      "id": "95f3b309e16e00ff6370",
+      "titleOriginal": "שישה פצועים בתאונת דרכים בין חמישה כלי רכב בדרום",
+      "sourceLanguage": "he",
+      "date": "2026-12-04T21:56:31Z",
+      "url": "https://www.maariv.co.il/breaking-news/article-1395463",
+      "publisher": "Maariv",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "שישה פצועים בתאונת דרכים בין חמישה כלי רכב בדרום",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Шестеро пострадали в автокатастрофе между пятью автомобилями на юге страны",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "Six injured in a car accident between five vehicles in the south",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "ستة جرحى في حادث سير بين خمس مركبات بالجنوب",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Шестеро пострадали в автокатастрофе между пятью автомобилями на юге страны",
       "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
       "translated": true
     },
@@ -191,64 +191,64 @@
       "translated": true
     },
     {
-      "id": "a92d0ee46e5c00f3aad0",
-      "titleOriginal": "ארבעה פצועים במצב בינוני בעקבות תאונה בכביש 40 סמוך לצומת גורל",
+      "id": "6f41d534625751ec4173",
+      "titleOriginal": "תאונה קשה סמוך לצומת ביל״ו: הולך רגל כבן 25 נפגע מרכב",
       "sourceLanguage": "he",
-      "date": "2026-12-04T19:47:58Z",
-      "url": "https://www.maariv.co.il/breaking-news/article-1395439",
-      "publisher": "Maariv",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "ארבעה פצועים במצב בינוני בעקבות תאונה בכביש 40 סמוך לצומת גורל",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "Четверо пострадали в состоянии средней степени тяжести в результате ДТП на 40-м шоссе в районе перекрестка Горель",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "Four injured in moderate condition following an accident on Route 40 near the Gorel intersection",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "أربعة جرحى في حالة متوسطة إثر حادث سير على شارع رقم 40 بالقرب من مفرق غوريل",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "Четверо пострадали в состоянии средней степени тяжести в результате ДТП на 40-м шоссе в районе перекрестка Горель",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
-      "id": "88c1f2e90687559ca04d",
-      "titleOriginal": "נתיבות: ילד בן 6 נפצע בינוני מפגיעת רכב ברחוב בן גוריון",
-      "sourceLanguage": "he",
-      "date": "2026-12-04T17:12:31Z",
-      "url": "https://www.news08.net/netivot-child-injured-car-ben-gurion-december-4-2026/",
+      "date": "2026-12-04T17:13:34Z",
+      "url": "https://www.news08.net/pedestrian-seriously-injured-bilu-junction-road-40-december-4-2026/",
       "publisher": "News08",
       "category": "accidents",
       "official": false,
       "translations": {
         "he": {
-          "title": "נתיבות: ילד בן 6 נפצע בינוני מפגיעת רכב ברחוב בן גוריון",
+          "title": "תאונה קשה סמוך לצומת ביל״ו: הולך רגל כבן 25 נפגע מרכב",
           "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
         },
         "ru": {
-          "title": "Маршруты: 6-летний мальчик получил травмы средней степени тяжести после того, как его сбила машина на улице Бен-Гуриона.",
+          "title": "Серьезное ДТП возле перекрестка БИЛО: 25-летнего пешехода сбила машина",
           "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
         },
         "en": {
-          "title": "Routes: A 6-year-old boy was moderately injured after being hit by a car on Ben Gurion Street",
+          "title": "A serious accident near the BILO intersection: a 25-year-old pedestrian was hit by a vehicle",
           "summary": "A reported road incident in Israel. Details and updates are in the original report."
         },
         "ar": {
-          "title": "الطرق: أصيب طفل يبلغ من العمر 6 سنوات بجراح متوسطة بعد أن صدمته سيارة في شارع بن غوريون",
+          "title": "حادث خطير بالقرب من تقاطع بيلو: صدمت سيارة أحد المشاة البالغ من العمر 25 عامًا",
           "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
         }
       },
-      "title": "Маршруты: 6-летний мальчик получил травмы средней степени тяжести после того, как его сбила машина на улице Бен-Гуриона.",
+      "title": "Серьезное ДТП возле перекрестка БИЛО: 25-летнего пешехода сбила машина",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
+    },
+    {
+      "id": "f09c9d32e5d42fa52562",
+      "titleOriginal": "שמונה נפצעו בתאונה בין שני כלי רכב באשקלון, בהם ילדה בת 3 במצב בינוני",
+      "sourceLanguage": "he",
+      "date": "2026-12-04T20:56:01Z",
+      "url": "https://www.maariv.co.il/breaking-news/article-1395448",
+      "publisher": "Maariv",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "שמונה נפצעו בתאונה בין שני כלי רכב באשקלון, בהם ילדה בת 3 במצב בינוני",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "В результате ДТП между двумя автомобилями в Ашкелоне пострадали восемь человек, в том числе 3-летняя девочка в состоянии средней степени тяжести.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "Eight were injured in an accident between two vehicles in Ashkelon, including a 3-year-old girl in moderate condition",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "أصيب ثمانية أشخاص في حادث سير بين مركبتين في عسقلان، بينهم طفلة (3 سنوات) بحالة متوسطة",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "В результате ДТП между двумя автомобилями в Ашкелоне пострадали восемь человек, в том числе 3-летняя девочка в состоянии средней степени тяжести.",
       "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
       "translated": true
     },
@@ -284,64 +284,64 @@
       "translated": true
     },
     {
-      "id": "0f001c5dc31bdaf6dc13",
-      "titleOriginal": "צעיר בן 25 נפצע בינוני בתאונת טרקטורון בנגב ופונה לסורוקה",
+      "id": "221843b33520f9aabad7",
+      "titleOriginal": "בנגב: רוכב טרקטורון בן 25 נפצע באורח בינוני",
       "sourceLanguage": "he",
-      "date": "2026-12-04T16:34:28Z",
-      "url": "https://www.maariv.co.il/breaking-news/article-1395413",
-      "publisher": "Maariv",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "צעיר בן 25 נפצע בינוני בתאונת טרקטורון בנגב ופונה לסורוקה",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "25-летний мужчина получил травмы средней степени тяжести в результате аварии на квадроцикле в Негеве и был доставлен в Сороку.",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "A 25-year-old man was moderately injured in an ATV accident in the Negev and was taken to Soroka",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "إصابة شاب (25 عاما) بجراح متوسطة في حادث سير بمركبة ATV في النقب وتم نقله إلى سوروكا",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "25-летний мужчина получил травмы средней степени тяжести в результате аварии на квадроцикле в Негеве и был доставлен в Сороку.",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
-      "id": "398b0db052557d486cdc",
-      "titleOriginal": "תאונה בכביש 431 סמוך למחלף פלמחים: גבר כבן 40 נפצע קל",
-      "sourceLanguage": "he",
-      "date": "2026-12-04T12:47:23Z",
-      "url": "https://www.news08.net/road-431-palmachim-interchange-accident-december-4-2026/",
+      "date": "2026-12-04T17:12:39Z",
+      "url": "https://www.news08.net/negev-atv-rider-injured-december-4-2026/",
       "publisher": "News08",
       "category": "accidents",
       "official": false,
       "translations": {
         "he": {
-          "title": "תאונה בכביש 431 סמוך למחלף פלמחים: גבר כבן 40 נפצע קל",
+          "title": "בנגב: רוכב טרקטורון בן 25 נפצע באורח בינוני",
           "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
         },
         "ru": {
-          "title": "Авария на 431-м маршруте возле развязки Пальмахим: легкие травмы получил 40-летний мужчина",
+          "title": "В Негеве: 25-летний водитель квадроцикла получил травмы средней степени тяжести",
           "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
         },
         "en": {
-          "title": "An accident on Route 431 near the Palmahim interchange: a 40-year-old man was slightly injured",
+          "title": "In the Negev: a 25-year-old ATV rider was moderately injured",
           "summary": "A reported road incident in Israel. Details and updates are in the original report."
         },
         "ar": {
-          "title": "حادث سير على شارع 431 قرب تقاطع بالماحيم: إصابة شاب (40 عاما) بجروح طفيفة",
+          "title": "وفي النقب: أصيب سائق دراجة نارية (25 عامًا) بجروح متوسطة",
           "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
         }
       },
-      "title": "Авария на 431-м маршруте возле развязки Пальмахим: легкие травмы получил 40-летний мужчина",
+      "title": "В Негеве: 25-летний водитель квадроцикла получил травмы средней степени тяжести",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
+    },
+    {
+      "id": "a92d0ee46e5c00f3aad0",
+      "titleOriginal": "ארבעה פצועים במצב בינוני בעקבות תאונה בכביש 40 סמוך לצומת גורל",
+      "sourceLanguage": "he",
+      "date": "2026-12-04T19:47:58Z",
+      "url": "https://www.maariv.co.il/breaking-news/article-1395439",
+      "publisher": "Maariv",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "ארבעה פצועים במצב בינוני בעקבות תאונה בכביש 40 סמוך לצומת גורל",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Четверо пострадали в состоянии средней степени тяжести в результате ДТП на 40-м шоссе в районе перекрестка Горель",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "Four injured in moderate condition following an accident on Route 40 near the Gorel intersection",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "أربعة جرحى في حالة متوسطة إثر حادث سير على شارع رقم 40 بالقرب من مفرق غوريل",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Четверо пострадали в состоянии средней степени тяжести в результате ДТП на 40-м шоссе в районе перекрестка Горель",
       "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
       "translated": true
     },
@@ -377,64 +377,64 @@
       "translated": true
     },
     {
-      "id": "8bc2da7d3c0303202630",
-      "titleOriginal": "הולך רגל בן 25 נפצע קשה מפגיעת רכב בכביש 40 סמוך לצומת ביל\"ו",
+      "id": "88c1f2e90687559ca04d",
+      "titleOriginal": "נתיבות: ילד בן 6 נפצע בינוני מפגיעת רכב ברחוב בן גוריון",
       "sourceLanguage": "he",
-      "date": "2026-12-04T16:28:22Z",
-      "url": "https://www.maariv.co.il/breaking-news/article-1395409",
-      "publisher": "Maariv",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "הולך רגל בן 25 נפצע קשה מפגיעת רכב בכביש 40 סמוך לצומת ביל\"ו",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "25-летний пешеход получил серьезные травмы после того, как его сбила машина на 40-м шоссе возле перекрестка Билу.",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "A 25-year-old pedestrian was seriously injured after being hit by a car on Route 40 near the Bilu intersection",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "أصيب أحد المشاة البالغ من العمر 25 عاما بجروح خطيرة بعد أن صدمته سيارة على شارع 40 بالقرب من تقاطع بيلو",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "25-летний пешеход получил серьезные травмы после того, как его сбила машина на 40-м шоссе возле перекрестка Билу.",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
-      "id": "2bb37ac37b1dd31557d8",
-      "titleOriginal": "רהט: פעוט כבן שנתיים נפגע מרכב בשכונה 24, מצבו אנוש",
-      "sourceLanguage": "he",
-      "date": "2026-12-04T12:28:42Z",
-      "url": "https://www.news08.net/rahat-three-year-old-critical-car-accident/",
+      "date": "2026-12-04T17:12:31Z",
+      "url": "https://www.news08.net/netivot-child-injured-car-ben-gurion-december-4-2026/",
       "publisher": "News08",
       "category": "accidents",
       "official": false,
       "translations": {
         "he": {
-          "title": "רהט: פעוט כבן שנתיים נפגע מרכב בשכונה 24, מצבו אנוש",
+          "title": "נתיבות: ילד בן 6 נפצע בינוני מפגיעת רכב ברחוב בן גוריון",
           "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
         },
         "ru": {
-          "title": "Рахат: Двухлетнего малыша сбила машина в микрорайоне 24, его состояние критическое",
+          "title": "Маршруты: 6-летний мальчик получил травмы средней степени тяжести после того, как его сбила машина на улице Бен-Гуриона.",
           "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
         },
         "en": {
-          "title": "Rahat: A two-year-old toddler was hit by a car in neighborhood 24, his condition is critical",
+          "title": "Routes: A 6-year-old boy was moderately injured after being hit by a car on Ben Gurion Street",
           "summary": "A reported road incident in Israel. Details and updates are in the original report."
         },
         "ar": {
-          "title": "رهط: طفل يبلغ من العمر عامين صدمته سيارة في حي 24 وحالته حرجة",
+          "title": "الطرق: أصيب طفل يبلغ من العمر 6 سنوات بجراح متوسطة بعد أن صدمته سيارة في شارع بن غوريون",
           "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
         }
       },
-      "title": "Рахат: Двухлетнего малыша сбила машина в микрорайоне 24, его состояние критическое",
+      "title": "Маршруты: 6-летний мальчик получил травмы средней степени тяжести после того, как его сбила машина на улице Бен-Гуриона.",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
+    },
+    {
+      "id": "0f001c5dc31bdaf6dc13",
+      "titleOriginal": "צעיר בן 25 נפצע בינוני בתאונת טרקטורון בנגב ופונה לסורוקה",
+      "sourceLanguage": "he",
+      "date": "2026-12-04T16:34:28Z",
+      "url": "https://www.maariv.co.il/breaking-news/article-1395413",
+      "publisher": "Maariv",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "צעיר בן 25 נפצע בינוני בתאונת טרקטורון בנגב ופונה לסורוקה",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "25-летний мужчина получил травмы средней степени тяжести в результате аварии на квадроцикле в Негеве и был доставлен в Сороку.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "A 25-year-old man was moderately injured in an ATV accident in the Negev and was taken to Soroka",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "إصابة شاب (25 عاما) بجراح متوسطة في حادث سير بمركبة ATV في النقب وتم نقله إلى سوروكا",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "25-летний мужчина получил травмы средней степени тяжести в результате аварии на квадроцикле в Негеве и был доставлен в Сороку.",
       "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
       "translated": true
     },
@@ -470,33 +470,64 @@
       "translated": true
     },
     {
-      "id": "2ff30f8cda66cf3094aa",
-      "titleOriginal": "ילד בן 6 נפצע בינוני מפגיעת רכב בנתיבות ופונה לביה\"ח סורוקה",
+      "id": "398b0db052557d486cdc",
+      "titleOriginal": "תאונה בכביש 431 סמוך למחלף פלמחים: גבר כבן 40 נפצע קל",
       "sourceLanguage": "he",
-      "date": "2026-12-04T15:24:52Z",
-      "url": "https://www.maariv.co.il/breaking-news/article-1395393",
+      "date": "2026-12-04T12:47:23Z",
+      "url": "https://www.news08.net/road-431-palmachim-interchange-accident-december-4-2026/",
+      "publisher": "News08",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "תאונה בכביש 431 סמוך למחלף פלמחים: גבר כבן 40 נפצע קל",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Авария на 431-м маршруте возле развязки Пальмахим: легкие травмы получил 40-летний мужчина",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "An accident on Route 431 near the Palmahim interchange: a 40-year-old man was slightly injured",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "حادث سير على شارع 431 قرب تقاطع بالماحيم: إصابة شاب (40 عاما) بجروح طفيفة",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Авария на 431-м маршруте возле развязки Пальмахим: легкие травмы получил 40-летний мужчина",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
+    },
+    {
+      "id": "8bc2da7d3c0303202630",
+      "titleOriginal": "הולך רגל בן 25 נפצע קשה מפגיעת רכב בכביש 40 סמוך לצומת ביל\"ו",
+      "sourceLanguage": "he",
+      "date": "2026-12-04T16:28:22Z",
+      "url": "https://www.maariv.co.il/breaking-news/article-1395409",
       "publisher": "Maariv",
       "category": "accidents",
       "official": false,
       "translations": {
         "he": {
-          "title": "ילד בן 6 נפצע בינוני מפגיעת רכב בנתיבות ופונה לביה\"ח סורוקה",
+          "title": "הולך רגל בן 25 נפצע קשה מפגיעת רכב בכביש 40 סמוך לצומת ביל\"ו",
           "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
         },
         "ru": {
-          "title": "Шестилетний мальчик получил травмы средней степени тяжести в автокатастрофе в Нетивоте и был доставлен в больницу \"Сорока\".",
+          "title": "25-летний пешеход получил серьезные травмы после того, как его сбила машина на 40-м шоссе возле перекрестка Билу.",
           "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
         },
         "en": {
-          "title": "A 6-year-old boy was moderately injured in a car accident in Netivot and was taken to Soroka Hospital",
+          "title": "A 25-year-old pedestrian was seriously injured after being hit by a car on Route 40 near the Bilu intersection",
           "summary": "A reported road incident in Israel. Details and updates are in the original report."
         },
         "ar": {
-          "title": "أصيب طفل يبلغ من العمر 6 سنوات بجراح متوسطة في حادث سير في نتيفوت وتم نقله إلى مستشفى سوروكا.",
+          "title": "أصيب أحد المشاة البالغ من العمر 25 عاما بجروح خطيرة بعد أن صدمته سيارة على شارع 40 بالقرب من تقاطع بيلو",
           "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
         }
       },
-      "title": "Шестилетний мальчик получил травмы средней степени тяжести в автокатастрофе в Нетивоте и был доставлен в больницу \"Сорока\".",
+      "title": "25-летний пешеход получил серьезные травмы после того, как его сбила машина на 40-м шоссе возле перекрестка Билу.",
       "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
       "translated": true
     },
@@ -528,6 +559,99 @@
         }
       },
       "title": "Калия: В результате аварии водитель квадроцикла получил травмы средней степени тяжести",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
+    },
+    {
+      "id": "2bb37ac37b1dd31557d8",
+      "titleOriginal": "רהט: פעוט כבן שנתיים נפגע מרכב בשכונה 24, מצבו אנוש",
+      "sourceLanguage": "he",
+      "date": "2026-12-04T12:28:42Z",
+      "url": "https://www.news08.net/rahat-three-year-old-critical-car-accident/",
+      "publisher": "News08",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "רהט: פעוט כבן שנתיים נפגע מרכב בשכונה 24, מצבו אנוש",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Рахат: Двухлетнего малыша сбила машина в микрорайоне 24, его состояние критическое",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "Rahat: A two-year-old toddler was hit by a car in neighborhood 24, his condition is critical",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "رهط: طفل يبلغ من العمر عامين صدمته سيارة في حي 24 وحالته حرجة",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Рахат: Двухлетнего малыша сбила машина в микрорайоне 24, его состояние критическое",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
+    },
+    {
+      "id": "2ff30f8cda66cf3094aa",
+      "titleOriginal": "ילד בן 6 נפצע בינוני מפגיעת רכב בנתיבות ופונה לביה\"ח סורוקה",
+      "sourceLanguage": "he",
+      "date": "2026-12-04T15:24:52Z",
+      "url": "https://www.maariv.co.il/breaking-news/article-1395393",
+      "publisher": "Maariv",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "ילד בן 6 נפצע בינוני מפגיעת רכב בנתיבות ופונה לביה\"ח סורוקה",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Шестилетний мальчик получил травмы средней степени тяжести в автокатастрофе в Нетивоте и был доставлен в больницу \"Сорока\".",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "A 6-year-old boy was moderately injured in a car accident in Netivot and was taken to Soroka Hospital",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "أصيب طفل يبلغ من العمر 6 سنوات بجراح متوسطة في حادث سير في نتيفوت وتم نقله إلى مستشفى سوروكا.",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Шестилетний мальчик получил травмы средней степени тяжести в автокатастрофе в Нетивоте и был доставлен в больницу \"Сорока\".",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
+    },
+    {
+      "id": "864b183f87237b93b21f",
+      "titleOriginal": "צוותי הרפואה של איחוד הצלה העניקו סיוע רפואי ראשוני לרוכב אופנוע שטח (בן 36) שנפצע באורח קל בתאונה עצמית בשטח סמוך למישור אדומים.",
+      "sourceLanguage": "he",
+      "date": "2026-12-04T11:47:18Z",
+      "url": "https://t.me/uh1221/27862",
+      "publisher": "Ихуд Ацала · Telegram",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "צוותי הרפואה של איחוד הצלה העניקו סיוע רפואי ראשוני לרוכב אופנוע שטח (בן 36) שנפצע באורח קל בתאונה עצמית בשטח סמוך למישור אדומים.",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Медицинские бригады Союза спасателей оказали первую медицинскую помощь мотоциклисту-внедорожнику (36 лет), получившему легкую травму в результате ДТП в районе Мисхор-Адумима.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "The medical teams of the Rescue Union provided initial medical aid to an off-road motorcycle rider (36 years old) who was slightly injured in a self-inflicted accident in the area near Mishor Adumim.",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "قدمت الفرق الطبية التابعة لاتحاد الإنقاذ الإسعافات الأولية لسائق دراجة نارية على الطرق الوعرة (36 عامًا) أصيب بجروح طفيفة في حادث سير وقع في المنطقة القريبة من ميشور أدوميم.",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Медицинские бригады Союза спасателей оказали первую медицинскую помощь мотоциклисту-внедорожнику (36 лет), получившему легкую травму в результате ДТП в районе Мисхор-Адумима.",
       "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
       "translated": true
     },
@@ -594,37 +718,6 @@
       "translated": true
     },
     {
-      "id": "864b183f87237b93b21f",
-      "titleOriginal": "צוותי הרפואה של איחוד הצלה העניקו סיוע רפואי ראשוני לרוכב אופנוע שטח (בן 36) שנפצע באורח קל בתאונה עצמית בשטח סמוך למישור אדומים.",
-      "sourceLanguage": "he",
-      "date": "2026-12-04T11:47:18Z",
-      "url": "https://t.me/uh1221/27862",
-      "publisher": "Ихуд Ацала · Telegram",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "צוותי הרפואה של איחוד הצלה העניקו סיוע רפואי ראשוני לרוכב אופנוע שטח (בן 36) שנפצע באורח קל בתאונה עצמית בשטח סמוך למישור אדומים.",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "Медицинские бригады Союза спасателей оказали первую медицинскую помощь мотоциклисту-внедорожнику (36 лет), получившему легкую травму в результате ДТП в районе Мисхор-Адумима.",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "The medical teams of the Rescue Union provided initial medical aid to an off-road motorcycle rider (36 years old) who was slightly injured in a self-inflicted accident in the area near Mishor Adumim.",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "قدمت الفرق الطبية التابعة لاتحاد الإنقاذ الإسعافات الأولية لسائق دراجة نارية على الطرق الوعرة (36 عامًا) أصيب بجروح طفيفة في حادث سير وقع في المنطقة القريبة من ميشور أدوميم.",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "Медицинские бригады Союза спасателей оказали первую медицинскую помощь мотоциклисту-внедорожнику (36 лет), получившему легкую травму в результате ДТП в районе Мисхор-Адумима.",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
       "id": "a135bdbfa2f79f023bc3",
       "titleOriginal": "ירושלים: הולכת רגל כבת 80 נפצעה בינוני מפגיעת אופנוע",
       "sourceLanguage": "he",
@@ -652,37 +745,6 @@
         }
       },
       "title": "Иерусалим: 80-летний пешеход получил травмы средней степени тяжести после того, как его сбил мотоцикл",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
-      "id": "a021e9e9d9ec68e45280",
-      "titleOriginal": "רהט: פעוט במצב אנוש לאחר שנפגע מרכב",
-      "sourceLanguage": "he",
-      "date": "2026-12-04T13:12:21Z",
-      "url": "https://www.maariv.co.il/breaking-news/article-1395364",
-      "publisher": "Maariv",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "רהט: פעוט במצב אנוש לאחר שנפגע מרכב",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "Рахат: Малыш находится в критическом состоянии после того, как его сбила машина.",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "Rahat: A toddler is in critical condition after being hit by a car",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "رهط: طفل صغير في حالة حرجة بعد أن صدمته سيارة",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "Рахат: Малыш находится в критическом состоянии после того, как его сбила машина.",
       "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
       "translated": true
     },
@@ -718,6 +780,37 @@
       "translated": true
     },
     {
+      "id": "a021e9e9d9ec68e45280",
+      "titleOriginal": "רהט: פעוט במצב אנוש לאחר שנפגע מרכב",
+      "sourceLanguage": "he",
+      "date": "2026-12-04T13:12:21Z",
+      "url": "https://www.maariv.co.il/breaking-news/article-1395364",
+      "publisher": "Maariv",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "רהט: פעוט במצב אנוש לאחר שנפגע מרכב",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Рахат: Малыш находится в критическом состоянии после того, как его сбила машина.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "Rahat: A toddler is in critical condition after being hit by a car",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "رهط: طفل صغير في حالة حرجة بعد أن صدمته سيارة",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Рахат: Малыш находится в критическом состоянии после того, как его сбила машина.",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
+    },
+    {
       "id": "beaa786af445a364513d",
       "titleOriginal": "בשעה 10:58 התקבל דיווח במוקד 101 של מד\"א במרחב גלבוע על תאונת דרכים בין 2 כלי רכב שאחד מהם התהפך בכביש 73 בסמוך לגבת. חובשים ופראמדיקים של מד\"א מעניקים טיפול רפואי ומפנים לבי\"ח העמק 4 נפגעים, בהם: צעיר בן 25,…",
       "sourceLanguage": "he",
@@ -745,37 +838,6 @@
         }
       },
       "title": "В 10:58 на горячую линию 101 MDA в районе Гильбоа поступило сообщение о дорожно-транспортном происшествии между двумя транспортными средствами, один из которых перевернулся на трассе 73 недалеко от Гавата. Медики и парамедики MDA оказывают медицинску",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
-      "id": "9ad2d04a53952f7db26f",
-      "titleOriginal": "צעיר נפצע באורח בינוני בתאונת דרכים בחיפה",
-      "sourceLanguage": "he",
-      "date": "2026-12-04T12:22:56Z",
-      "url": "https://www.maariv.co.il/breaking-news/article-1395352",
-      "publisher": "Maariv",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "צעיר נפצע באורח בינוני בתאונת דרכים בחיפה",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "Молодой человек получил травмы средней степени тяжести в автокатастрофе в Хайфе",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "A young man was moderately injured in a car accident in Haifa",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "إصابة شاب بجراح متوسطة في حادث سير في حيفا",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "Молодой человек получил травмы средней степени тяжести в автокатастрофе в Хайфе",
       "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
       "translated": true
     },
@@ -811,6 +873,37 @@
       "translated": true
     },
     {
+      "id": "9ad2d04a53952f7db26f",
+      "titleOriginal": "צעיר נפצע באורח בינוני בתאונת דרכים בחיפה",
+      "sourceLanguage": "he",
+      "date": "2026-12-04T12:22:56Z",
+      "url": "https://www.maariv.co.il/breaking-news/article-1395352",
+      "publisher": "Maariv",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "צעיר נפצע באורח בינוני בתאונת דרכים בחיפה",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Молодой человек получил травмы средней степени тяжести в автокатастрофе в Хайфе",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "A young man was moderately injured in a car accident in Haifa",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "إصابة شاب بجراح متوسطة في حادث سير في حيفا",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Молодой человек получил травмы средней степени тяжести в автокатастрофе в Хайфе",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
+    },
+    {
       "id": "78950c74be29f2218c98",
       "titleOriginal": "בשעה 10:04 התקבל דיווח במוקד 101 של מד\"א במרחב נגב על רכב שהתהפך בצומת שוקת על כביש 60. חובשים ופראמדיקים של מד\"א מעניקים טיפול רפואי ומפנים לבי\"ח סורוקה, גבר בן 55, במצב בינוני עם חבלת ראש.",
       "sourceLanguage": "he",
@@ -842,37 +935,6 @@
       "translated": true
     },
     {
-      "id": "239caaa13639730cb947",
-      "titleOriginal": "צעירה נפצעה באורח בינוני בהתהפכות רכב בשומרון",
-      "sourceLanguage": "he",
-      "date": "2026-12-04T11:41:27Z",
-      "url": "https://www.maariv.co.il/breaking-news/article-1395345",
-      "publisher": "Maariv",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "צעירה נפצעה באורח בינוני בהתהפכות רכב בשומרון",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "В Самарии молодая женщина получила ранения средней степени тяжести в результате переворота автомобиля.",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "A young woman was moderately injured in a car rollover in Samaria",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "أصيبت شابة بجروح متوسطة في حادث انقلاب سيارة في السامرة",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "В Самарии молодая женщина получила ранения средней степени тяжести в результате переворота автомобиля.",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
       "id": "78ec66bcdfcd5f19cc7c",
       "titleOriginal": "נוסטלגיה לשבת: יונדאי סונטה דור 4 – אמריקאית באופי, קוריאנית במחיר",
       "sourceLanguage": "he",
@@ -901,6 +963,37 @@
       },
       "title": "Ностальгия по субботе: Hyundai Sonata 4 поколения — американец по характеру, кореец по цене",
       "summary": "Материал об автомобиле или автомобильном рынке Израиля. Подробности — на сайте издания.",
+      "translated": true
+    },
+    {
+      "id": "239caaa13639730cb947",
+      "titleOriginal": "צעירה נפצעה באורח בינוני בהתהפכות רכב בשומרון",
+      "sourceLanguage": "he",
+      "date": "2026-12-04T11:41:27Z",
+      "url": "https://www.maariv.co.il/breaking-news/article-1395345",
+      "publisher": "Maariv",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "צעירה נפצעה באורח בינוני בהתהפכות רכב בשומרון",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "В Самарии молодая женщина получила ранения средней степени тяжести в результате переворота автомобиля.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "A young woman was moderately injured in a car rollover in Samaria",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "أصيبت شابة بجروح متوسطة في حادث انقلاب سيارة في السامرة",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "В Самарии молодая женщина получила ранения средней степени тяжести в результате переворота автомобиля.",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
       "translated": true
     },
     {
@@ -5872,9 +5965,27 @@
       "publisher": "News08",
       "category": "accidents",
       "official": false,
-      "translations": {},
-      "title": "צעירה בת 20 נפגעה מרכב ברחוב שבי ציון באשדוד",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+      "translations": {
+        "he": {
+          "title": "צעירה בת 20 נפגעה מרכב ברחוב שבי ציון באשדוד",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "20-летнюю девушку сбила машина на улице Шеви Цион в Ашдоде.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "A 20-year-old young woman was hit by a car on Shevi Zion Street in Ashdod",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "صدمت سيارة شابة تبلغ من العمر 20 عاما في شارع شيفي تسيون في مدينة أشدود",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "20-летнюю девушку сбила машина на улице Шеви Цион в Ашдоде.",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
     },
     {
       "id": "abcbda3ac8daa17f817f",
@@ -5916,9 +6027,27 @@
       "publisher": "Ихуд Ацала · Telegram",
       "category": "accidents",
       "official": false,
-      "translations": {},
-      "title": "תאונה עם מעורבות שני כלי רכב אירעה ברחוב לח״י בבני ברק.",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+      "translations": {
+        "he": {
+          "title": "תאונה עם מעורבות שני כלי רכב אירעה ברחוב לח״י בבני ברק.",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Авария с участием двух транспортных средств произошла на улице Лехи в Бней-Браке.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "An accident involving two vehicles happened on Lehi Street in Bnei Brak.",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "وقع حادث سير بين مركبتين على شارع ليهي في بني براك.",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Авария с участием двух транспортных средств произошла на улице Лехи в Бней-Браке.",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
     },
     {
       "id": "c9f1676acc6973caa8a6",
@@ -5991,9 +6120,27 @@
       "publisher": "Ихуд Ацала · Telegram",
       "category": "accidents",
       "official": false,
-      "translations": {},
-      "title": "תאונה עם מעורבות רכב וקורקינט חשמלי אירעה ברחוב דרך אם המושבות בבני ברק.",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+      "translations": {
+        "he": {
+          "title": "תאונה עם מעורבות רכב וקורקינט חשמלי אירעה ברחוב דרך אם המושבות בבני ברק.",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Авария с участием автомобиля и электросамоката произошла на улице Дарех-ам-Мошеват в Бней-Браке.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "An accident involving a car and an electric scooter happened on Darech Am Moshevat Street in Bnei Brak.",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "وقع حادث بين سيارة ودراجة نارية كهربائية في شارع داريش عم موشيفات في بني براك.",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Авария с участием автомобиля и электросамоката произошла на улице Дарех-ам-Мошеват в Бней-Браке.",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
     },
     {
       "id": "c531c377d9c60e288610",
@@ -6066,9 +6213,27 @@
       "publisher": "Ихуд Ацала · Telegram",
       "category": "accidents",
       "official": false,
-      "translations": {},
-      "title": "תאונה עם מעורבות רכב וקורקינט חשמלי אירעה בדרך זאב ז׳בוטינסקי בבני ברק.",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+      "translations": {
+        "he": {
+          "title": "תאונה עם מעורבות רכב וקורקינט חשמלי אירעה בדרך זאב ז׳בוטינסקי בבני ברק.",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Авария с участием автомобиля и электросамоката произошла на улице Зева Жаботинского в Бней-Браке.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "An accident involving a car and an electric scooter happened on Zev Jabotinsky Road in Bnei Brak.",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "وقع حادث بين سيارة ودراجة نارية كهربائية على طريق زيف جابوتنسكي في بني براك.",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Авария с участием автомобиля и электросамоката произошла на улице Зева Жаботинского в Бней-Браке.",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
     },
     {
       "id": "d5d709dfbe85e8a6f996",
@@ -6141,9 +6306,27 @@
       "publisher": "Ихуд Ацала · Telegram",
       "category": "accidents",
       "official": false,
-      "translations": {},
-      "title": "כביש 310: נהג משאית נפצע בינוני בתאונה",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+      "translations": {
+        "he": {
+          "title": "כביש 310: נהג משאית נפצע בינוני בתאונה",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Маршрут 310: В результате аварии водитель грузовика получил травмы средней степени тяжести.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "Route 310: A truck driver was moderately injured in the accident",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "طريق 310: أصيب سائق شاحنة بجروح متوسطة في الحادث",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Маршрут 310: В результате аварии водитель грузовика получил травмы средней степени тяжести.",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
     },
     {
       "id": "5c763e468dcbd51a70bb",
@@ -6216,9 +6399,27 @@
       "publisher": "Ихуд Ацала · Telegram",
       "category": "accidents",
       "official": false,
-      "translations": {},
-      "title": "קרית גת: הולכת רגל בת 39 נפגעה בתאונה - מצבה בינוני",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+      "translations": {
+        "he": {
+          "title": "קרית גת: הולכת רגל בת 39 נפגעה בתאונה - מצבה בינוני",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Кирьят-Гат: В ДТП пострадала 39-летняя пешеход - ее состояние средней степени тяжести",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "Kiryat Gat: A 39-year-old pedestrian was injured in an accident - her condition is moderate",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "كريات جات: أصيبت عابرة سبيل تبلغ من العمر 39 عامًا في حادث - وحالتها متوسطة",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Кирьят-Гат: В ДТП пострадала 39-летняя пешеход - ее состояние средней степени тяжести",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
     },
     {
       "id": "15d8d241d127c7501445",
@@ -6229,9 +6430,27 @@
       "publisher": "Маген Давид Адом · ДТП · Telegram",
       "category": "accidents",
       "official": false,
-      "translations": {},
-      "title": "בשעה 05:12 התקבל דיווח במוקד 101 של מד\"א במרחב ירושלים על רכב שהתנגש בגדר בכביש 1 סמוך לאלמוג. חובשים ופראמדיקים של מד\"א בשיתוף כוח רפואה של צה\"ל מדווחים על אישה בת 50 (פלסטינאית) ללא סימני חיים, וקובעים את מותה…",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+      "translations": {
+        "he": {
+          "title": "בשעה 05:12 התקבל דיווח במוקד 101 של מד\"א במרחב ירושלים על רכב שהתנגש בגדר בכביש 1 סמוך לאלמוג. חובשים ופראמדיקים של מד\"א בשיתוף כוח רפואה של צה\"ל מדווחים על אישה בת 50 (פלסטינאית) ללא סימני חיים, וקובעים את מותה…",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "В 05:12 на горячую линию 101 MDA в районе Иерусалима поступило сообщение о том, что автомобиль столкнулся с забором на шоссе №1 недалеко от Альмога. Медики и парамедики MDA в сотрудничестве с медицинскими силами ЦАХАЛа сообщают о 50-летней (палестинс",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "At 05:12 a report was received at MDA's 101 hotline in the Jerusalem region about a vehicle that collided with a fence on Highway 1 near Almog. MDA medics and paramedics in cooperation with an IDF medical force report a 50-year-old (Palestinian) woma",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "الساعة 05:12 ورد بلاغ على الخط الساخن 101 التابع لنجمة داوود الحمراء في منطقة القدس، حول اصطدام مركبة بسياج على شارع رقم 1 بالقرب من ألموغ. مسعفو نجمة داوود الحمراء والمسعفون بالتعاون مع القوة الطبية التابعة للجيش الإسرائيلي أبلغوا عن امرأة (فلسطينية",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "В 05:12 на горячую линию 101 MDA в районе Иерусалима поступило сообщение о том, что автомобиль столкнулся с забором на шоссе №1 недалеко от Альмога. Медики и парамедики MDA в сотрудничестве с медицинскими силами ЦАХАЛа сообщают о 50-летней (палестинс",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
     },
     {
       "id": "6cf34edf0f8049c613fb",
@@ -6242,9 +6461,27 @@
       "publisher": "NEWSru.co.il · Telegram",
       "category": "accidents",
       "official": false,
-      "translations": {},
+      "translations": {
+        "he": {
+          "title": "תאונה בכביש 1 ליד אלמוג, אישה נהרגה",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "ДТП на шоссе №1 около Альмога, погибла женщина",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "ДТП на шоссе №1 около Альмога, погибла женщина",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "حادث سير على الطريق السريع رقم 1 بالقرب من الموج يسفر عن مقتل امرأة",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
       "title": "ДТП на шоссе №1 около Альмога, погибла женщина",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
     },
     {
       "id": "39fcf93a71c1f0c84956",
@@ -6720,9 +6957,27 @@
       "publisher": "Ихуд Ацала · Telegram",
       "category": "accidents",
       "official": false,
-      "translations": {},
-      "title": "קרית גת: הולכת רגל כבת 35 נפגעה בתאונה - מצבה בינוני",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+      "translations": {
+        "he": {
+          "title": "קרית גת: הולכת רגל כבת 35 נפגעה בתאונה - מצבה בינוני",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Кирьят-Гат: В ДТП пострадала 35-летняя пешеход - ее состояние средней степени тяжести",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "Kiryat Gat: A 35-year-old pedestrian was injured in an accident - her condition is moderate",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "كريات جات: إصابة عابرة سبيل تبلغ من العمر 35 عامًا في حادث - وحالتها متوسطة",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Кирьят-Гат: В ДТП пострадала 35-летняя пешеход - ее состояние средней степени тяжести",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
     },
     {
       "id": "7744432242f37a0b0c21",
@@ -6795,9 +7050,27 @@
       "publisher": "Ихуд Ацала · Telegram",
       "category": "accidents",
       "official": false,
-      "translations": {},
-      "title": "כביש 4: רוכב אופנוע בן 27 נפצע בינוני בתאונה",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+      "translations": {
+        "he": {
+          "title": "כביש 4: רוכב אופנוע בן 27 נפצע בינוני בתאונה",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Маршрут 4: В результате аварии 27-летний мотоциклист получил травмы средней степени тяжести.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "Route 4: A 27-year-old motorcyclist was moderately injured in the accident",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "الطريق رقم 4: أصيب سائق دراجة نارية يبلغ من العمر 27 عامًا بجروح متوسطة في الحادث",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Маршрут 4: В результате аварии 27-летний мотоциклист получил травмы средней степени тяжести.",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
     },
     {
       "id": "1d865ff19f29e004be49",
@@ -6870,9 +7143,27 @@
       "publisher": "Ихуд Ацала · Telegram",
       "category": "accidents",
       "official": false,
-      "translations": {},
-      "title": ": \"הולכת הרגל נפגעה מקורקינט חשמלי ובעקבות כך נחבלה בגפיים. הענקנו סיוע רפואי בזירת התאונה להולכת הרגל כבת 60 שנפצעה באורח בינוני ולרוכב הקורקינט החשמלי כבן 17 שנפצע באורח קל\".",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+      "translations": {
+        "he": {
+          "title": ": \"הולכת הרגל נפגעה מקורקינט חשמלי ובעקבות כך נחבלה בגפיים. הענקנו סיוע רפואי בזירת התאונה להולכת הרגל כבת 60 שנפצעה באורח בינוני ולרוכב הקורקינט החשמלי כבן 17 שנפצע באורח קל\".",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": ": \"Пешехода сбил электросамокат, в результате чего у нее были повреждены конечности. На месте ДТП мы оказали медицинскую помощь примерно 60-летнему пешеходу, который получил травмы средней степени тяжести, и 17-летнему водителю электросамоката, котор",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": ": \"The pedestrian was hit by an electric scooter and as a result her limbs were injured. We provided medical assistance at the scene of the accident to the approximately 60-year-old pedestrian who was moderately injured and to the 17-year-old electri",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": ": \"أصيبت المشاة بدراجة كهربائية مما أدى إلى إصابة أطرافها. وقدمنا ​​المساعدة الطبية في مكان الحادث للمشاة البالغة من العمر 60 عامًا تقريبًا والتي أصيبت بجروح متوسطة ولراكب الدراجة الكهربائية البالغ من العمر 17 عامًا الذي أصيب بجروح طفيفة\".",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": ": \"Пешехода сбил электросамокат, в результате чего у нее были повреждены конечности. На месте ДТП мы оказали медицинскую помощь примерно 60-летнему пешеходу, который получил травмы средней степени тяжести, и 17-летнему водителю электросамоката, котор",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
     },
     {
       "id": "2b8c47d3b9bff31e8cb2",
@@ -6945,9 +7236,27 @@
       "publisher": "Ихуд Ацала · Telegram",
       "category": "accidents",
       "official": false,
-      "translations": {},
-      "title": "תאונה עם מעורבות רכב וקורקינט חשמלי אירעה ברחוב אלישע הנביא בבית שמש.",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+      "translations": {
+        "he": {
+          "title": "תאונה עם מעורבות רכב וקורקינט חשמלי אירעה ברחוב אלישע הנביא בבית שמש.",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Авария с участием автомобиля и электросамоката произошла на улице Елисея Пророка в Бейт-Шемеше.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "An accident involving a car and an electric scooter happened on Elisha the Prophet Street in Beit Shemesh.",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "وقع حادث بين سيارة وسكوتر كهربائي في شارع أليشع النبي في بيت شيمش.",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Авария с участием автомобиля и электросамоката произошла на улице Елисея Пророка в Бейт-Шемеше.",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
     },
     {
       "id": "b92776897ade54c244c4",
@@ -7020,9 +7329,27 @@
       "publisher": "Ихуд Ацала · Telegram",
       "category": "accidents",
       "official": false,
-      "translations": {},
-      "title": "נתיבות: כבן 70 שרכב על אופניים נפצע בינוני בתאונה",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+      "translations": {
+        "he": {
+          "title": "נתיבות: כבן 70 שרכב על אופניים נפצע בינוני בתאונה",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Указания: Около 70 лет, ехавший на велосипеде, в результате аварии получил травмы средней степени тяжести.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "Directions: About 70 years old who was riding a bicycle was moderately injured in the accident",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "اتجاهات: حوالي 70 عاما الذي كان يركب دراجة أصيب بجروح متوسطة في الحادث",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Указания: Около 70 лет, ехавший на велосипеде, в результате аварии получил травмы средней степени тяжести.",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
     },
     {
       "id": "ee41e3c57ea74a799648",
@@ -8903,99 +9230,6 @@
       },
       "title": "Япония / Японские автопроизводители объединяют усилия для борьбы с китайцами",
       "summary": "Материал об автомобиле или автомобильном рынке Израиля. Подробности — на сайте издания.",
-      "translated": true
-    },
-    {
-      "id": "30b41c7f946a0d851729",
-      "titleOriginal": "רוכב אופנוע נפצע באורח בינוני בתאונה סמוך למחלף בר אילן",
-      "sourceLanguage": "he",
-      "date": "2026-11-27T07:53:56Z",
-      "url": "https://www.maariv.co.il/breaking-news/article-1392773",
-      "publisher": "Maariv",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "רוכב אופנוע נפצע באורח בינוני בתאונה סמוך למחלף בר אילן",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "Мотоциклист получил травмы средней степени тяжести в ДТП возле развязки Бар-Илан",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "A motorcyclist was moderately injured in an accident near the Bar Ilan interchange",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "أصيب سائق دراجة نارية بجروح متوسطة في حادث وقع بالقرب من تقاطع بار إيلان",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "Мотоциклист получил травмы средней степени тяжести в ДТП возле развязки Бар-Илан",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
-      "id": "e95b2f495153c8ce5824",
-      "titleOriginal": "מבטיח \"מסלול התנגשות\": האיש שמוביל את המרד הפרוגרסיבי נגד \"שומר ישראל\" בסנאט",
-      "sourceLanguage": "he",
-      "date": "2026-11-26T19:05:03Z",
-      "url": "https://www.ynet.co.il/news/article/sy11nd6hyxx",
-      "publisher": "Ynet",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "מבטיח \"מסלול התנגשות\": האיש שמוביל את המרד הפרוגרסיבי נגד \"שומר ישראל\" בסנאט",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "Обещание «курса на столкновение»: человек, возглавляющий прогрессивное восстание против «Стража Израиля» в Сенате",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "Promising a \"collision course\": the man leading the progressive rebellion against the \"Guardian of Israel\" in the Senate",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "يتوعد بـ\"مسار تصادمي\": الرجل الذي يقود التمرد التقدمي ضد \"حارس إسرائيل\" في مجلس الشيوخ",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "Обещание «курса на столкновение»: человек, возглавляющий прогрессивное восстание против «Стража Израиля» в Сенате",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
-      "id": "5b62e6b73b2f1ad9452f",
-      "titleOriginal": "הולך רגל בן 68 נפצע קשה מפגיעת רכב סמוך למחסום קלנדיה",
-      "sourceLanguage": "he",
-      "date": "2026-11-26T18:10:50Z",
-      "url": "https://www.news08.net/%d7%94%d7%95%d7%9c%d7%9a-%d7%a8%d7%92%d7%9c-%d7%91%d7%9f-68-%d7%a0%d7%a4%d7%a6%d7%a2-%d7%a7%d7%a9%d7%94-%d7%9e%d7%a4%d7%92%d7%99%d7%a2%d7%aa-%d7%a8%d7%9b%d7%91-%d7%a1%d7%9e%d7%95%d7%9a-%d7%9c%d7%9e/",
-      "publisher": "News08",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "הולך רגל בן 68 נפצע קשה מפגיעת רכב סמוך למחסום קלנדיה",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "68-летний пешеход получил серьезные ранения в результате наезда автомобиля возле КПП \"Каландия\"",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "A 68-year-old pedestrian was seriously injured after being hit by a vehicle near the Qalandiya checkpoint",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "وأصيب أحد المارة (68 عاما) بجروح خطيرة بعد أن صدمته سيارة بالقرب من حاجز قلنديا",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "68-летний пешеход получил серьезные ранения в результате наезда автомобиля возле КПП \"Каландия\"",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
       "translated": true
     }
   ]
