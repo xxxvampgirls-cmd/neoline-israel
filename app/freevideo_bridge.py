@@ -224,6 +224,15 @@ class Handler(BaseHTTPRequestHandler):
         if not UPDATE_LOCK.acquire(blocking=False):self.reply(409,{'error':'Update operation already running'});return
         try:
             n=int(self.headers.get('Content-Length','0'))
+            if self.path=='/update/local':
+                if not 5<n<=updater82.MAX_ZIP+65540:raise ValueError('Неверный размер пакета')
+                self.connection.settimeout(30)
+                m=int.from_bytes(self.rfile.read(4),'big')
+                if not 0<m<=65536 or m+4>=n:raise ValueError('Неверный манифест')
+                manifest=json.loads(self.rfile.read(m))
+                folder,info=updater82.stage_local(manifest,self.rfile,n-m-4)
+                UPDATE_STAGED=folder;UPDATE_INFO=info
+                self.reply(200,info);return
             if not 0<n<=8192:raise ValueError('Invalid request length')
             p=json.loads(self.rfile.read(n));path=self.path
             if path=='/update/check':
@@ -250,9 +259,13 @@ class Handler(BaseHTTPRequestHandler):
                 for port in (8188,8189,8190):
                     q=local_json(f'http://127.0.0.1:{port}/queue',timeout=.5)
                     if isinstance(q,dict) and (q.get('queue_running') or q.get('queue_pending')):raise ValueError('Wait for the generation queue to finish')
-                UPDATE_EXIT=True
+                with ACTIVITY_LOCK:
+                    if ACTIVE_POSTS!=1 or UPDATE_EXIT:raise ValueError('Дождитесь завершения остальных операций.')
+                    UPDATE_EXIT=True
                 try:updater82.launch_helper(folder,action)
-                except Exception:UPDATE_EXIT=False;raise
+                except Exception:
+                    with ACTIVITY_LOCK:UPDATE_EXIT=False
+                    raise
             try:self.reply(200,{'ok':True,'restart':True})
             finally:threading.Thread(target=self.server.shutdown,daemon=True).start()
         except Exception as e:self.reply(400,{'error':str(e)[:1000]})
@@ -277,6 +290,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.reply(404,{'error':'Unknown 3D route'})
             except Exception as e:self.reply(400,{'error':str(e)[:400]})
             return
+        if self.path=='/update/progress':
+            if not self.authorized():self.reply(403,{'error':'Invalid token'});return
+            self.reply(200,updater82.progress());return
         if self.path=='/update/status':
             if not self.authorized():self.reply(403,{'error':'Invalid token'});return
             try:
@@ -432,7 +448,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.reply(200,libstore.call(self.path,p))
             except Exception as e:self.reply(400,{'error':str(e)[:500]})
             return
-        if self.path in ('/update/check','/update/download','/update/apply','/update/restore'):self.update_request();return
+        if self.path in ('/update/check','/update/download','/update/apply','/update/restore','/update/local'):self.update_request();return
         if self.path in ('/jobs/add','/jobs/next','/jobs/cancel','/direct/stop'):
             try:
                 n=int(self.headers.get('Content-Length','0'))
