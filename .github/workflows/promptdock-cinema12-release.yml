@@ -76,4 +76,4 @@ jobs:
           fi
           python publish82.py "$RUNNER_TEMP/promptdock-release"
           python -c 'import tempfile,pathlib,os,updater82 as u; p=pathlib.Path(os.environ["RUNNER_TEMP"])/"promptdock-release"/f"PromptDock_{u.VERSION}_Windows.zip"; t=tempfile.TemporaryDirectory(); u.extract(p,pathlib.Path(t.name))'
-          gh release create "$tag" "$RUNNER_TEMP/promptdock-release/PromptDock_${version}_Windows.zip" "$RUNNER_TEMP/promptdock-release/promptdock-update.json" --target "$(git rev-parse HEAD)" --title "PromptDock Cinema $version" --notes "Local FreeVideo prepare CLI integration, explicit model selection, disk space check, live logs, automatic verified cache selection and operation protection." --prerelease
+          gh release create "$tag" "$RUNNER_TEMP/promptdock-release/PromptDock_${version}_Windows.zip" "$RUNNER_TEMP/promptdock-release/promptdock-update.json" --target "$(git rev-parse HEAD)" --title "PromptDock Cinema $version" --notes "Quick engine discovery; explicit external cache search; reuse original FreeVideo encoder and model-path configuration for direct generation." --prerelease
