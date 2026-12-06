@@ -112,17 +112,54 @@ def safe_path(root,name):
         if x==root:break
         if x.is_symlink() or (hasattr(x,'is_junction') and x.is_junction()):raise ValueError('Linked installation path')
     return p
-def stage(info):
+DOWNLOAD_PROGRESS=None
+def progress():
+    p=DOWNLOAD_PROGRESS
+    if p is None:return {'active':False}
+    path,total,phase=p
+    try:n=path.stat().st_size
+    except OSError:n=0
+    return {'active':True,'bytes':min(n,total),'total':total,'phase':phase}
+def stage_folder():
     base=ROOT/'.promptdock-updates';base.mkdir(exist_ok=True)
-    if base.is_symlink() or base.resolve().parent!=ROOT.resolve():raise ValueError('Unsafe update directory')
-    folder=Path(tempfile.mkdtemp(prefix='stage-',dir=base));archive=folder/'release.zip';dest=folder/'files';dest.mkdir()
+    if base.is_symlink() or base.resolve().parent!=ROOT.resolve() or (hasattr(base,'is_junction') and base.is_junction()):raise ValueError('Unsafe update directory')
+    folder=Path(tempfile.mkdtemp(prefix='stage-',dir=base));dest=folder/'files';dest.mkdir()
+    return folder,folder/'release.zip',dest
+def finish_stage(info,archive,dest,n,h):
+    global DOWNLOAD_PROGRESS
+    if n!=info['size'] or h!=info['sha256']:raise ValueError('SHA-256 или размер не совпадает. Установка отменена.')
+    DOWNLOAD_PROGRESS=(archive,info['size'],'verify')
+    names=extract(archive,dest)
+    if json.loads((dest/'studio-edition.json').read_text(encoding='utf-8')).get('version')!=info['version']:raise ValueError('Версия пакета не совпадает с манифестом.')
+    archive.unlink();return names
+def stage(info):
+    global DOWNLOAD_PROGRESS
+    folder,archive,dest=stage_folder()
     try:
+        DOWNLOAD_PROGRESS=(archive,info['size'],'download')
         n,h=fetch(info['url'],info['size'],archive)
-        if n!=info['size'] or h!=info['sha256']:raise ValueError('SHA-256 or size mismatch. Nothing installed.')
-        names=extract(archive,dest)
-        if json.loads((dest/'studio-edition.json').read_text(encoding='utf-8')).get('version')!=info['version']:raise ValueError('Package version differs from manifest')
-        archive.unlink();return folder,names
+        return folder,finish_stage(info,archive,dest,n,h)
     except Exception:shutil.rmtree(folder,ignore_errors=True);raise
+    finally:DOWNLOAD_PROGRESS=None
+def stage_local(m,stream,size):
+    global DOWNLOAD_PROGRESS
+    if not isinstance(m,dict) or m.get('edition')!=EDITION or m.get('format')!=1 or not isinstance(m.get('version'),str):raise ValueError('Неверный манифест Cinema 12.')
+    v=m['version']
+    if version(v)<=version(VERSION):raise ValueError('Выберите пакет новее установленной версии.')
+    if m.get('archive')!=f'PromptDock_{v}_Windows.zip' or type(m.get('size')) is not int or not 0<size<=MAX_ZIP or m['size']!=size or not re.fullmatch('[a-f0-9]{64}',str(m.get('sha256',''))):raise ValueError('Неверный размер, имя или SHA-256 пакета.')
+    folder,archive,dest=stage_folder()
+    try:
+        DOWNLOAD_PROGRESS=(archive,size,'local')
+        h=hashlib.sha256();n=0
+        with archive.open('wb') as f:
+            while n<size:
+                chunk=stream.read(min(256*1024,size-n))
+                if not chunk:raise ValueError('Неполный файл.')
+                n+=len(chunk);h.update(chunk);f.write(chunk)
+        finish_stage(m,archive,dest,n,h.hexdigest())
+        return folder,{'available':True,'version':v,'size':size,'notes':'Локальный пакет: SHA-256 совпадает с выбранным манифестом.','local':True}
+    except Exception:shutil.rmtree(folder,ignore_errors=True);raise
+    finally:DOWNLOAD_PROGRESS=None
 def replace_file(src,dst):
     dst.parent.mkdir(parents=True,exist_ok=True)
     fd,tmp=tempfile.mkstemp(prefix='.pd-',dir=dst.parent);os.close(fd)
