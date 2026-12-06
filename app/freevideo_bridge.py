@@ -66,7 +66,7 @@ def local_json(url, timeout=1.5):
         with OPENER.open(url, timeout=timeout) as r: return json.loads(r.read(MAX_RESPONSE))
     except Exception: return None
 
-def discover():
+def discover(include_external=True):
     def check_port(port):
         base=f'http://127.0.0.1:{port}'
         g=local_json(base+'/object_info/FreeVideoGenerate');m=local_json(base+'/object_info/FreeVideoMedia')
@@ -75,7 +75,7 @@ def discover():
         ports=[p for p in pool.map(check_port,[8188,8189,8190]) if p]
     tags=local_json('http://127.0.0.1:11434/api/tags')
     roots=installation_roots()
-    return {'ports':ports,'ollama': isinstance(tags,dict),'models':[m.get('name') for m in (tags or {}).get('models',[]) if isinstance(m,dict) and isinstance(m.get('name'),str)] if isinstance(tags,dict) else [], 'roots':[str(p) for p in roots], 'engines':direct81.engines(roots),'legacy_bridge':old_bridge_present(),'data_directory':str(store.DATA),'outputs':[str((p/'output'/'FreeVideo') if (p/'output'/'FreeVideo').is_dir() else p/'output') for p in roots if (p/'output').is_dir()]}
+    return {'ports':ports,'ollama': isinstance(tags,dict),'models':[m.get('name') for m in (tags or {}).get('models',[]) if isinstance(m,dict) and isinstance(m.get('name'),str)] if isinstance(tags,dict) else [], 'roots':[str(p) for p in roots], 'engines':direct81.engines(roots,include_external),'legacy_bridge':old_bridge_present(),'data_directory':str(store.DATA),'outputs':[str((p/'output'/'FreeVideo') if (p/'output'/'FreeVideo').is_dir() else p/'output') for p in roots if (p/'output').is_dir()]}
 
 def gpu_info():
     exe=shutil.which('nvidia-smi')
@@ -308,11 +308,11 @@ class Handler(BaseHTTPRequestHandler):
             try:self.reply(200,direct81.prepare_status())
             except Exception as e:self.reply(400,{'error':str(e)[:500]})
             return
-        if self.path in ('/launcher/ping','/launcher/discover','/launcher/archive','/direct/status','/jobs/list','/gpu/status'):
+        if self.path in ('/launcher/ping','/launcher/discover','/launcher/discover/quick','/launcher/archive','/direct/status','/jobs/list','/gpu/status'):
             if not self.authorized(): self.reply(403,{'error':'Invalid token'});return
             try:
                 if self.path.endswith('/ping'):self.reply(200,{'ok':True,'root':str(updater82.ROOT),'version':updater82.VERSION,'pid':os.getpid(),'shutdown':True})
-                elif self.path.endswith('/discover'):self.reply(200,discover())
+                elif self.path in ('/launcher/discover','/launcher/discover/quick'):self.reply(200,discover(self.path=='/launcher/discover'))
                 elif self.path=='/direct/status':self.reply(200,direct81.status())
                 elif self.path=='/gpu/status':self.reply(200,gpu_info())
                 elif self.path=='/jobs/list':self.reply(200,{'jobs':store.jobs()})
@@ -555,7 +555,7 @@ if __name__=='__main__':
             session.parent.mkdir(parents=True,exist_ok=True)
             with os.fdopen(os.open(session,os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600),'w',encoding='ascii') as f:f.write(TOKEN)
         except OSError:session=None
-    print('\nPromptDock local FreeVideo bridge / 12.0.9 Standalone',flush=True)
+    print('\nPromptDock local FreeVideo bridge / 12.0.10 Standalone',flush=True)
     print('Local address: http://127.0.0.1:8796',flush=True)
     print('Copy this one-time token into the FreeVideo tab. Do not share it:',flush=True)
     if not BOOT: print(TOKEN,flush=True)
