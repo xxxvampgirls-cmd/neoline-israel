@@ -22,7 +22,7 @@ def db():
         c.execute('create table jobs(state text)')
         yield c
     finally:c.close()
-ns={'ACTIVITY_LOCK':threading.Lock(),'ACTIVE_POSTS':0,'UPDATE_EXIT':False,'direct81':NS(JOB=None),'cinema':NS(JOB=None),'store':NS(db=db),'socket':NS(create_connection=absent),'threading':NS(Thread=FakeThread),'local_json':lambda *a,**kw:None}
+ns={'ACTIVITY_LOCK':threading.Lock(),'ACTIVE_POSTS':0,'UPDATE_EXIT':False,'direct81':NS(JOB=None,prepare_running=lambda:False),'cinema':NS(JOB=None),'store':NS(db=db),'socket':NS(create_connection=absent),'threading':NS(Thread=FakeThread),'local_json':lambda *a,**kw:None}
 exec(compile(ast.Module(body=[fn],type_ignores=[]),'bridge-shutdown','exec'),ns)
 def run(expected,auth=True,active=0,direct=None,render=None):
     ns.update(ACTIVE_POSTS=active,UPDATE_EXIT=False)
@@ -34,6 +34,9 @@ run(403,False)
 run(409,active=1)
 run(409,direct={'process':NS(poll=lambda:None)})
 run(409,render={'process':NS(poll=lambda:None)})
+ns['direct81'].prepare_running=lambda:True
+run(409)
+ns['direct81'].prepare_running=lambda:False
 run(200)
 print('Graceful bridge handover safeguards passed')
 with tempfile.TemporaryDirectory() as t:
