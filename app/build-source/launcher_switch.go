@@ -37,7 +37,7 @@ func argv(line string) []string {
  if a==0||n<1||n>32{return nil}
  defer syscall.NewLazyDLL("kernel32.dll").NewProc("LocalFree").Call(a)
  out:=[]string{}
- for _,v:=range unsafe.Slice((**uint16)(unsafe.Pointer(a)),int(n)){if v==nil{return nil};out=append(out,syscall.UTF16ToString(unsafe.Slice(v,32768)))}
+ for _,v:=range unsafe.Slice((**uint16)(unsafe.Pointer(a)),int(n)){if v==nil{return nil};var units []uint16;for i:=0;i<32768;i++{c:=*(*uint16)(unsafe.Add(unsafe.Pointer(v),2*i));if c==0{break};units=append(units,c)};out=append(out,syscall.UTF16ToString(units))}
  return out
 }
 func knownBridge(o bridgeOwner) (string,error) {
