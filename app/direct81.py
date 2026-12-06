@@ -1,5 +1,5 @@
 """Experimental direct local FreeVideo CLI runner. No shell or automatic installs."""
-import json, os, subprocess, threading, time, uuid, shutil
+import json, os, subprocess, threading, time, uuid, shutil, base64, math
 import studio90_store as store
 from pathlib import Path
 
@@ -220,6 +220,8 @@ def start(roots,p,job_id=None):
         out=outbase/time.strftime('%Y-%m-%d')/uuid.uuid4().hex;out.mkdir(parents=True)
         text=out/'prompt.txt';text.write_text(p['text'],encoding='utf-8');result=out/'video.mp4'
         (out/'video.json').write_text(json.dumps({'text':p['text'],**{k:p[k] for k in ('width','height','seconds','seed','base_steps','refine_steps','two_pass')}},ensure_ascii=False),encoding='utf-8')
+        env['PYTHONUNBUFFERED']='1'
+        env['FREEVIDEO_FRAME_PREVIEW']='1'
         args=cmd+['generate','--cache',str(cache),'--prompt-file',str(text),'--out',str(result)]+generation_install_args(root,test['help'])
         for k in ('width','height','seconds','seed','base_steps','refine_steps'):args.extend(['--'+k.replace('_','-'),str(p[k])])
         args.append('--two-pass' if p['two_pass'] else '--no-two-pass')
@@ -230,23 +232,106 @@ def start(roots,p,job_id=None):
                 process=subprocess.Popen(args,cwd=str(root),env=env,stdout=f,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         except Exception as e:
             store.change(job_id,'error',{'error':str(e)});raise
-        JOB={'process':process,'out':result,'log':out/'engine.log','started':time.time(),'id':job_id,'stop':False}
+        JOB={'process':process,'out':result,'log':out/'engine.log','started':time.time(),'id':job_id,'stop':False,'finished_at':None}
         store.change(job_id,'running',{'output':str(result),'pid':process.pid})
         threading.Thread(target=watch,args=(JOB,),daemon=True).start()
         return {'started':True,'pid':process.pid,'output':str(result)}
 
+PHASES={
+ 'compute_device':('device','Выбор вычислительного устройства'),
+ 'encoding_start':('encoding','Кодирование промпта'),
+ 'encoder_load_start':('encoding','Загрузка текстового энкодера'),
+ 'encoder_compute_start':('encoding','Кодирование текста'),
+ 'encoder_complete':('encoding','Промпт готов'),
+ 'conditioning_cache_hit':('encoding','Используется кэш промпта'),
+ 'video_start':('load','Загрузка видеомодели'),
+ 'loaded':('load','Видеомодель загружена'),
+ 'sampling_start':('sampling','Подготовка семплирования'),
+ 'sampling_prepare':('sampling','Подготовка GPU и первого шага'),
+ 'sampling_progress':('sampling','Генерация кадров'),
+ 'step':('sampling','Генерация кадров'),
+ 'first_pass_reused':('sampling','Используется первый проход'),
+ 'latent_upscale':('sampling','Увеличение разрешения перед вторым проходом'),
+ 'latent_upscaler_prepare':('load','Подготовка апскейлера'),
+ 'sample_finalize':('finalize','Сохранение латентов'),
+ 'decode_phase':('decode','Декодирование видео и звука'),
+ 'decode_progress':('decode','Декодирование кадров'),
+ 'decode_resume':('decode','Повторное декодирование'),
+ 'resource_retry':('recovery','Повтор с другой раскладкой памяти'),
+ 'model_load_phase':('load','Загрузка видеовесов'),
+ 'prepared_blocks':('load','Загрузка блоков видеомодели'),
+ 'work_progress':('work','Подготовка данных'),
+}
+def progress_event(state,e):
+    if not isinstance(e,dict):return
+    name=e.get('event')
+    if name=='frame_preview_clear':state.pop('preview',None);return
+    if name=='frame_preview':
+        fields={k:e.get(k) for k in ('serial','frames','frame_width','frame_height','duration_ms','step','total')}
+        if all(type(fields[k]) is int for k in ('serial','frames','frame_width','frame_height')) and 1<=fields['frames']<=16 and 1<=fields['frame_width']<=336 and 1<=fields['frame_height']<=2048:state['preview']=fields
+        return
+    if name=='sampling_plan':
+        state['plan']={k:e.get(k) for k in ('enabled','base_steps','refine_steps')};return
+    if not isinstance(name,str) or name not in PHASES:return
+    phase,label=PHASES[name];state.update(phase=phase,label=label,event=name)
+    if phase=='device':state['device']=str(e.get('name',''))[:120]
+    if phase=='recovery':state.pop('preview',None)
+    for key in ('done','total','unit','block','blocks','remaining_seconds'):state.pop(key,None)
+    if phase=='sampling':
+        done=e.get('completed_steps',e.get('step') if name=='step' else None);total=e.get('total');unit='шагов'
+    elif name=='prepared_blocks':done=e.get('blocks');total=e.get('total');unit='блоков'
+    else:done=e.get('done');total=e.get('total');unit='кадров' if phase=='decode' else str(e.get('unit') or 'ед.')[:24]
+    if type(done) is int and type(total) is int and 0<=done<=total and total>0:state.update(done=done,total=total,unit=unit)
+    block,blocks=e.get('block'),e.get('blocks')
+    if type(block) is int and type(blocks) is int and 1<=block<=blocks:state.update(block=block,blocks=blocks)
+    remaining=e.get('remaining_seconds')
+    if phase=='sampling' and type(remaining) in (int,float) and math.isfinite(remaining) and remaining>=0:state['remaining_seconds']=round(remaining)
+
+def log_tail(p,limit):
+    try:
+        with p.open('rb') as f:
+            start=max(0,p.stat().st_size-limit);f.seek(start);raw=f.read(limit)
+        if start and b'\n' in raw:raw=raw.split(b'\n',1)[1]
+        return raw.decode('utf-8','replace')
+    except OSError:return ''
+
+def telemetry(job,running):
+    out=job['out'];state={};logs=[]
+    for p in (job['log'],out.with_suffix('.encoding.log'),out.with_suffix('.engine.log')):
+        try:logs.append((p.stat().st_mtime_ns,p))
+        except OSError:pass
+    tails=[]
+    for _,p in sorted(logs,key=lambda x:x[0]):
+        text=log_tail(p,256*1024)
+        tails.append(p.name+'\n'+text[-9000:])
+        for line in text.splitlines():
+            if not line.lstrip().startswith('{'):continue
+            try:progress_event(state,json.loads(line))
+            except (ValueError,TypeError):continue
+    picture=out.parent/'frame-preview.jpg'
+    meta=state.get('preview')
+    if running and meta:
+        try:
+            if picture.resolve().parent!=out.parent.resolve() or not 0<picture.stat().st_size<=2*1024*1024:raise ValueError('invalid preview')
+            raw=picture.read_bytes()
+            if len(raw)>2*1024*1024 or not raw.startswith(b'\xff\xd8'):raise ValueError('invalid JPEG')
+            meta['jpeg']=base64.b64encode(raw).decode('ascii')
+        except (OSError,ValueError):state.pop('preview',None)
+    else:state.pop('preview',None)
+    return state,'\n\n'.join(tails)[-27000:]
+
 def status():
     job=JOB
     if job is None:return {'state':'idle'}
-    code=job['process'].poll();path=job['out'];log=job['log']
-    try:
-        with log.open('rb') as f:f.seek(max(0,log.stat().st_size-16000));tail=f.read().decode('utf-8','replace')
-    except OSError:tail=''
-    return {'state':'running' if code is None else 'cancelled' if job.get('stop') else 'finished' if code==0 and path.is_file() else 'error','code':code,'output':str(path) if path.is_file() and code==0 else '', 'expected_output':str(path),'uri':path.as_uri() if path.is_file() and code==0 else '', 'log':tail,'seconds':round(time.time()-job['started'])}
-
+    code=job['process'].poll();path=job['out']
+    state='running' if code is None else 'cancelled' if job.get('stop') else 'finished' if code==0 and path.is_file() else 'error'
+    progress,tail=telemetry(job,code is None)
+    end=job.get('finished_at') or time.time()
+    return {'id':job['id'],'state':state,'code':code,'output':str(path) if state=='finished' else '', 'expected_output':str(path),'uri':path.as_uri() if state=='finished' else '', 'log':tail,'seconds':round(end-job['started']),'progress':progress}
 
 def watch(job):
     code=job['process'].wait()
+    job['finished_at']=time.time()
     state='cancelled' if job['stop'] else 'finished' if code==0 and job['out'].is_file() else 'error'
     store.change(job['id'],state,{'output':str(job['out']),'code':code})
 
@@ -254,7 +339,15 @@ def stop():
     with LOCK:
         if not JOB or JOB['process'].poll() is not None:raise ValueError('No active direct job')
         JOB['stop']=True
-        JOB['process'].terminate()
+        try:
+            if os.name=='nt':
+                # Only the tree rooted in our own still-running child; never kill by executable name.
+                tool=Path(os.environ.get('SystemRoot',r'C:\\Windows'))/'System32'/'taskkill.exe'
+                p=subprocess.run([str(tool),'/PID',str(JOB['process'].pid),'/T','/F'],capture_output=True,timeout=20,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+                if p.returncode and JOB['process'].poll() is None:raise ValueError('Не удалось остановить дерево процесса FreeVideo.')
+            else:JOB['process'].terminate()
+        except Exception:
+            JOB['stop']=False;raise
         return {'ok':True}
 
 def prepare_running():
