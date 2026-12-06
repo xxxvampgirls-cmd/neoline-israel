@@ -3,7 +3,7 @@ import hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.re
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit, quote
 ROOT=Path(__file__).resolve().parent
-VERSION='12.0.4'
+VERSION='12.0.5'
 EDITION='promptdock-cinema12'
 TAG_PREFIX='promptdock-cinema12-v'
 MAX_ZIP=150*1024*1024
@@ -19,7 +19,24 @@ def validate_url(url):
     if u.scheme!='https' or u.hostname not in HOSTS or u.username or u.password or u.port not in (None,443):raise ValueError('Untrusted download URL')
     return url
 OPENER=urllib.request.build_opener(Redirect())
+def native_fetch(url,limit,dest=None):
+    # Explicit normal Windows transport, independent of FreeVideo Python networking.
+    # No alternate proxy, firewall changes, elevation, or disabled TLS checks.
+    args=[str(ROOT/'PromptDock.exe'),'--native-fetch',validate_url(url),str(limit),'json' if dest is None else 'binary']
+    kw={'stderr':subprocess.PIPE,'timeout':190,'creationflags':getattr(subprocess,'CREATE_NO_WINDOW',0)}
+    if dest is None:
+        p=subprocess.run(args,stdout=subprocess.PIPE,**kw)
+        if p.returncode:raise ValueError('Сетевой модуль Windows: '+p.stderr.decode('utf-8','replace')[:500])
+        if len(p.stdout)>limit:raise ValueError('Слишком большой ответ')
+        return json.loads(p.stdout)
+    with open(dest,'wb') as f:p=subprocess.run(args,stdout=f,**kw)
+    if p.returncode:raise ValueError('Сетевой модуль Windows: '+p.stderr.decode('utf-8','replace')[:500])
+    n=Path(dest).stat().st_size
+    if n>limit:raise ValueError('Слишком большой пакет')
+    with open(dest,'rb') as f:h=hashlib.file_digest(f,'sha256').hexdigest()
+    return n,h
 def fetch(url,limit,dest=None):
+    if os.name=='nt':return native_fetch(url,limit,dest)
     req=urllib.request.Request(validate_url(url),headers={'User-Agent':'PromptDock-Updater/8.2','Accept':'application/json' if dest is None else 'application/octet-stream'})
     with OPENER.open(req,timeout=30) as r:
         validate_url(r.geturl())
