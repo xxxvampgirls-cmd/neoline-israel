@@ -3,7 +3,7 @@ import hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.re
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit, quote
 ROOT=Path(__file__).resolve().parent
-VERSION='12.0.8'
+VERSION='12.0.9'
 EDITION='promptdock-cinema12'
 TAG_PREFIX='promptdock-cinema12-v'
 MAX_ZIP=150*1024*1024
