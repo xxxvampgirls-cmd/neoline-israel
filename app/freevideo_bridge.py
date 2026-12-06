@@ -103,6 +103,7 @@ def old_bridge_present():
     except OSError:return False
 
 def require_exclusive_gpu():
+    if direct81.prepare_running():raise ValueError('Дождитесь завершения подготовки модели.')
     if cinema.JOB and cinema.JOB['process'].poll() is None:raise ValueError('Дождитесь завершения рендера Blender.')
     if old_bridge_present():raise ValueError('На порту 8766, 8776 или 8786 работает прежний мост. Завершите старую генерацию и старый мост перед использованием GPU в Standalone.')
 
@@ -254,6 +255,7 @@ class Handler(BaseHTTPRequestHandler):
             if os.name!='nt':raise ValueError('Automatic restart is available on Windows only')
             # Block shutdown while the direct job or a known ComfyUI queue is busy.
             with GPU_LOCK, direct81.LOCK:
+                if direct81.prepare_running():raise ValueError('Дождитесь завершения подготовки модели.')
                 if cinema.JOB and cinema.JOB['process'].poll() is None:raise ValueError('Wait for Blender render')
                 if direct81.JOB and direct81.JOB.get('process') and direct81.JOB['process'].poll() is None:raise ValueError('Wait for direct generation to finish')
                 for port in (8188,8189,8190):
@@ -300,6 +302,11 @@ class Handler(BaseHTTPRequestHandler):
                 result=json.loads(p.read_text(encoding='utf-8')) if p.is_file() else None
                 self.reply(200,{'version':updater82.VERSION,'backup':updater82.last_backup(updater82.ROOT) is not None,'result':result})
             except Exception as e:self.reply(500,{'error':str(e)[:400]})
+            return
+        if self.path=='/direct/prepare/status':
+            if not self.authorized():self.reply(403,{'error':'Invalid token'});return
+            try:self.reply(200,direct81.prepare_status())
+            except Exception as e:self.reply(400,{'error':str(e)[:500]})
             return
         if self.path in ('/launcher/ping','/launcher/discover','/launcher/archive','/direct/status','/jobs/list','/gpu/status'):
             if not self.authorized(): self.reply(403,{'error':'Invalid token'});return
@@ -361,6 +368,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.headers.get('Content-Length')!='2' or self.rfile.read(2)!=b'{}':raise ValueError('Неверный запрос остановки')
             with ACTIVITY_LOCK:
                 if ACTIVE_POSTS or UPDATE_EXIT:raise ValueError('Выполняется операция. Завершите её перед сменой моста.')
+                if direct81.prepare_running():raise ValueError('Выполняется подготовка модели.')
                 if direct81.JOB and direct81.JOB['process'].poll() is None:raise ValueError('Выполняется генерация FreeVideo.')
                 if cinema.JOB and cinema.JOB['process'].poll() is None:raise ValueError('Выполняется рендер Blender.')
                 with store.db() as db:
@@ -473,6 +481,29 @@ class Handler(BaseHTTPRequestHandler):
                 self.reply(200,result)
             except Exception as e:self.reply(400,{'error':str(e)[:1000]})
             return
+        if self.path in ('/direct/models','/direct/prepare'):
+            try:
+                n=int(self.headers.get('Content-Length','0'))
+                if not 0<n<=128*1024:raise ValueError('Invalid body length')
+                p=json.loads(self.rfile.read(n))
+                if self.path=='/direct/models':
+                    if not isinstance(p,dict) or set(p)!={'engine'}:raise ValueError('Неверный запрос моделей')
+                    result=direct81.model_candidates(installation_roots(),p['engine'])
+                else:
+                    with GPU_LOCK:
+                        if UPDATE_EXIT:raise ValueError('Мост завершает работу')
+                        require_exclusive_gpu()
+                        for port in (8188,8189,8190):
+                            try:
+                                with socket.create_connection(('127.0.0.1',port),timeout=.7):pass
+                            except ConnectionRefusedError:continue
+                            except OSError:raise ValueError('Не удалось проверить очередь FreeVideo.')
+                            q=local_json(f'http://127.0.0.1:{port}/queue',timeout=2)
+                            if not isinstance(q,dict) or not isinstance(q.get('queue_running'),list) or not isinstance(q.get('queue_pending'),list) or q['queue_running'] or q['queue_pending']:raise ValueError('Очередь FreeVideo активна или её состояние неизвестно.')
+                        result=direct81.prepare_start(installation_roots(),p)
+                self.reply(200,result)
+            except Exception as e:self.reply(400,{'error':str(e)[:1000]})
+            return
         if self.path in ('/direct/probe','/direct/start'):
             try:
                 n=int(self.headers.get('Content-Length','0'))
@@ -505,6 +536,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:self.reply(400,{'error':str(e)[:400]});return
         with GPU_LOCK:
             if UPDATE_EXIT:self.reply(409,{'error':'Restart in progress'});return
+            if direct81.prepare_running():self.reply(409,{'error':'Выполняется подготовка модели'});return
             if cinema.JOB and cinema.JOB['process'].poll() is None:self.reply(409,{'error':'Blender render is active'});return
             if old_bridge_present():self.reply(409,{'error':'Close the previous PromptDock bridge before generation.'});return
             if direct81.status()['state']=='running':self.reply(409,{'error':'Direct generation is active'});return
@@ -523,7 +555,7 @@ if __name__=='__main__':
             session.parent.mkdir(parents=True,exist_ok=True)
             with os.fdopen(os.open(session,os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600),'w',encoding='ascii') as f:f.write(TOKEN)
         except OSError:session=None
-    print('\nPromptDock local FreeVideo bridge / 12.0.7 Standalone',flush=True)
+    print('\nPromptDock local FreeVideo bridge / 12.0.8 Standalone',flush=True)
     print('Local address: http://127.0.0.1:8796',flush=True)
     print('Copy this one-time token into the FreeVideo tab. Do not share it:',flush=True)
     if not BOOT: print(TOKEN,flush=True)
