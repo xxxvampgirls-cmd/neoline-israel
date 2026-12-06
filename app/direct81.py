@@ -35,8 +35,10 @@ def discover_caches(root):
         nested=[]
         for x in candidates:
             if x.name.startswith('promptdock-') and not (x/'manifest.json').is_file():
-                try:nested.extend(y for y in sorted(x.iterdir())[:100] if y.is_dir())
-                except OSError:pass
+                try:
+                    children=[y for y in sorted(x.iterdir())[:100] if y.is_dir()]
+                    nested.extend(children or [x])
+                except OSError:nested.append(x)
             else:nested.append(x)
         for x in nested:
             try:cache_manifest(x,root)
