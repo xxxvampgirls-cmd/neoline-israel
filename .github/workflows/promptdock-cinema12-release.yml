@@ -56,6 +56,7 @@ jobs:
           node build-source/test_bridge_version.js
           node --check studio82.js
           python build-source/test_bridge_handover.py
+          GOOS=linux GOARCH=amd64 go test build-source/launcher_fetch.go build-source/launcher_fetch_test.go
           go build -trimpath -ldflags="-H windowsgui" -o PromptDock.exe build-source/launcher81.go build-source/launcher_switch.go build-source/launcher_fetch.go
       - name: Validate and publish Cinema edition
         working-directory: app
