@@ -51,6 +51,7 @@ jobs:
           node --check freevideo60.js
           node --check studio81.js
           python build-source/test_freevideo_connection.py
+          python build-source/test_prepared_cache.py
           node --check studio11_link.js
           node --check studio11_boot.js
           node build-source/test_bridge_version.js
@@ -74,4 +75,4 @@ jobs:
           fi
           python publish82.py "$RUNNER_TEMP/promptdock-release"
           python -c 'import tempfile,pathlib,os,updater82 as u; p=pathlib.Path(os.environ["RUNNER_TEMP"])/"promptdock-release"/f"PromptDock_{u.VERSION}_Windows.zip"; t=tempfile.TemporaryDirectory(); u.extract(p,pathlib.Path(t.name))'
-          gh release create "$tag" "$RUNNER_TEMP/promptdock-release/PromptDock_${version}_Windows.zip" "$RUNNER_TEMP/promptdock-release/promptdock-update.json" --target "$(git rev-parse HEAD)" --title "PromptDock Cinema $version" --notes "Confirmed bridge handover, task protection, native HTTPS downloads, local verified ZIP import and progress." --prerelease
+          gh release create "$tag" "$RUNNER_TEMP/promptdock-release/PromptDock_${version}_Windows.zip" "$RUNNER_TEMP/promptdock-release/promptdock-update.json" --target "$(git rev-parse HEAD)" --title "PromptDock Cinema $version" --notes "FreeVideo prepared cache validation and diagnostics; rejects missing or corrupt manifest before generation. Previous launcher improvements included." --prerelease
