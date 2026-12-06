@@ -13,6 +13,8 @@ import updater82
 import threading
 UPDATE_LOCK=threading.Lock()
 GPU_LOCK=threading.Lock()
+ACTIVITY_LOCK=threading.Lock()
+ACTIVE_POSTS=0
 UPDATE_INFO=None
 UPDATE_STAGED=None
 UPDATE_EXIT=False
@@ -286,7 +288,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in ('/launcher/ping','/launcher/discover','/launcher/archive','/direct/status','/jobs/list','/gpu/status'):
             if not self.authorized(): self.reply(403,{'error':'Invalid token'});return
             try:
-                if self.path.endswith('/ping'):self.reply(200,{'ok':True,'root':str(updater82.ROOT),'version':updater82.VERSION})
+                if self.path.endswith('/ping'):self.reply(200,{'ok':True,'root':str(updater82.ROOT),'version':updater82.VERSION,'pid':os.getpid(),'shutdown':True})
                 elif self.path.endswith('/discover'):self.reply(200,discover())
                 elif self.path=='/direct/status':self.reply(200,direct81.status())
                 elif self.path=='/gpu/status':self.reply(200,gpu_info())
@@ -336,7 +338,40 @@ class Handler(BaseHTTPRequestHandler):
             if translate and answer['response'].strip():store.remember(p,answer['response'])
             self.reply(200,{'response':answer['response']})
         except Exception as e:self.reply(502,{'error':str(e)[:400]})
+    def shutdown_request(self):
+        global UPDATE_EXIT
+        if not self.authorized():self.reply(403,{'error':'Invalid token'});return
+        try:
+            if self.headers.get('Content-Length')!='2' or self.rfile.read(2)!=b'{}':raise ValueError('Неверный запрос остановки')
+            with ACTIVITY_LOCK:
+                if ACTIVE_POSTS or UPDATE_EXIT:raise ValueError('Выполняется операция. Завершите её перед сменой моста.')
+                if direct81.JOB and direct81.JOB['process'].poll() is None:raise ValueError('Выполняется генерация FreeVideo.')
+                if cinema.JOB and cinema.JOB['process'].poll() is None:raise ValueError('Выполняется рендер Blender.')
+                with store.db() as db:
+                    if db.execute("SELECT 1 FROM jobs WHERE state IN ('starting','running') LIMIT 1").fetchone():raise ValueError('Задание ещё не завершило сохранение результата.')
+                for port in (8188,8189,8190):
+                    try:
+                        with socket.create_connection(('127.0.0.1',port),timeout=.7):pass
+                    except ConnectionRefusedError:continue
+                    except OSError:raise ValueError('Не удалось проверить состояние очереди FreeVideo.')
+                    q=local_json(f'http://127.0.0.1:{port}/queue',timeout=2)
+                    if not isinstance(q,dict) or not isinstance(q.get('queue_running'),list) or not isinstance(q.get('queue_pending'),list):raise ValueError('Состояние очереди FreeVideo неизвестно.')
+                    if q['queue_running'] or q['queue_pending']:raise ValueError('Очередь FreeVideo не пуста.')
+                UPDATE_EXIT=True
+        except Exception as e:self.reply(409,{'error':str(e)[:500]});return
+        try:self.reply(200,{'ok':True})
+        finally:threading.Thread(target=self.server.shutdown,daemon=True).start()
     def do_POST(self):
+        global ACTIVE_POSTS
+        if not self.authorized():self.reply(403,{'error':'Invalid token'});return
+        if self.path=='/launcher/shutdown':self.shutdown_request();return
+        with ACTIVITY_LOCK:
+            if UPDATE_EXIT:self.reply(409,{'error':'Мост завершает работу'});return
+            ACTIVE_POSTS+=1
+        try:self.handle_post()
+        finally:
+            with ACTIVITY_LOCK:ACTIVE_POSTS-=1
+    def handle_post(self):
         if not self.authorized():self.reply(403,{'error':'Invalid token'});return
         if UPDATE_EXIT:self.reply(409,{'error':'Restart in progress'});return
         if self.path in ('/3d/cinema/start','/3d/cinema/stop','/3d/cinema/reference'):
@@ -472,7 +507,7 @@ if __name__=='__main__':
             session.parent.mkdir(parents=True,exist_ok=True)
             with os.fdopen(os.open(session,os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600),'w',encoding='ascii') as f:f.write(TOKEN)
         except OSError:session=None
-    print('\nPromptDock local FreeVideo bridge / 12.0.4 Standalone',flush=True)
+    print('\nPromptDock local FreeVideo bridge / 12.0.5 Standalone',flush=True)
     print('Local address: http://127.0.0.1:8796',flush=True)
     print('Copy this one-time token into the FreeVideo tab. Do not share it:',flush=True)
     if not BOOT: print(TOKEN,flush=True)
