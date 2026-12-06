@@ -164,7 +164,7 @@ def context(roots, value):
     env.pop('PROMPTDOCK_BOOT_TOKEN',None)
     comfy=root.parent/'ComfyUI'
     if comfy.is_dir():env['FREEVIDEO_COMFY_ROOT']=str(comfy)
-    for key,var in (('model_root','FREEVIDEO_MODEL_ROOT'),('vdn_root','FREEVIDEO_VDN_ROOT'),('comfy_root','FREEVIDEO_COMFY_ROOT'),('comfy_python','FREEVIDEO_COMFY_PYTHON')):
+    for key,var in (('model_root','FREEVIDEO_MODEL_ROOT'),('vdn_root','FREEVIDEO_VDN_ROOT'),('comfy_root','FREEVIDEO_COMFY_ROOT'),('comfy_python','FREEVIDEO_COMFY_PYTHON'),('encoder_model_root','FREEVIDEO_ENCODER_MODEL_ROOT')):
         value=recorded_path(root,key)
         if value is not None and value.exists():env[var]=str(value)
     # Use the installed environment, not a guessed source revision.
@@ -175,7 +175,7 @@ def probe(roots,value):
     root,cmd,env=context(roots,value)
     p=subprocess.run(cmd+['generate','--help'],cwd=str(root),env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=45,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
     txt=p.stdout.decode('utf-8','replace');required=['--cache','--prompt-file','--out','--width','--height','--seconds','--seed','--base-steps','--refine-steps','--two-pass','--no-two-pass']
-    return {'ok':p.returncode==0 and all(s in txt for s in required),'message':txt[-4000:]}
+    return {'ok':p.returncode==0 and all(s in txt for s in required),'message':txt[-4000:],'help':txt}
 
 def validate(roots,p):
     if not isinstance(p,dict) or set(p)!={'engine','cache','text','width','height','seconds','seed','base_steps','refine_steps','two_pass'}:raise ValueError('Invalid job fields')
@@ -187,6 +187,26 @@ def validate(roots,p):
     # A prepared cache must already exist under the detected engine installation.
     cache_manifest(cache,root)
     return root,cmd,env,cache
+
+def generation_install_args(root,helptext):
+    """Use the same installed model/encoder paths as the official managed CLI."""
+    root=Path(root)
+    machine=engine_record(root)
+    extra=[]
+    for key,flag,kind in (('base','--base','path'),('checkpoint','--checkpoint','path'),('comfy_python','--encoder-python','file'),('comfy_root','--encoder-root','dir'),('model_paths','--model-paths','file')):
+        value=recorded_path(root,key)
+        if key=='model_paths' and (value is None or not value.is_file()):
+            fallback=root/'encoder-paths.yaml'
+            if fallback.is_file():value=fallback.resolve()
+        if flag not in helptext:
+            alias={'--encoder-python':'--comfy-python','--encoder-root':'--comfy-root'}.get(flag)
+            if not alias or alias not in helptext:continue
+            flag=alias
+        if value is not None and ((kind=='file' and value.is_file()) or (kind=='dir' and value.is_dir()) or (kind=='path' and value.exists())):
+            extra.extend([flag,str(value)])
+    encoder=machine.get('encoder')
+    if isinstance(encoder,str) and encoder and Path(encoder).name==encoder and '--encoder' in helptext:extra.extend(['--encoder',encoder])
+    return extra
 
 def start(roots,p,job_id=None):
     global JOB
@@ -200,7 +220,7 @@ def start(roots,p,job_id=None):
         out=outbase/time.strftime('%Y-%m-%d')/uuid.uuid4().hex;out.mkdir(parents=True)
         text=out/'prompt.txt';text.write_text(p['text'],encoding='utf-8');result=out/'video.mp4'
         (out/'video.json').write_text(json.dumps({'text':p['text'],**{k:p[k] for k in ('width','height','seconds','seed','base_steps','refine_steps','two_pass')}},ensure_ascii=False),encoding='utf-8')
-        args=cmd+['generate','--cache',str(cache),'--prompt-file',str(text),'--out',str(result)]
+        args=cmd+['generate','--cache',str(cache),'--prompt-file',str(text),'--out',str(result)]+generation_install_args(root,test['help'])
         for k in ('width','height','seconds','seed','base_steps','refine_steps'):args.extend(['--'+k.replace('_','-'),str(p[k])])
         args.append('--two-pass' if p['two_pass'] else '--no-two-pass')
         job_id=job_id or store.add(p,'starting')
