@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-06T09:23:14Z",
+  "updated": "2026-12-06T18:08:06Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-06T09:23:14Z",
@@ -33,6 +33,19 @@
     }
   ],
   "items": [
+    {
+      "id": "1T1jV1XCtEU",
+      "title": "הגשם לא עוצר: כבישי תל אביב הפכו לנהרות",
+      "date": "2026-12-06T15:15:24Z",
+      "source": "ynet",
+      "publisher": "ynet",
+      "category": "reports",
+      "url": "https://www.youtube.com/watch?v=1T1jV1XCtEU",
+      "tags": [
+        "reports"
+      ],
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
     {
       "id": "dyPpiNkciOw",
       "title": "הקטל בכבישים נמשך: רוכב אופנוע נהרג סמוך למעלה אדומים",
