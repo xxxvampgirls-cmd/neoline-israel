@@ -1,10 +1,11 @@
 """Experimental direct local FreeVideo CLI runner. No shell or automatic installs."""
-import json, os, subprocess, threading, time, uuid
+import json, os, subprocess, threading, time, uuid, shutil
 import studio90_store as store
 from pathlib import Path
 
 LOCK=threading.Lock()
 JOB=None
+PREP_JOB=None
 
 def cache_manifest(cache,root):
     """Only structural readiness is checked; the engine validates model contents."""
@@ -30,7 +31,14 @@ def discover_caches(root):
             candidates=sorted((x for x in folder.iterdir() if x.is_dir()),key=lambda x:x.name.casefold())[:1000]
             if (folder/'manifest.json').is_file():candidates.insert(0,folder)
         except OSError:continue
+        # Dedicated PromptDock preparation roots may contain an engine-named child.
+        nested=[]
         for x in candidates:
+            if x.name.startswith('promptdock-') and not (x/'manifest.json').is_file():
+                try:nested.extend(y for y in sorted(x.iterdir())[:100] if y.is_dir())
+                except OSError:pass
+            else:nested.append(x)
+        for x in nested:
             try:cache_manifest(x,root)
             except (OSError,ValueError) as e:incomplete.append({'path':str(x),'reason':str(e)});continue
             ready.append(str(x.resolve()))
@@ -82,6 +90,7 @@ def start(roots,p,job_id=None):
     global JOB
     root,cmd,env,cache=validate(roots,p)
     with LOCK:
+        if prepare_running():raise ValueError('Дождитесь подготовки модели.')
         if JOB and JOB['process'].poll() is None:raise ValueError('A direct job is already running')
         test=probe(roots,p['engine'])
         if not test['ok']:raise ValueError('Installed CLI does not match supported arguments: '+test['message'][-500:])
@@ -125,3 +134,93 @@ def stop():
         JOB['stop']=True
         JOB['process'].terminate()
         return {'ok':True}
+
+def prepare_running():
+    j=PREP_JOB
+    return bool(j and j['process'].poll() is None)
+
+def model_candidates(roots,engine):
+    root,_=selected(roots,engine)
+    paths=[root/'models',root.parent/'ComfyUI'/'models']
+    files=[];folders=[];seen=set();count=0;truncated=False
+    for base in paths:
+        if not base.is_dir():continue
+        for parent,dirs,names in os.walk(base,followlinks=False):
+            dirs[:]=[d for d in sorted(dirs) if not d.startswith('.') and not (Path(parent)/d).is_symlink() and not (hasattr(Path(parent)/d,'is_junction') and (Path(parent)/d).is_junction())]
+            for name in sorted(names):
+                count+=1
+                if count>15000 or len(files)>=500:truncated=True;break
+                p=Path(parent)/name
+                if p.suffix.lower()!='.safetensors' or not p.is_file():continue
+                try:
+                    p=p.resolve()
+                    if p in seen:continue
+                    seen.add(p);files.append({'path':str(p),'bytes':p.stat().st_size})
+                except OSError:continue
+            if any(x in names for x in ('config.json','model_index.json')) or any(x.lower().endswith('.safetensors') for x in names):
+                folders.append(str(Path(parent).resolve()))
+            if truncated:break
+        if truncated:break
+    return {'files':files,'folders':list(dict.fromkeys(folders))[:500],'free_bytes':shutil.disk_usage(root).free,'truncated':truncated}
+
+def model_path(value,optional=False,checkpoint=False):
+    if optional and value=='':return None
+    if not isinstance(value,str) or not 0<len(value)<=2048 or value.startswith(('\\\\','//')):raise ValueError('Укажите локальный абсолютный путь к модели.')
+    p=Path(value)
+    if not p.is_absolute():raise ValueError('Укажите абсолютный путь к модели.')
+    p=p.resolve()
+    if str(p).startswith(('\\\\','//')):raise ValueError('Сетевые пути не поддерживаются.')
+    if not p.exists():raise ValueError('Файл или папка модели не найдены: '+str(p))
+    if checkpoint or p.is_file():
+        if not p.is_file() or p.suffix.lower()!='.safetensors' or not p.stat().st_size:raise ValueError('Выберите непустой локальный файл .safetensors: '+str(p))
+    elif not p.is_dir():raise ValueError('Неверный путь к модели.')
+    return p
+
+def preparation_args(roots,p):
+    if not isinstance(p,dict) or set(p)!={'engine','base','checkpoint','bf16_source'}:raise ValueError('Неверные параметры подготовки.')
+    root,cmd,env=context(roots,p['engine'])
+    base=model_path(p['base']);checkpoint=model_path(p['checkpoint'],checkpoint=True);bf16=model_path(p['bf16_source'],optional=True)
+    if base==checkpoint:raise ValueError('Базовая модель и checkpoint должны быть выбраны отдельно.')
+    free=shutil.disk_usage(root).free
+    if free<5*1024**3:raise ValueError('На диске меньше 5 ГБ. Подготовка остановлена; необходимо освободить место.')
+    return root,cmd,env,base,checkpoint,bf16,free
+
+def prepare_start(roots,p):
+    global PREP_JOB
+    root,cmd,env,base,checkpoint,bf16,free=preparation_args(roots,p)
+    with LOCK:
+        if prepare_running():raise ValueError('Подготовка уже выполняется.')
+        if JOB and JOB['process'].poll() is None:raise ValueError('Сначала завершите генерацию.')
+        check=subprocess.run(cmd+['prepare','--help'],cwd=str(root),env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=45,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        helptext=check.stdout.decode('utf-8','replace')
+        if check.returncode or not all(k in helptext for k in ('--base','--checkpoint','--cache-root')) or (bf16 and '--bf16-source' not in helptext):raise ValueError('Установленный CLI не поддерживает требуемые параметры prepare.')
+        parent=root/'prepared'
+        if parent.is_symlink() or (hasattr(parent,'is_junction') and parent.is_junction()) or not parent.resolve().is_relative_to(root.resolve()):raise ValueError('Небезопасная папка подготовленных моделей.')
+        parent.mkdir(exist_ok=True)
+        dest=parent/('promptdock-'+uuid.uuid4().hex);dest.mkdir()
+        logdir=store.DATA/'Preparation';logdir.mkdir(parents=True,exist_ok=True)
+        log=logdir/(dest.name+'.log')
+        args=cmd+['prepare','--base',str(base),'--checkpoint',str(checkpoint),'--cache-root',str(dest)]
+        if bf16:args.extend(['--bf16-source',str(bf16)])
+        with log.open('wb') as f:process=subprocess.Popen(args,cwd=str(root),env=env,stdout=f,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        PREP_JOB={'process':process,'dest':dest,'root':root,'log':log,'started':time.time()}
+        return {'state':'running','folder':str(dest),'log_path':str(log),'free_bytes':free}
+
+def prepare_status():
+    j=PREP_JOB
+    if not j:return {'state':'idle'}
+    code=j['process'].poll();tail=''
+    try:
+        with j['log'].open('rb') as f:f.seek(max(0,j['log'].stat().st_size-24000));tail=f.read().decode('utf-8','replace')
+    except OSError:pass
+    ready=[]
+    if code==0:
+        candidates=[j['dest']]
+        try:candidates.extend(x for x in sorted(j['dest'].iterdir())[:100] if x.is_dir())
+        except OSError:pass
+        for x in candidates:
+            try:cache_manifest(x,j['root'])
+            except (ValueError,OSError):continue
+            ready.append(str(x.resolve()))
+    state='running' if code is None else 'finished' if code==0 and ready else 'error'
+    return {'state':state,'code':code,'caches':ready,'folder':str(j['dest']),'log_path':str(j['log']),'log':tail,'seconds':round(time.time()-j['started']),'free_bytes':shutil.disk_usage(j['root']).free}
