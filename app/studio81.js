@@ -24,17 +24,17 @@ $('fvQueue').parentElement.append(apiSubmit);
 apiSubmit.textContent='Отправить в очередь API';
 const directAction=button('▶ Генерировать напрямую',()=>startBtn.click());directAction.className='primary';$('fvTxt').parentElement.append(directAction);
 window.pd90JobPayload=jobPayload;window.pd90RefreshJob=refreshJob;
-engine.onchange=()=>{let e=list.find(x=>x.root===engine.value);caches.replaceChildren();for(let c of e?.caches||[]){let o=make('option');o.value=c;caches.append(o)}cache.value=e?.caches?.length===1?e.caches[0]:'';cache.placeholder=e?.caches?.length?'Выберите папку с manifest.json':'Готовый кэш не найден';if(e)status.textContent='Готовых манифестов: '+e.caches.length+'; исключено папок: '+(e.incomplete_caches?.length||0)+'. '+(!e.caches.length?'Откройте подготовку модели ниже.':'Полная совместимость проверяется движком.')};
+engine.onchange=()=>{let e=list.find(x=>x.root===engine.value);caches.replaceChildren();for(let c of e?.caches||[]){let o=make('option');o.value=c;caches.append(o)}cache.value=e?.preferred_cache||(e?.caches?.length===1?e.caches[0]:'');cache.placeholder=e?.caches?.length?'Выберите папку с manifest.json':'Готовый кэш не найден';if(e)status.textContent='Готовых манифестов: '+e.caches.length+'; исключено папок: '+(e.incomplete_caches?.length||0)+'. '+(!e.caches.length?'Откройте подготовку модели ниже.':'Полная совместимость проверяется движком.')};
 async function discover(report){try{let d=await local('/launcher/discover');list=d.engines||[];models=d.models||[];let prior=engine.value,priorCache=cache.value;engine.replaceChildren();for(let e of list){let o=make('option','',e.root);o.value=e.root;engine.append(o)}if(list.some(x=>x.root===prior))engine.value=prior;engine.onchange();if(engine.value===prior&&list.find(e=>e.root===prior)?.caches?.includes(priorCache))cache.value=priorCache;if(d.ports?.length){$('fvAddress').value='http://127.0.0.1:'+d.ports[0];$('fvAddress').dispatchEvent(new Event('change'))}if(models.length){for(let m of models){let o=make('option');o.value=m;ml.append(o)}}let selected=list.find(e=>e.root===engine.value);status.textContent=`Движков: ${list.length}; готовых манифестов: ${selected?.caches?.length||0}; исключено папок: ${selected?.incomplete_caches?.length||0}; активных API: ${d.ports?.length||0}. `+(selected&&!selected.caches.length?'Подготовьте модель в PromptDock или укажите папку с manifest.json.':'');await syncPrepSelection();if(report)notify(status.textContent);return d}catch(e){if(report)status.textContent=e.message;throw e}}
 const prep=make('details','fv-preparation');prep.id='fvPrepare81';
 prep.append(make('summary','','Подготовка модели · создание FP8-кэша'));
-const prepBody=make('div','prep-body'),baseInput=input('input','Путь к базовой модели'),checkpointInput=input('input','Путь к checkpoint .safetensors'),bf16Input=input('input','Необязательно: источник BF16'),baseList=make('datalist'),checkpointList=make('datalist');
+const prepBody=make('div','prep-body'),baseInput=input('input','Путь к базовой модели'),checkpointInput=input('input','Путь к checkpoint (из конфигурации или .safetensors)'),bf16Input=input('input','Необязательно: источник BF16'),baseList=make('datalist'),checkpointList=make('datalist');
 baseList.id='prepBase81';checkpointList.id='prepCheckpoint81';
 baseInput.setAttribute('list',baseList.id);bf16Input.setAttribute('list',baseList.id);checkpointInput.setAttribute('list',checkpointList.id);
 const prepInfo=make('p','notice','Найдите локальные модели или укажите точные пути. База и checkpoint должны относиться к совместимой модели.'),prepLog=make('pre','fv-log'),prepMeter=make('progress');
 prepMeter.hidden=true;prepMeter.style.width='100%';
 let prepBusy=false,prepTimer=null,prepPolling=false,prepDisk=null,prepPrefs={};try{prepPrefs=JSON.parse(localStorage.getItem('pd12-preparation')||'{}')||{}}catch{}
-function loadPrepPrefs(){let p=prepPrefs[engine.value]||{};baseInput.value=p.base||'';checkpointInput.value=p.checkpoint||'';bf16Input.value=p.bf16_source||'';prepDisk=null;baseList.replaceChildren();checkpointList.replaceChildren()}
+function loadPrepPrefs(){let p=prepPrefs[engine.value]||{};let configured=list.find(x=>x.root===engine.value)?.configured_models||{};baseInput.value=p.base||configured.base||'';checkpointInput.value=p.checkpoint||configured.checkpoint||'';bf16Input.value=p.bf16_source||'';prepDisk=null;baseList.replaceChildren();checkpointList.replaceChildren()}
 function savePrepPrefs(){if(!engine.value)return;prepPrefs[engine.value]={base:baseInput.value.trim(),checkpoint:checkpointInput.value.trim(),bf16_source:bf16Input.value.trim()};try{localStorage.setItem('pd12-preparation',JSON.stringify(prepPrefs))}catch{}}
 for(let i of [baseInput,checkpointInput,bf16Input])i.addEventListener('change',savePrepPrefs);
 const gib=n=>(n/1073741824).toFixed(1)+' ГБ';
@@ -48,7 +48,7 @@ prepBody.append(make('p','muted','Используется установлен�
 engine.addEventListener('change',()=>{loadPrepPrefs()});
 prep.addEventListener('toggle',()=>{if(prep.open&&!prepBusy&&engine.value&&!baseList.options.length)scanModels.click()});
 let prepEngine='';
-async function syncPrepSelection(){if(prepEngine!==engine.value){prepEngine=engine.value;loadPrepPrefs()}if(engine.value&&!list.find(e=>e.root===engine.value)?.caches?.length){prep.open=true}}
+async function syncPrepSelection(){if(prepEngine!==engine.value){prepEngine=engine.value;loadPrepPrefs()}if(engine.value&&!list.find(e=>e.root===engine.value)?.caches?.length){prep.open=true}else if(cache.value&&!prepBusy){prep.open=false}}
 window.pdDiscoverFreeVideo=()=>discover(false);
 window.pdShowDirectFreeVideo=()=>panel.scrollIntoView({behavior:'smooth',block:'start'});
 const jump=button('↑ К автономной генерации',async()=>{window.pdShowDirectFreeVideo();try{await discover(true)}catch{}});
