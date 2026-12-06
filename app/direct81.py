@@ -30,11 +30,60 @@ def recorded_path(root,key,record='machine.json'):
 def recorded_caches(root):
     return list(dict.fromkeys(p for name in ('machine.json','prepared-cache.json') if (p:=recorded_path(root,'cache',name)) is not None))
 
+def external_model_roots():
+    # Explicit model-library names only; do not scan an entire disk.
+    if os.name!='nt':return []
+    roots=[]
+    for letter in 'CDEFGHIJKLMNOPQRSTUVWXYZ':
+        for name in ('H3-Data','H3-Models'):
+            p=Path(letter+':\\')/name
+            try:
+                if p.is_dir():roots.append(p.resolve())
+            except OSError:pass
+    return list(dict.fromkeys(roots))
+
+def external_cache_check(cache,data):
+    if data.get('precision') not in ('fp8','int8','bf16') or not data.get('linears'):
+        raise ValueError('Это не подтверждённый формат видеокэша FreeVideo.')
+    groups=data.get('groups')
+    if not isinstance(groups,list) or not 1<len(groups)<=4096:raise ValueError('В манифесте нет полного списка групп видеовесов.')
+    seen=set()
+    for row in groups:
+        if not isinstance(row,dict):raise ValueError('Неверная группа весов.')
+        group=row.get('group');name=row.get('file')
+        if not isinstance(group,str) or not group or group in seen or not isinstance(name,str) or name!=group+'.safetensors':
+            raise ValueError('Неверный путь или повтор группы весов.')
+        p=cache/name
+        if not p.resolve().is_relative_to(cache) or not p.is_file() or not p.stat().st_size:raise ValueError('Отсутствует файл видеовесов: '+name)
+        seen.add(group)
+    if 'root' not in seen or not any(x.startswith('blocks/') for x in seen):raise ValueError('Отсутствуют основные группы видеовесов.')
+
+def external_manifests():
+    # Bounded metadata-only scan; never open tensor weights.
+    from collections import deque
+    found=[];todo=deque((p,0) for p in external_model_roots());visited=set()
+    while todo and len(visited)<4000:
+        p,depth=todo.popleft()
+        if p in visited:continue
+        visited.add(p)
+        try:
+            if (p/'manifest.json').is_file():found.append(p)
+            if depth>=10:continue
+            with os.scandir(p) as entries:
+                for i,x in enumerate(entries):
+                    if i>=4000:break
+                    if x.name.startswith('.') or x.name.lower() in ('venv','envs','python','node_modules','__pycache__','results','output'):continue
+                    q=Path(x.path)
+                    if x.is_dir(follow_symlinks=False) and not (hasattr(q,'is_junction') and q.is_junction()):todo.append((q,depth+1))
+        except OSError:continue
+    return found
+
 def cache_manifest(cache,root):
     """Structural readiness only; engine validates actual model contents."""
     cache=Path(cache).resolve();root=Path(root).resolve()
     external=cache in recorded_caches(root)
-    if not cache.is_relative_to(root) and not external:raise ValueError('Кэш должен находиться внутри движка или быть указан в его локальной конфигурации.')
+    library=any(cache.is_relative_to(p) for p in external_model_roots())
+    if not cache.is_relative_to(root) and not external and not library:raise ValueError('Кэш должен находиться внутри движка, H3-Data/H3-Models или быть указан в его конфигурации.')
     if cache==root or not cache.is_dir():raise ValueError('Папка подготовленного кэша не найдена.')
     p=cache/'manifest.json'
     if not p.is_file():raise ValueError('Кэш не подготовлен: отсутствует manifest.json. Файлы не удалены.')
@@ -44,6 +93,7 @@ def cache_manifest(cache,root):
         data=json.loads(p.read_text(encoding='utf-8-sig'))
         if not isinstance(data,dict) or not data:raise ValueError('Пустой или неверный манифест')
     except (OSError,ValueError) as e:raise ValueError('Не удалось прочитать manifest.json: '+str(e)) from e
+    if library and not external and not cache.is_relative_to(root):external_cache_check(cache,data)
     return data
 
 def discover_caches(root):
@@ -77,6 +127,7 @@ def discover_caches(root):
             for p in sorted(folder.iterdir())[:1000]:
                 if p.is_dir():inspect(p,3 if p.name.startswith(('edge-','promptdock-')) else 1)
         except OSError:pass
+    for p in external_manifests():inspect(p,0)
     return list(dict.fromkeys(ready)),incomplete
 
 def engines(roots):
@@ -92,7 +143,7 @@ def engines(roots):
         for key in ('base','checkpoint','model_root'):
             value=recorded_path(root,key)
             if value is not None and value.exists():paths[key]=str(value)
-        rows.append({'root':str(root),'python':str(p),'caches':caches,'incomplete_caches':incomplete,'preferred_cache':preferred,'configured_models':paths})
+        rows.append({'root':str(root),'python':str(p),'caches':caches,'incomplete_caches':incomplete,'preferred_cache':preferred,'configured_models':paths,'external_roots':[str(p) for p in external_model_roots()]})
     return rows
 
 def selected(roots, value):
@@ -185,7 +236,7 @@ def prepare_running():
 
 def model_candidates(roots,engine):
     root,_=selected(roots,engine)
-    paths=[root/'models',root.parent/'ComfyUI'/'models']
+    paths=[*external_model_roots(),root/'models',root.parent/'ComfyUI'/'models']
     configured=recorded_path(root,'model_root')
     if configured and configured.is_dir():paths.insert(0,configured)
     files=[];folders=[];seen=set();count=0;truncated=False
@@ -207,7 +258,7 @@ def model_candidates(roots,engine):
                 folders.append(str(Path(parent).resolve()))
             if truncated:break
         if truncated:break
-    return {'files':files,'folders':list(dict.fromkeys(folders))[:500],'free_bytes':shutil.disk_usage(root).free,'truncated':truncated}
+    return {'files':files,'folders':list(dict.fromkeys(folders))[:500],'free_bytes':shutil.disk_usage(root).free,'truncated':truncated,'external_roots':[str(p) for p in external_model_roots()]}
 
 def model_path(value,optional=False,checkpoint=False):
     if optional and value=='':return None
