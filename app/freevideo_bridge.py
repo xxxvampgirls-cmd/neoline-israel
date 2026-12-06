@@ -67,7 +67,8 @@ def local_json(url, timeout=1.5):
 def discover():
     def check_port(port):
         base=f'http://127.0.0.1:{port}'
-        if local_json(base+'/object_info/FreeVideoGenerate') and local_json(base+'/object_info/FreeVideoMedia'): return port
+        g=local_json(base+'/object_info/FreeVideoGenerate');m=local_json(base+'/object_info/FreeVideoMedia')
+        if isinstance(g,dict) and isinstance(m,dict) and isinstance(g.get('FreeVideoGenerate'),dict) and isinstance(m.get('FreeVideoMedia'),dict): return port
     with ThreadPoolExecutor(max_workers=3) as pool:
         ports=[p for p in pool.map(check_port,[8188,8189,8190]) if p]
     tags=local_json('http://127.0.0.1:11434/api/tags')
@@ -209,6 +210,11 @@ class Handler(BaseHTTPRequestHandler):
                 try: parsed=json.loads(raw)
                 except (ValueError,UnicodeError):self.reply(502,{'error':'FreeVideo returned non-JSON data'});return
                 self.reply(res.getcode(),parsed)
+        except urllib.error.URLError as e:
+            reason=e.reason
+            if isinstance(reason,ConnectionRefusedError) or getattr(reason,'winerror',None)==10061 or getattr(reason,'errno',None) in (61,111,10061):
+                self.reply(503,{'code':'FREEVIDEO_OFFLINE','error':'HTTP-сервер FreeVideo не запущен или указан неверный порт. Для генерации без сервера используйте прямой движок.'})
+            else:self.reply(502,{'error':str(e)[:400]})
         except Exception as e:self.reply(502,{'error':str(e)[:400]})
     def update_request(self):
         global UPDATE_INFO, UPDATE_STAGED, UPDATE_EXIT
@@ -466,7 +472,7 @@ if __name__=='__main__':
             session.parent.mkdir(parents=True,exist_ok=True)
             with os.fdopen(os.open(session,os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600),'w',encoding='ascii') as f:f.write(TOKEN)
         except OSError:session=None
-    print('\nPromptDock local FreeVideo bridge / 12.0.3 Standalone',flush=True)
+    print('\nPromptDock local FreeVideo bridge / 12.0.4 Standalone',flush=True)
     print('Local address: http://127.0.0.1:8796',flush=True)
     print('Copy this one-time token into the FreeVideo tab. Do not share it:',flush=True)
     if not BOOT: print(TOKEN,flush=True)
