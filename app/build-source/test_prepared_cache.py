@@ -50,3 +50,18 @@ with tempfile.TemporaryDirectory() as tmp:
         (root/'machine.json').write_text(json.dumps({'cache':str(cache)}))
         assert d.recorded_caches(root)==[cache.resolve()]
 print('External H3 cache discovery and missing weight checks passed')
+
+with tempfile.TemporaryDirectory() as tmp:
+    root=Path(tmp)
+    py=root/'envs'/'unified'/('Scripts/python.exe' if d.os.name=='nt' else 'bin/python')
+    py.parent.mkdir(parents=True);py.touch()
+    (root/'models').mkdir()
+    (root/'encoder-paths.yaml').write_text('fixture')
+    enc=root/'encoder';enc.mkdir()
+    (root/'machine.json').write_text(json.dumps({'comfy_python':str(py),'comfy_root':str(enc),'model_paths':str(root/'encoder-paths.yaml'),'encoder':'qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors'}))
+    with patch.object(d,'external_manifests',side_effect=AssertionError('unexpected deep scan')):
+        assert d.selected([root],str(root))==(root,py)
+        assert d.engines([root],False)[0]['root']==str(root)
+    args=d.generation_install_args(root,'--encoder-python --encoder-root --model-paths --encoder')
+    assert args==['--encoder-python',str(py),'--encoder-root',str(enc),'--model-paths',str(root/'encoder-paths.yaml'),'--encoder','qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors'],args
+print('Quick engine discovery and encoder configuration arguments passed')
