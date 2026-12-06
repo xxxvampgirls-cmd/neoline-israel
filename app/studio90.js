@@ -25,7 +25,7 @@ function drawQueue(){
 }
 async function refresh(){if(reading)return reading;reading=(async()=>{let d=await local('/jobs/list');items=d.jobs||[];let sig=JSON.stringify(items.map(j=>[j.id,j.state]));if(sig!==queueSignature){queueSignature=sig;drawQueue()}})();try{await reading}finally{reading=null}}
 async function nextJob(automatic){if(!automatic&&!confirm('Запустить следующее задание на локальной GPU?'))return;await local('/jobs/next',{});await window.pd90RefreshJob();await refresh()}
-async function addJob(){let p=window.pd90JobPayload();if($('fvPreview').checked)throw Error('Быстрый первый проход пока не поддерживается. Живое превью включено независимо.');if(!p.text||!p.engine||!p.cache)throw Error('Для очереди нужны промпт, движок и готовый кэш.');await local('/jobs/add',p);await refresh();notify('Новое задание добавлено.')}
+async function addJob(){let p=window.pd90JobPayload();if(!p.text||!p.engine||!p.cache)throw Error('Для очереди нужны промпт, движок и готовый кэш.');await local('/jobs/add',p);await refresh();notify('Новое задание добавлено.')}
 let qb=el('div','toolbar'),next=btn('▶ Следующее',()=>run(()=>nextJob(false)));
 qb.append(btn('＋ В очередь',()=>run(addJob),'primary'),next,btn('↻',()=>run(async()=>{queueSignature='';await refresh()})));
 queue.append(qb,qs,ql);($('fvLiveGrid81')||$('freevideo')).append(queue);
