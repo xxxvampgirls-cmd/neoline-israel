@@ -48,6 +48,9 @@ jobs:
           set -euo pipefail
           python -m py_compile updater82.py freevideo_bridge.py
           node --check studio82.js
+          node --check studio11_link.js
+          node --check studio11_boot.js
+          node build-source/test_bridge_version.js
           go build -trimpath -ldflags="-H windowsgui" -o PromptDock.exe build-source/launcher81.go
       - name: Validate and publish Cinema edition
         working-directory: app
@@ -65,4 +68,4 @@ jobs:
           fi
           python publish82.py "$RUNNER_TEMP/promptdock-release"
           python -c 'import tempfile,pathlib,os,updater82 as u; p=pathlib.Path(os.environ["RUNNER_TEMP"])/"promptdock-release"/f"PromptDock_{u.VERSION}_Windows.zip"; t=tempfile.TemporaryDirectory(); u.extract(p,pathlib.Path(t.name))'
-          gh release create "$tag" "$RUNNER_TEMP/promptdock-release/PromptDock_${version}_Windows.zip" "$RUNNER_TEMP/promptdock-release/promptdock-update.json" --target "$(git rev-parse HEAD)" --title "PromptDock Cinema $version" --notes "Cinema 12 update reliability, exact version display and installation diagnostics." --prerelease
+          gh release create "$tag" "$RUNNER_TEMP/promptdock-release/PromptDock_${version}_Windows.zip" "$RUNNER_TEMP/promptdock-release/promptdock-update.json" --target "$(git rev-parse HEAD)" --title "PromptDock Cinema $version" --notes "Fix 3D Studio version handshake; regression tests for matching and mismatched bridge versions." --prerelease
