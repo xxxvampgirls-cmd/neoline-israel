@@ -107,9 +107,16 @@ def require_exclusive_gpu():
     if cinema.JOB and cinema.JOB['process'].poll() is None:raise ValueError('Дождитесь завершения рендера Blender.')
     if old_bridge_present():raise ValueError('На порту 8766, 8776 или 8786 работает прежний мост. Завершите старую генерацию и старый мост перед использованием GPU в Standalone.')
 
-def archive_scan():
-    roots=installation_roots(); rows=[]; seen=set(); count=0; truncated=False
-    targets=[p for p in (store.DATA/'Results',cinema.HOME/'References',cinema.HOME/'Renders') if p.is_dir()]
+def archive_scan(only_results=False):
+    roots=[] if only_results else installation_roots(); rows=[]; seen=set(); count=0; truncated=False
+    targets=[p for p in ((store.DATA/'Results',) if only_results else (store.DATA/'Results',cinema.HOME/'References',cinema.HOME/'Renders')) if p.is_dir()]
+    excluded=set()
+    if only_results:
+        for job in store.jobs(3000):
+            if job['state']!='finished' and job['result'].get('output'):
+                try:excluded.add(Path(job['result']['output']).resolve())
+                except (OSError,ValueError):pass
+        if direct81.JOB and direct81.JOB['process'].poll() is None:excluded.add(direct81.JOB['out'].resolve())
     for root in roots:
         for output in (root/'output',root/'PromptDock-output'):
             if output.is_dir():targets.append(output/'FreeVideo' if (output/'FreeVideo').is_dir() else output)
@@ -120,11 +127,13 @@ def archive_scan():
                 count+=1
                 if count>100000 or len(rows)>=3000: truncated=True; break
                 p=Path(path)/name
-                if p.suffix.lower() not in ('.mp4','.webm','.mov','.png','.jpg','.jpeg','.webp'):continue
+                if p.suffix.lower() not in (('.mp4','.webm','.mov') if only_results else ('.mp4','.webm','.mov','.png','.jpg','.jpeg','.webp')):continue
                 try:
                     q=p.resolve();q.relative_to(target.resolve())
-                    if q in seen or not q.is_file():continue
-                    seen.add(q);st=q.stat();data={'path':str(q),'uri':q.as_uri(),'name':q.name,'size':st.st_size,'mtime':int(st.st_mtime*1000),'prompt':'','params':{},'source':'previs' if q.is_relative_to(cinema.HOME.resolve()) else 'disk'}
+                    if q in seen or q in excluded or not q.is_file():continue
+                    seen.add(q);st=q.stat()
+                    if st.st_size<=0:continue
+                    data={'path':str(q),'uri':q.as_uri(),'name':q.name,'size':st.st_size,'mtime':int(st.st_mtime*1000),'prompt':'','params':{},'source':'previs' if q.is_relative_to(cinema.HOME.resolve()) else 'disk'}
                     for meta in (q.with_suffix('.json'),q.with_name(q.name+'.json')):
                         if not meta.is_file() or meta.stat().st_size>2*1024*1024:continue
                         try:
@@ -308,7 +317,7 @@ class Handler(BaseHTTPRequestHandler):
             try:self.reply(200,direct81.prepare_status())
             except Exception as e:self.reply(400,{'error':str(e)[:500]})
             return
-        if self.path in ('/launcher/ping','/launcher/discover','/launcher/discover/quick','/launcher/archive','/direct/status','/jobs/list','/gpu/status'):
+        if self.path in ('/launcher/ping','/launcher/discover','/launcher/discover/quick','/launcher/archive','/launcher/results','/direct/status','/jobs/list','/gpu/status'):
             if not self.authorized(): self.reply(403,{'error':'Invalid token'});return
             try:
                 if self.path.endswith('/ping'):self.reply(200,{'ok':True,'root':str(updater82.ROOT),'version':updater82.VERSION,'pid':os.getpid(),'shutdown':True})
@@ -316,6 +325,7 @@ class Handler(BaseHTTPRequestHandler):
                 elif self.path=='/direct/status':self.reply(200,direct81.status())
                 elif self.path=='/gpu/status':self.reply(200,gpu_info())
                 elif self.path=='/jobs/list':self.reply(200,{'jobs':store.jobs()})
+                elif self.path=='/launcher/results':self.reply(200,archive_scan(True))
                 else:self.reply(200,archive_scan())
             except Exception as e:self.reply(500,{'error':str(e)[:400]})
             return
@@ -462,7 +472,8 @@ class Handler(BaseHTTPRequestHandler):
                 n=int(self.headers.get('Content-Length','0'))
                 if not 0<n<=128*1024:raise ValueError('Invalid body length')
                 p=json.loads(self.rfile.read(n))
-                if self.path=='/direct/stop':result=direct81.stop()
+                if self.path=='/direct/stop':
+                    with GPU_LOCK:result=direct81.stop()
                 elif self.path=='/jobs/add':
                     direct81.validate(installation_roots(),p);result={'id':store.add(p)}
                 elif self.path=='/jobs/cancel':
@@ -555,7 +566,7 @@ if __name__=='__main__':
             session.parent.mkdir(parents=True,exist_ok=True)
             with os.fdopen(os.open(session,os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o600),'w',encoding='ascii') as f:f.write(TOKEN)
         except OSError:session=None
-    print('\nPromptDock local FreeVideo bridge / 12.0.10 Standalone',flush=True)
+    print('\nPromptDock local FreeVideo bridge / 12.0.11 Standalone',flush=True)
     print('Local address: http://127.0.0.1:8796',flush=True)
     print('Copy this one-time token into the FreeVideo tab. Do not share it:',flush=True)
     if not BOOT: print(TOKEN,flush=True)
