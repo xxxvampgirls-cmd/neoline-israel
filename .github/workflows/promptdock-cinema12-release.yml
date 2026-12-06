@@ -54,7 +54,9 @@ jobs:
           node --check studio11_link.js
           node --check studio11_boot.js
           node build-source/test_bridge_version.js
-          go build -trimpath -ldflags="-H windowsgui" -o PromptDock.exe build-source/launcher81.go
+          node --check studio82.js
+          python build-source/test_bridge_handover.py
+          go build -trimpath -ldflags="-H windowsgui" -o PromptDock.exe build-source/launcher81.go build-source/launcher_switch.go build-source/launcher_fetch.go
       - name: Validate and publish Cinema edition
         working-directory: app
         env:
@@ -71,4 +73,4 @@ jobs:
           fi
           python publish82.py "$RUNNER_TEMP/promptdock-release"
           python -c 'import tempfile,pathlib,os,updater82 as u; p=pathlib.Path(os.environ["RUNNER_TEMP"])/"promptdock-release"/f"PromptDock_{u.VERSION}_Windows.zip"; t=tempfile.TemporaryDirectory(); u.extract(p,pathlib.Path(t.name))'
-          gh release create "$tag" "$RUNNER_TEMP/promptdock-release/PromptDock_${version}_Windows.zip" "$RUNNER_TEMP/promptdock-release/promptdock-update.json" --target "$(git rev-parse HEAD)" --title "PromptDock Cinema $version" --notes "FreeVideo connection diagnostics and discovery; direct generation navigation. Previous 3D fixes included." --prerelease
+          gh release create "$tag" "$RUNNER_TEMP/promptdock-release/PromptDock_${version}_Windows.zip" "$RUNNER_TEMP/promptdock-release/promptdock-update.json" --target "$(git rev-parse HEAD)" --title "PromptDock Cinema $version" --notes "Confirmed bridge handover, task protection, native HTTPS downloads, local verified ZIP import and progress." --prerelease
