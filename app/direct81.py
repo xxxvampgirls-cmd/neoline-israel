@@ -51,7 +51,7 @@ def discover_caches(root):
     def inspect(p,depth):
         try:
             p=p.resolve()
-            if p in seen:return False
+            if p in seen:return str(p) in ready
             seen.add(p)
             if len(seen)>2000:return False
             if (p/'manifest.json').is_file():
@@ -61,9 +61,9 @@ def discover_caches(root):
                 for x in sorted(p.iterdir())[:1000]:
                     if x.is_dir() and not x.is_symlink() and not (hasattr(x,'is_junction') and x.is_junction()):children.append(x)
                 if children:
-                    before=len(ready)
-                    for x in children:inspect(x,depth-1)
-                    if len(ready)>before:return True
+                    found=False
+                    for x in children:found=inspect(x,depth-1) or found
+                    if found:return True
             cache_manifest(p,root)
         except (ValueError,OSError) as e:incomplete.append({'path':str(p),'reason':str(e)})
         return False
@@ -225,7 +225,8 @@ def model_path(value,optional=False,checkpoint=False):
 def preparation_args(roots,p):
     if not isinstance(p,dict) or set(p)!={'engine','base','checkpoint','bf16_source'}:raise ValueError('Неверные параметры подготовки.')
     root,cmd,env=context(roots,p['engine'])
-    base=model_path(p['base']);checkpoint=model_path(p['checkpoint'],checkpoint=True);bf16=model_path(p['bf16_source'],optional=True)
+    base=model_path(p['base']);configured=recorded_path(root,'checkpoint')
+    raw=p['checkpoint'];checkpoint=model_path(raw,checkpoint=not (configured and configured.is_dir() and isinstance(raw,str) and raw==str(configured)));bf16=model_path(p['bf16_source'],optional=True)
     if base==checkpoint:raise ValueError('Базовая модель и checkpoint должны быть выбраны отдельно.')
     free=shutil.disk_usage(root).free
     if free<5*1024**3:raise ValueError('На диске меньше 5 ГБ. Подготовка остановлена; необходимо освободить место.')
