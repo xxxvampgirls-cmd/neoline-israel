@@ -270,6 +270,10 @@ def progress_event(state,e):
         fields={k:e.get(k) for k in ('serial','frames','frame_width','frame_height','duration_ms','step','total')}
         if all(type(fields[k]) is int for k in ('serial','frames','frame_width','frame_height')) and 1<=fields['frames']<=16 and 1<=fields['frame_width']<=336 and 1<=fields['frame_height']<=2048:state['preview']=fields
         return
+    if name=='encoder_phase':
+        state.update(phase='encoding',label='Подготовка и кодирование текста',event=name)
+        for key in ('done','total','unit','block','blocks','remaining_seconds'):state.pop(key,None)
+        return
     if name=='sampling_plan':
         state['plan']={k:e.get(k) for k in ('enabled','base_steps','refine_steps')};return
     if not isinstance(name,str) or name not in PHASES:return
@@ -324,16 +328,16 @@ def status():
     job=JOB
     if job is None:return {'state':'idle'}
     code=job['process'].poll();path=job['out']
-    state='running' if code is None else 'cancelled' if job.get('stop') else 'finished' if code==0 and path.is_file() else 'error'
+    state='running' if code is None or not job.get('finished_at') else 'cancelled' if job.get('stop') else 'finished' if code==0 and path.is_file() else 'error'
     progress,tail=telemetry(job,code is None)
     end=job.get('finished_at') or time.time()
     return {'id':job['id'],'state':state,'code':code,'output':str(path) if state=='finished' else '', 'expected_output':str(path),'uri':path.as_uri() if state=='finished' else '', 'log':tail,'seconds':round(end-job['started']),'progress':progress}
 
 def watch(job):
     code=job['process'].wait()
-    job['finished_at']=time.time()
     state='cancelled' if job['stop'] else 'finished' if code==0 and job['out'].is_file() else 'error'
-    store.change(job['id'],state,{'output':str(job['out']),'code':code})
+    try:store.change(job['id'],state,{'output':str(job['out']),'code':code})
+    finally:job['finished_at']=time.time()
 
 def stop():
     with LOCK:
