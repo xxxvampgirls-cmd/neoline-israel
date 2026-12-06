@@ -178,7 +178,8 @@ def probe(roots,value):
     return {'ok':p.returncode==0 and all(s in txt for s in required),'message':txt[-4000:],'help':txt}
 
 def validate(roots,p):
-    if not isinstance(p,dict) or set(p)!={'engine','cache','text','width','height','seconds','seed','base_steps','refine_steps','two_pass'}:raise ValueError('Invalid job fields')
+    required={'engine','cache','text','width','height','seconds','seed','base_steps','refine_steps','two_pass'}
+    if not isinstance(p,dict) or not required.issubset(p) or set(p)-required-{'live_preview'} or type(p.get('live_preview',True)) is not bool:raise ValueError('Invalid job fields')
     if not isinstance(p['text'],str) or not p['text'].strip() or len(p['text'])>40000:raise ValueError('Invalid prompt')
     for k,lo,hi in [('width',256,4096),('height',256,4096),('seconds',1,120),('seed',0,4294967295),('base_steps',1,32),('refine_steps',1,31)]:
         if type(p[k])!=int or not lo<=p[k]<=hi:raise ValueError('Invalid '+k)
@@ -219,9 +220,9 @@ def start(roots,p,job_id=None):
         outbase=store.DATA/'Results'
         out=outbase/time.strftime('%Y-%m-%d')/uuid.uuid4().hex;out.mkdir(parents=True)
         text=out/'prompt.txt';text.write_text(p['text'],encoding='utf-8');result=out/'video.mp4'
-        (out/'video.json').write_text(json.dumps({'text':p['text'],**{k:p[k] for k in ('width','height','seconds','seed','base_steps','refine_steps','two_pass')}},ensure_ascii=False),encoding='utf-8')
+        (out/'video.json').write_text(json.dumps({'text':p['text'],**{k:p[k] for k in ('width','height','seconds','seed','base_steps','refine_steps','two_pass')},'live_preview':p.get('live_preview',True)},ensure_ascii=False),encoding='utf-8')
         env['PYTHONUNBUFFERED']='1'
-        env['FREEVIDEO_FRAME_PREVIEW']='1'
+        env['FREEVIDEO_FRAME_PREVIEW']='1' if p.get('live_preview',True) else '0'
         args=cmd+['generate','--cache',str(cache),'--prompt-file',str(text),'--out',str(result)]+generation_install_args(root,test['help'])
         for k in ('width','height','seconds','seed','base_steps','refine_steps'):args.extend(['--'+k.replace('_','-'),str(p[k])])
         args.append('--two-pass' if p['two_pass'] else '--no-two-pass')
