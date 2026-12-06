@@ -7,16 +7,39 @@ LOCK=threading.Lock()
 JOB=None
 PREP_JOB=None
 
+def engine_record(root,name='machine.json'):
+    try:
+        p=Path(root)/name
+        if not p.is_file() or p.stat().st_size>4*1024*1024:return {}
+        d=json.loads(p.read_text(encoding='utf-8-sig'))
+        return d if isinstance(d,dict) else {}
+    except (OSError,ValueError):return {}
+
+def recorded_path(root,key,record='machine.json'):
+    v=engine_record(root,record).get(key)
+    if not isinstance(v,str) or not v or len(v)>2048:return None
+    try:
+        p=Path(v)
+        if not p.is_absolute():p=Path(root)/p
+        if str(p).startswith(('\\\\','//')):return None
+        p=p.resolve()
+        if str(p).startswith(('\\\\','//')):return None
+        return p
+    except (OSError,ValueError):return None
+
+def recorded_caches(root):
+    return list(dict.fromkeys(p for name in ('machine.json','prepared-cache.json') if (p:=recorded_path(root,'cache',name)) is not None))
+
 def cache_manifest(cache,root):
-    """Only structural readiness is checked; the engine validates model contents."""
+    """Structural readiness only; engine validates actual model contents."""
     cache=Path(cache).resolve();root=Path(root).resolve()
-    try:cache.relative_to(root)
-    except ValueError:raise ValueError('Кэш должен находиться внутри выбранного движка.')
+    external=cache in recorded_caches(root)
+    if not cache.is_relative_to(root) and not external:raise ValueError('Кэш должен находиться внутри движка или быть указан в его локальной конфигурации.')
     if cache==root or not cache.is_dir():raise ValueError('Папка подготовленного кэша не найдена.')
     p=cache/'manifest.json'
-    if not p.is_file():raise ValueError('Кэш не подготовлен: отсутствует manifest.json. Выберите другой кэш или завершите подготовку модели в FreeVideo. Файлы не удалены.')
+    if not p.is_file():raise ValueError('Кэш не подготовлен: отсутствует manifest.json. Файлы не удалены.')
     try:
-        p.resolve().relative_to(root)
+        p.resolve().relative_to(cache)
         if p.stat().st_size>16*1024*1024:raise ValueError('manifest.json слишком большой')
         data=json.loads(p.read_text(encoding='utf-8-sig'))
         if not isinstance(data,dict) or not data:raise ValueError('Пустой или неверный манифест')
@@ -24,26 +47,36 @@ def cache_manifest(cache,root):
     return data
 
 def discover_caches(root):
-    ready=[];incomplete=[]
+    ready=[];incomplete=[];seen=set()
+    def inspect(p,depth):
+        try:
+            p=p.resolve()
+            if p in seen:return False
+            seen.add(p)
+            if len(seen)>2000:return False
+            if (p/'manifest.json').is_file():
+                cache_manifest(p,root);ready.append(str(p));return True
+            if depth>0 and p.is_dir():
+                children=[]
+                for x in sorted(p.iterdir())[:1000]:
+                    if x.is_dir() and not x.is_symlink() and not (hasattr(x,'is_junction') and x.is_junction()):children.append(x)
+                if children:
+                    before=len(ready)
+                    for x in children:inspect(x,depth-1)
+                    if len(ready)>before:return True
+            cache_manifest(p,root)
+        except (ValueError,OSError) as e:incomplete.append({'path':str(p),'reason':str(e)})
+        return False
+    # The installer selects the exact hardware-specific cache in machine.json.
+    for p in recorded_caches(root):inspect(p,0)
+    # Official packages use prepared/edge-<revision>/<variant>/cache/manifest.json.
     for folder in (root/'prepared',root/'cache'):
         if not folder.is_dir():continue
+        if (folder/'manifest.json').is_file():inspect(folder,0);continue
         try:
-            candidates=sorted((x for x in folder.iterdir() if x.is_dir()),key=lambda x:x.name.casefold())[:1000]
-            if (folder/'manifest.json').is_file():candidates.insert(0,folder)
-        except OSError:continue
-        # Dedicated PromptDock preparation roots may contain an engine-named child.
-        nested=[]
-        for x in candidates:
-            if x.name.startswith('promptdock-') and not (x/'manifest.json').is_file():
-                try:
-                    children=[y for y in sorted(x.iterdir())[:100] if y.is_dir()]
-                    nested.extend(children or [x])
-                except OSError:nested.append(x)
-            else:nested.append(x)
-        for x in nested:
-            try:cache_manifest(x,root)
-            except (OSError,ValueError) as e:incomplete.append({'path':str(x),'reason':str(e)});continue
-            ready.append(str(x.resolve()))
+            for p in sorted(folder.iterdir())[:1000]:
+                if p.is_dir():inspect(p,3 if p.name.startswith(('edge-','promptdock-')) else 1)
+        except OSError:pass
     return list(dict.fromkeys(ready)),incomplete
 
 def engines(roots):
@@ -53,7 +86,13 @@ def engines(roots):
         if not p.is_file():continue
         if not (root/'models').is_dir():continue
         caches,incomplete=discover_caches(root)
-        rows.append({'root':str(root),'python':str(p),'caches':caches,'incomplete_caches':incomplete})
+        configured=recorded_caches(root)
+        preferred=next((str(x) for x in configured if str(x) in caches),'')
+        paths={}
+        for key in ('base','checkpoint','model_root'):
+            value=recorded_path(root,key)
+            if value is not None and value.exists():paths[key]=str(value)
+        rows.append({'root':str(root),'python':str(p),'caches':caches,'incomplete_caches':incomplete,'preferred_cache':preferred,'configured_models':paths})
     return rows
 
 def selected(roots, value):
@@ -67,6 +106,9 @@ def context(roots, value):
     env.pop('PROMPTDOCK_BOOT_TOKEN',None)
     comfy=root.parent/'ComfyUI'
     if comfy.is_dir():env['FREEVIDEO_COMFY_ROOT']=str(comfy)
+    for key,var in (('model_root','FREEVIDEO_MODEL_ROOT'),('vdn_root','FREEVIDEO_VDN_ROOT'),('comfy_root','FREEVIDEO_COMFY_ROOT'),('comfy_python','FREEVIDEO_COMFY_PYTHON')):
+        value=recorded_path(root,key)
+        if value is not None and value.exists():env[var]=str(value)
     # Use the installed environment, not a guessed source revision.
     cmd=[str(py),'-B','-X','utf8','-c','from freevideo_engine.cli import main; main()']
     return root,cmd,env
@@ -144,6 +186,8 @@ def prepare_running():
 def model_candidates(roots,engine):
     root,_=selected(roots,engine)
     paths=[root/'models',root.parent/'ComfyUI'/'models']
+    configured=recorded_path(root,'model_root')
+    if configured and configured.is_dir():paths.insert(0,configured)
     files=[];folders=[];seen=set();count=0;truncated=False
     for base in paths:
         if not base.is_dir():continue
