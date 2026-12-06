@@ -6,18 +6,44 @@ from pathlib import Path
 LOCK=threading.Lock()
 JOB=None
 
+def cache_manifest(cache,root):
+    """Only structural readiness is checked; the engine validates model contents."""
+    cache=Path(cache).resolve();root=Path(root).resolve()
+    try:cache.relative_to(root)
+    except ValueError:raise ValueError('Кэш должен находиться внутри выбранного движка.')
+    if cache==root or not cache.is_dir():raise ValueError('Папка подготовленного кэша не найдена.')
+    p=cache/'manifest.json'
+    if not p.is_file():raise ValueError('Кэш не подготовлен: отсутствует manifest.json. Выберите другой кэш или завершите подготовку модели в FreeVideo. Файлы не удалены.')
+    try:
+        p.resolve().relative_to(root)
+        if p.stat().st_size>16*1024*1024:raise ValueError('manifest.json слишком большой')
+        data=json.loads(p.read_text(encoding='utf-8-sig'))
+        if not isinstance(data,dict) or not data:raise ValueError('Пустой или неверный манифест')
+    except (OSError,ValueError) as e:raise ValueError('Не удалось прочитать manifest.json: '+str(e)) from e
+    return data
+
+def discover_caches(root):
+    ready=[];incomplete=[]
+    for folder in (root/'prepared',root/'cache'):
+        if not folder.is_dir():continue
+        try:
+            candidates=sorted((x for x in folder.iterdir() if x.is_dir()),key=lambda x:x.name.casefold())[:1000]
+            if (folder/'manifest.json').is_file():candidates.insert(0,folder)
+        except OSError:continue
+        for x in candidates:
+            try:cache_manifest(x,root)
+            except (OSError,ValueError) as e:incomplete.append({'path':str(x),'reason':str(e)});continue
+            ready.append(str(x.resolve()))
+    return list(dict.fromkeys(ready)),incomplete
+
 def engines(roots):
     rows=[]
     for root in roots:
         p=root/'envs'/'unified'/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
         if not p.is_file():continue
         if not (root/'models').is_dir():continue
-        caches=[]
-        for folder in [root/'prepared',root/'cache']:
-            if folder.is_dir():
-                try:caches.extend(str(x) for x in list(folder.iterdir())[:100] if x.is_dir())
-                except OSError:pass
-        rows.append({'root':str(root),'python':str(p),'caches':caches})
+        caches,incomplete=discover_caches(root)
+        rows.append({'root':str(root),'python':str(p),'caches':caches,'incomplete_caches':incomplete})
     return rows
 
 def selected(roots, value):
@@ -49,8 +75,7 @@ def validate(roots,p):
     if type(p['two_pass'])!=bool or p['width']%32 or p['height']%32:raise ValueError('Invalid dimensions or pass setting')
     root,cmd,env=context(roots,p['engine']);cache=Path(p['cache']).resolve()
     # A prepared cache must already exist under the detected engine installation.
-    cache.relative_to(root.resolve())
-    if not cache.is_dir() or cache==root.resolve():raise ValueError('Select an existing prepared model cache')
+    cache_manifest(cache,root)
     return root,cmd,env,cache
 
 def start(roots,p,job_id=None):
@@ -86,7 +111,7 @@ def status():
     try:
         with log.open('rb') as f:f.seek(max(0,log.stat().st_size-16000));tail=f.read().decode('utf-8','replace')
     except OSError:tail=''
-    return {'state':'running' if code is None else 'cancelled' if job.get('stop') else 'finished' if code==0 and path.is_file() else 'error','code':code,'output':str(path),'uri':path.as_uri() if path.is_file() and code==0 else '', 'log':tail,'seconds':round(time.time()-job['started'])}
+    return {'state':'running' if code is None else 'cancelled' if job.get('stop') else 'finished' if code==0 and path.is_file() else 'error','code':code,'output':str(path) if path.is_file() and code==0 else '', 'expected_output':str(path),'uri':path.as_uri() if path.is_file() and code==0 else '', 'log':tail,'seconds':round(time.time()-job['started'])}
 
 
 def watch(job):
