@@ -9,11 +9,11 @@ let tiles=el('div','homegrid90');for(let [title,desc,img,dest] of [['Библи�
 let system=el('section','panel');let sy=el('p','notice','Система ещё не проверена.');let sr=btn('Проверить движки',async()=>{sr.disabled=true;try{let d=await local('/launcher/discover');sy.textContent=`FreeVideo: ${d.engines?.length||0} установок · API: ${d.ports?.length||0} · Ollama: ${d.ollama?'доступен':'не запущен'}`;}catch(e){sy.textContent=e.message}finally{sr.disabled=false}});system.append(el('h3','','Система'),sy,sr,btn('Открыть архив',()=>{setView('freevideo');$('fvArchive81').scrollIntoView({block:'start'})}));home.append(system);$('main').prepend(home);let hb=btn('⌂ Студия',()=>setView('home90'),'tab');hb.dataset.view='home90';document.querySelector('.headnav').prepend(hb);let oldView=setView;setView=function(v){oldView(v);home.hidden=v!=='home90';document.body.dataset.view=v;};
 // Queue: one visible control surface; explicit opt-in sequential mode for this window only.
 let queue=el('section','panel queue90 fv-queue81'),qs=el('p','notice','Загрузка очереди…'),ql=el('div','jobs90');
-let busy=false,reading=false,items=[],queueSignature='',auto=el('input');auto.type='checkbox';auto.checked=false;
+let busy=false,reading=null,items=[],queueSignature='',auto=el('input'),continuePending=false;auto.type='checkbox';auto.checked=false;
 const autoLabel=el('label','fv-auto81',' Автоматически запускать следующее после успеха');autoLabel.prepend(auto);
 const showHistory=el('input');showHistory.type='checkbox';const historyLabel=el('label','fv-auto81',' Показать историю');historyLabel.prepend(showHistory);
 queue.append(el('h3','','Очередь генерации'),el('p','muted','Новые задания сохраняются отдельно от текущей генерации.'),autoLabel,historyLabel);
-async function run(fn){if(busy)return;busy=true;try{await fn()}catch(e){auto.checked=false;qs.textContent=e.message}finally{busy=false}}
+async function run(fn){if(busy)return;busy=true;try{await fn()}catch(e){auto.checked=false;qs.textContent=e.message}finally{busy=false;maybeContinue()}}
 function drawQueue(){
  let shown=items.filter(j=>showHistory.checked||['queued','starting','running'].includes(j.state)).sort((a,b)=>{let rank=j=>['starting','running'].includes(j.state)?0:j.state==='queued'?1:2;return rank(a)-rank(b)||(rank(a)<2?a.created-b.created:b.created-a.created)});
  ql.replaceChildren();let labels={queued:'Ожидает',starting:'Подготовка',running:'Генерация',finished:'Готово',error:'Ошибка',cancelled:'Отменено',interrupted:'Прервано'};
@@ -23,7 +23,7 @@ function drawQueue(){
  qs.textContent='Ожидают: '+items.filter(x=>x.state==='queued').length+' · Активны: '+items.filter(x=>['starting','running'].includes(x.state)).length;
  next.disabled=items.some(x=>['starting','running'].includes(x.state))||!items.some(x=>x.state==='queued');
 }
-async function refresh(){if(reading)return;reading=true;try{let d=await local('/jobs/list');items=d.jobs||[];let sig=JSON.stringify(items.map(j=>[j.id,j.state]));if(sig!==queueSignature){queueSignature=sig;drawQueue()}}finally{reading=false}}
+async function refresh(){if(reading)return reading;reading=(async()=>{let d=await local('/jobs/list');items=d.jobs||[];let sig=JSON.stringify(items.map(j=>[j.id,j.state]));if(sig!==queueSignature){queueSignature=sig;drawQueue()}})();try{await reading}finally{reading=null}}
 async function nextJob(automatic){if(!automatic&&!confirm('Запустить следующее задание на локальной GPU?'))return;await local('/jobs/next',{});await window.pd90RefreshJob();await refresh()}
 async function addJob(){let p=window.pd90JobPayload();if($('fvPreview').checked)throw Error('Быстрый первый проход пока не поддерживается. Живое превью включено независимо.');if(!p.text||!p.engine||!p.cache)throw Error('Для очереди нужны промпт, движок и готовый кэш.');await local('/jobs/add',p);await refresh();notify('Новое задание добавлено.')}
 let qb=el('div','toolbar'),next=btn('▶ Следующее',()=>run(()=>nextJob(false)));
@@ -32,8 +32,9 @@ queue.append(qb,qs,ql);($('fvLiveGrid81')||$('freevideo')).append(queue);
 window.pdQueueAdd=()=>run(addJob);
 showHistory.onchange=drawQueue;
 auto.onchange=()=>{if(auto.checked&&!confirm('Автоматически продолжать очередь после успешной генерации, пока это окно открыто? При ошибке или остановке очередь будет поставлена на паузу.'))auto.checked=false};
-window.addEventListener('pd-queue-pause',()=>{auto.checked=false});
-window.addEventListener('pd-job-state',e=>{let d=e.detail.current,prev=e.detail.previous;if(['error','cancelled'].includes(d.state))auto.checked=false;refresh().catch(err=>qs.textContent=err.message);if(auto.checked&&prev?.state==='running'&&d.state==='finished'){run(async()=>{await refresh();if(!auto.checked)return;if(items.some(x=>x.state==='queued'))await nextJob(true)})}});
+window.addEventListener('pd-queue-pause',()=>{auto.checked=false;continuePending=false});
+function maybeContinue(){if(busy||!continuePending)return;continuePending=false;if(!auto.checked)return;run(async()=>{await refresh();if(auto.checked&&items.some(x=>x.state==='queued')&&!items.some(x=>['running','starting'].includes(x.state)))await nextJob(true)})}
+window.addEventListener('pd-job-state',e=>{let d=e.detail.current,prev=e.detail.previous;if(['error','cancelled'].includes(d.state)){auto.checked=false;continuePending=false}refresh().catch(err=>qs.textContent=err.message);if(auto.checked&&prev?.state==='running'&&d.state==='finished'){continuePending=true;maybeContinue()}});
 refresh().catch(e=>qs.textContent=e.message);setInterval(()=>{if(document.body.dataset.view==='freevideo')refresh().catch(e=>qs.textContent=e.message)},4000);
 // Director: offline split and optional Qwen storyboard. Existing shots remain until explicit append/replace.
 let director=el('section','panel director90');let source=el('textarea');source.rows=5;source.placeholder='Опишите ролик по-русски. Каждый абзац — отдельный кадр.';let model=el('input');model.value='qwen2.5:7b';model.placeholder='Локальная модель Ollama';let dur=el('input');dur.type='number';dur.min=1;dur.max=30;dur.value=5;let ds=el('p','notice','Локальное разбиение не переводит текст. AI-режим создаёт английские описания.');let result=el('div','director-result90'), draft=[];function draw(){result.replaceChildren();draft.forEach((x,i)=>{let r=el('div','job90'),n=el('input');n.type='number';n.min=1;n.max=120;n.value=x.seconds;n.onchange=()=>x.seconds=Math.max(1,Math.min(120,Math.round(Number(n.value)||5)));let t=el('textarea');t.rows=3;t.value=x.prompt;t.oninput=()=>x.prompt=t.value;r.append(el('b','','Кадр '+(i+1)),n,t);result.append(r)});ds.textContent=`Предложено кадров: ${draft.length}. Проверьте текст и добавьте в раскадровку.`}
