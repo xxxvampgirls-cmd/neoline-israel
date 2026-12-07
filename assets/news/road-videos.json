@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-06T18:08:06Z",
+  "updated": "2026-12-07T00:33:08Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-06T09:23:14Z",
+  "searchUpdated": "2026-12-07T00:33:08Z",
   "sources": [
     {
       "id": "news13",
@@ -49,15 +49,16 @@
     {
       "id": "dyPpiNkciOw",
       "title": "הקטל בכבישים נמשך: רוכב אופנוע נהרג סמוך למעלה אדומים",
-      "date": "2026-12-06T07:38:41Z",
       "source": "ynet",
       "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "reports",
-      "url": "https://www.youtube.com/watch?v=dyPpiNkciOw",
       "tags": [
         "reports"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-12-06T07:38:41Z",
+      "url": "https://www.youtube.com/watch?v=dyPpiNkciOw"
     },
     {
       "id": "TDQjAPCTyzs",
