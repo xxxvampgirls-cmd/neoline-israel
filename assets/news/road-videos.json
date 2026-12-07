@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-07T10:27:05Z",
+  "updated": "2026-12-07T23:59:07Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-07T00:33:08Z",
+  "searchUpdated": "2026-12-07T23:59:07Z",
   "sources": [
     {
       "id": "news13",
@@ -34,17 +34,31 @@
   ],
   "items": [
     {
-      "id": "1T1jV1XCtEU",
-      "title": "הגשם לא עוצר: כבישי תל אביב הפכו לנהרות",
-      "date": "2026-12-06T15:15:24Z",
+      "id": "1UenpZ_fuJw",
+      "title": "המשטרה חסמה כבישים בשכונה שבה ירו ללא הפסקה: \"עונש קולקטיבי\"",
+      "date": "2026-12-07T20:34:11Z",
       "source": "ynet",
       "publisher": "ynet",
+      "category": "police",
+      "url": "https://www.youtube.com/watch?v=1UenpZ_fuJw",
+      "tags": [
+        "police"
+      ],
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
+    {
+      "id": "1T1jV1XCtEU",
+      "title": "הגשם לא עוצר: כבישי תל אביב הפכו לנהרות",
+      "source": "ynet",
+      "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "reports",
-      "url": "https://www.youtube.com/watch?v=1T1jV1XCtEU",
       "tags": [
         "reports"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-12-06T15:15:24Z",
+      "url": "https://www.youtube.com/watch?v=1T1jV1XCtEU"
     },
     {
       "id": "dyPpiNkciOw",
