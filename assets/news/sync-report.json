@@ -1,5 +1,5 @@
 {
-  "attempted": "2026-12-08T04:40:02.188680Z",
+  "attempted": "2026-12-08T11:51:48.396116Z",
   "feeds": {
     "Walla · Авто": 30,
     "Walla · Безопасность": 30,
@@ -7,6 +7,7 @@
     "Walla · Все автомобили": 30,
     "Walla · Новости Израиля": 30,
     "The Jerusalem Post": 26,
+    "Arutz Sheva · Israel National News": 10,
     "Wheel · Автоновости": 10,
     "TheCar · Автоновости": 100,
     "Мицу · Камеры скорости": 2,
@@ -25,12 +26,12 @@
   "telegram": {
     "Дорожная полиция Израиля · Telegram": 0,
     "Полиция Израиля · Telegram": 0,
-    "Ихуд Ацала · Telegram": 89,
+    "Ихуд Ацала · Telegram": 86,
     "Алексей Железнов · Telegram": 3,
     "NEWSru.co.il · Telegram": 2,
     "Минтранс Израиля · Telegram": 0,
     "Calcalist · Telegram": 1,
-    "Маген Давид Адом · ДТП · Telegram": 69
+    "Маген Давид Адом · ДТП · Telegram": 66
   },
   "facebook": {},
   "facebookState": "not_configured",
@@ -39,7 +40,6 @@
   "discardedGoogleLinks": 0,
   "errors": {
     "The Times of Israel": "HTTPError: 403 Client Error: Forbidden for url: https://www.timesofisrael.com/feed/",
-    "Arutz Sheva · Israel National News": "HTTPError: 403 Client Error: Forbidden for url: https://www.inn.co.il/Rss.aspx",
     "Davar · Национальные новости": "HTTPError: 403 Client Error: Forbidden for url: https://www.davar1.co.il/feed/",
     "Israel Hayom": "HTTPError: 403 Client Error: Forbidden for url: https://www.israelhayom.co.il/rss.xml",
     "Минтранс Израиля · Новости": "HTTPError: 403 Client Error: Forbidden for url: https://www.gov.il/he/api/NewsApi/rss/48eaee91-0c97-4ef3-b364-5",
@@ -51,20 +51,20 @@
   "lawsStories": 0,
   "sourceCount": 15,
   "sources": {
-    "Maariv": 64,
+    "Maariv": 65,
+    "TheCar · Автоновости": 3,
     "Ихуд Ацала · Telegram": 65,
+    "Ynet": 12,
     "NEWSru.co.il · Telegram": 24,
     "Маген Давид Адом · ДТП · Telegram": 38,
     "Walla": 11,
     "The Jerusalem Post": 2,
-    "Ynet": 11,
     "Autonews Israel": 9,
-    "News08": 49,
+    "News08": 47,
     "Arutz Sheva · Israel National News": 7,
     "Srugim": 8,
     "Алексей Железнов · Telegram": 3,
-    "Wheel · Автоновости": 6,
-    "TheCar · Автоновости": 2,
+    "Wheel · Автоновости": 5,
     "Mako · Израиль": 1
   }
 }
