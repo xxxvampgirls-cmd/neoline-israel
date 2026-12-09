@@ -1,9 +1,9 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-08T22:35:38Z",
-  "status": "ok",
-  "sourceCount": 10,
+  "updated": "2026-12-09T07:52:38Z",
+  "status": "sources_unavailable",
+  "sourceCount": 0,
   "searchUpdated": "2026-12-08T22:35:38Z",
   "sources": [
     {
@@ -36,15 +36,16 @@
     {
       "id": "1UenpZ_fuJw",
       "title": "המשטרה חסמה כבישים בשכונה שבה ירו ללא הפסקה: \"עונש קולקטיבי\"",
-      "date": "2026-12-07T20:34:11Z",
       "source": "ynet",
       "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "police",
-      "url": "https://www.youtube.com/watch?v=1UenpZ_fuJw",
       "tags": [
         "police"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-12-07T20:34:11Z",
+      "url": "https://www.youtube.com/watch?v=1UenpZ_fuJw"
     },
     {
       "id": "1T1jV1XCtEU",
@@ -106,28 +107,30 @@
     {
       "id": "ItNuJJEB3Vs",
       "title": "חצה רמזורים אדומים, נסע נגד התנועה ונתפס",
-      "date": "2026-12-01T10:45:04Z",
       "source": "police",
       "publisher": "משטרת ישראל",
+      "channelId": "UCrwyHUb4iIrpknhP6MTvnww",
+      "localVerified": false,
       "category": "police",
-      "url": "https://www.youtube.com/watch?v=ItNuJJEB3Vs",
       "tags": [
         "police"
       ],
-      "channelId": "UCrwyHUb4iIrpknhP6MTvnww"
+      "date": "2026-12-01T10:45:04Z",
+      "url": "https://www.youtube.com/watch?v=ItNuJJEB3Vs"
     },
     {
       "id": "c7QBW8BMnCs",
       "title": "רחפן מתעד עבירות בכביש 31",
-      "date": "2026-11-30T13:37:21Z",
       "source": "police",
       "publisher": "משטרת ישראל",
+      "channelId": "UCrwyHUb4iIrpknhP6MTvnww",
+      "localVerified": false,
       "category": "police",
-      "url": "https://www.youtube.com/watch?v=c7QBW8BMnCs",
       "tags": [
         "police"
       ],
-      "channelId": "UCrwyHUb4iIrpknhP6MTvnww"
+      "date": "2026-11-30T13:37:21Z",
+      "url": "https://www.youtube.com/watch?v=c7QBW8BMnCs"
     },
     {
       "id": "KnoT4VaI_QE",
@@ -330,15 +333,16 @@
     {
       "id": "W-DCMoG3-L0",
       "title": "רחפני המשטרה נגד פורעי החוק בכבישים",
-      "date": "2026-11-10T14:18:20Z",
       "source": "police",
       "publisher": "משטרת ישראל",
+      "channelId": "UCrwyHUb4iIrpknhP6MTvnww",
+      "localVerified": false,
       "category": "police",
-      "url": "https://www.youtube.com/watch?v=W-DCMoG3-L0",
       "tags": [
         "police"
       ],
-      "channelId": "UCrwyHUb4iIrpknhP6MTvnww"
+      "date": "2026-11-10T14:18:20Z",
+      "url": "https://www.youtube.com/watch?v=W-DCMoG3-L0"
     }
   ]
 }
