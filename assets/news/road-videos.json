@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-09T23:40:22Z",
+  "updated": "2026-12-10T14:47:42Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-09T23:40:22Z",
+  "searchUpdated": "2026-12-10T14:47:42Z",
   "sources": [
     {
       "id": "news13",
@@ -327,19 +327,6 @@
       ],
       "date": "2026-11-14T00:00:00Z",
       "url": "https://www.youtube.com/watch?v=T4DCog8t0c8"
-    },
-    {
-      "id": "W-DCMoG3-L0",
-      "title": "רחפני המשטרה נגד פורעי החוק בכבישים",
-      "date": "2026-11-10T14:18:20Z",
-      "source": "police",
-      "publisher": "משטרת ישראל",
-      "category": "police",
-      "url": "https://www.youtube.com/watch?v=W-DCMoG3-L0",
-      "tags": [
-        "police"
-      ],
-      "channelId": "UCrwyHUb4iIrpknhP6MTvnww"
     }
   ]
 }
