@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-13T07:02:03Z",
+  "updated": "2026-12-13T23:01:56Z",
   "status": "ok",
-  "sourceCount": 1,
-  "searchUpdated": "2026-12-13T07:02:03Z",
+  "sourceCount": 10,
+  "searchUpdated": "2026-12-13T23:01:56Z",
   "sources": [
     {
       "id": "news13",
@@ -33,6 +33,32 @@
     }
   ],
   "items": [
+    {
+      "id": "sYwf_zC8Wzo",
+      "title": "לא נגענו: לינור סביניק התנגשה בקיר, קובי מחט וטילטיל נחלצו לעזרה",
+      "date": "2026-12-13T19:19:24Z",
+      "source": "ynet",
+      "publisher": "ynet",
+      "category": "accidents",
+      "url": "https://www.youtube.com/watch?v=sYwf_zC8Wzo",
+      "tags": [
+        "accidents"
+      ],
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
+    {
+      "id": "zERGUzZZqWo",
+      "title": "אכיפה נגד רוכבי קורקינטים חשמליים בחולון",
+      "date": "2026-12-13T13:00:31Z",
+      "source": "police",
+      "publisher": "משטרת ישראל",
+      "category": "police",
+      "url": "https://www.youtube.com/watch?v=zERGUzZZqWo",
+      "tags": [
+        "police"
+      ],
+      "channelId": "UCrwyHUb4iIrpknhP6MTvnww"
+    },
     {
       "id": "1UenpZ_fuJw",
       "title": "המשטרה חסמה כבישים בשכונה שבה ירו ללא הפסקה: \"עונש קולקטיבי\"",
