@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-13T23:01:56Z",
+  "updated": "2026-12-14T10:57:07Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-13T23:01:56Z",
@@ -338,21 +338,6 @@
       ],
       "date": "2026-11-19T15:03:51Z",
       "url": "https://www.youtube.com/watch?v=Qqa0339oIRM"
-    },
-    {
-      "id": "T4DCog8t0c8",
-      "title": "ג'יפ משטרתי ממוגן נסע באדום - והתנגש ברכב מנהלת בית ספר שנהרגה",
-      "source": "youtube",
-      "publisher": "ynet",
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
-      "localVerified": true,
-      "category": "accidents",
-      "tags": [
-        "accidents",
-        "police"
-      ],
-      "date": "2026-11-14T00:00:00Z",
-      "url": "https://www.youtube.com/watch?v=T4DCog8t0c8"
     }
   ]
 }
