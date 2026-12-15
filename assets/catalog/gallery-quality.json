@@ -1,10 +1,10 @@
 {
   "source": "assets/catalog/catalog.json",
-  "products": 54,
-  "validImages": 251,
-  "distinctPaths": 251,
+  "products": 56,
+  "validImages": 259,
+  "distinctPaths": 259,
   "confirmedDuplicatesOrBroken": 0,
-  "manualReviewFlags": 53,
+  "manualReviewFlags": 55,
   "errors": [],
   "review": [
     {
@@ -48,6 +48,10 @@
     {
       "product": "Neoline Мультитул Пассатижи L",
       "reason": "Fewer than 5 authentic photos (3)"
+    },
+    {
+      "product": "Задняя камера Neoline Flash 4K с кабелем Fuse Cord",
+      "reason": "Fewer than 5 authentic photos (2)"
     },
     {
       "product": "Задняя камера Neoline Spectrum",
@@ -290,6 +294,13 @@
       "image_a": "./assets/catalog/images/910715505247-1.webp",
       "image_b": "./assets/catalog/images/910715505247-6.webp",
       "metric": 22.93
+    },
+    {
+      "product": "Видеорегистратор Neoline Flash 4K",
+      "reason": "Similar photo angles; keep until reviewed",
+      "image_a": "./assets/catalog/images/736884529601-3.webp",
+      "image_b": "./assets/catalog/images/736884529601-6.webp",
+      "metric": 26.73
     }
   ],
   "note": "Rejects confirmed advertisements and wide saturated promo banners; retains genuine elongated product shots. Exact and perceptual duplicate checks also apply."
