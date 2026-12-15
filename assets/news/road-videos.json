@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-14T10:57:07Z",
+  "updated": "2026-12-15T08:53:32Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-13T23:01:56Z",
+  "searchUpdated": "2026-12-15T08:53:32Z",
   "sources": [
     {
       "id": "news13",
@@ -36,15 +36,16 @@
     {
       "id": "sYwf_zC8Wzo",
       "title": "לא נגענו: לינור סביניק התנגשה בקיר, קובי מחט וטילטיל נחלצו לעזרה",
-      "date": "2026-12-13T19:19:24Z",
       "source": "ynet",
       "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "accidents",
-      "url": "https://www.youtube.com/watch?v=sYwf_zC8Wzo",
       "tags": [
         "accidents"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-12-13T19:19:24Z",
+      "url": "https://www.youtube.com/watch?v=sYwf_zC8Wzo"
     },
     {
       "id": "zERGUzZZqWo",
