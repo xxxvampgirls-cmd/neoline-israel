@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-15T08:53:32Z",
+  "updated": "2026-12-16T04:30:15Z",
   "status": "ok",
-  "sourceCount": 10,
-  "searchUpdated": "2026-12-15T08:53:32Z",
+  "sourceCount": 9,
+  "searchUpdated": "2026-12-16T04:30:15Z",
   "sources": [
     {
       "id": "news13",
@@ -33,6 +33,58 @@
     }
   ],
   "items": [
+    {
+      "id": "dZBM29oCY1s",
+      "title": "הפקקים, התחבורה הציבורית והקטל בכבישים: האתגרים של שרת התחבורה החדשה",
+      "date": "2026-12-15T20:11:45Z",
+      "source": "news13",
+      "publisher": "חדשות 13",
+      "category": "reports",
+      "url": "https://www.youtube.com/watch?v=dZBM29oCY1s",
+      "tags": [
+        "reports"
+      ],
+      "channelId": "UCvQmPpU20hw1Trss_CVwaew"
+    },
+    {
+      "id": "p-Gwkog9Cws",
+      "title": "תאונה חריגה בניו יורק: מטוס אל על התנגש במטוס דלתא",
+      "date": "2026-12-15T19:14:31Z",
+      "source": "kan11",
+      "publisher": "כאן חדשות",
+      "category": "accidents",
+      "url": "https://www.youtube.com/watch?v=p-Gwkog9Cws",
+      "tags": [
+        "accidents"
+      ],
+      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg"
+    },
+    {
+      "id": "YbKFy5L2Wm4",
+      "title": "עם דגלים באמצע הכביש: קומץ של נערי גבעות חסמו את כביש 4",
+      "date": "2026-12-15T13:34:10Z",
+      "source": "ynet",
+      "publisher": "ynet",
+      "category": "reports",
+      "url": "https://www.youtube.com/watch?v=YbKFy5L2Wm4",
+      "tags": [
+        "reports"
+      ],
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
+    {
+      "id": "BHTuVghdh94",
+      "title": "שוטר תפס משטובה עם נהג ללא רישיון",
+      "date": "2026-12-15T11:03:16Z",
+      "source": "police",
+      "publisher": "משטרת ישראל",
+      "category": "police",
+      "url": "https://www.youtube.com/watch?v=BHTuVghdh94",
+      "tags": [
+        "police"
+      ],
+      "channelId": "UCrwyHUb4iIrpknhP6MTvnww"
+    },
     {
       "id": "sYwf_zC8Wzo",
       "title": "לא נגענו: לינור סביניק התנגשה בקיר, קובי מחט וטילטיל נחלצו לעזרה",
