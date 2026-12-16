@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-16T15:36:20Z",
+  "updated": "2026-12-16T23:11:39Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-16T04:30:15Z",
+  "searchUpdated": "2026-12-16T23:11:39Z",
   "sources": [
     {
       "id": "news13",
@@ -34,17 +34,44 @@
   ],
   "items": [
     {
-      "id": "sPeZygAsNcY",
-      "title": "מכות ודחיפות על הכביש: עימותים ומעצרים אלימים בהפגנת הימין בירושלים",
-      "date": "2026-12-16T07:07:11Z",
+      "id": "i9HR7Dsq64k",
+      "title": "תקרית חריגה בהפגנת הימין בקריית אתא: נער נדרס",
+      "date": "2026-12-16T21:04:17Z",
       "source": "ynet",
       "publisher": "ynet",
+      "category": "accidents",
+      "url": "https://www.youtube.com/watch?v=i9HR7Dsq64k",
+      "tags": [
+        "accidents"
+      ],
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
+    {
+      "id": "eZRMNQA6BmE",
+      "title": "במקביל, דווח כי מפגינים בקריית אתא שברו את מראת רכבו של נהג שעצר ויצא לצלם אותם (אורי סלע)",
+      "date": "2026-12-16T19:52:02Z",
+      "source": "kan11",
+      "publisher": "כאן חדשות",
+      "category": "police",
+      "url": "https://www.youtube.com/watch?v=eZRMNQA6BmE",
+      "tags": [
+        "police"
+      ],
+      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg"
+    },
+    {
+      "id": "sPeZygAsNcY",
+      "title": "מכות ודחיפות על הכביש: עימותים ומעצרים אלימים בהפגנת הימין בירושלים",
+      "source": "ynet",
+      "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "reports",
-      "url": "https://www.youtube.com/watch?v=sPeZygAsNcY",
       "tags": [
         "reports"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-12-16T07:07:11Z",
+      "url": "https://www.youtube.com/watch?v=sPeZygAsNcY"
     },
     {
       "id": "dZBM29oCY1s",
@@ -62,28 +89,30 @@
     {
       "id": "p-Gwkog9Cws",
       "title": "תאונה חריגה בניו יורק: מטוס אל על התנגש במטוס דלתא",
-      "date": "2026-12-15T19:14:31Z",
       "source": "kan11",
       "publisher": "כאן חדשות",
+      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg",
+      "localVerified": false,
       "category": "accidents",
-      "url": "https://www.youtube.com/watch?v=p-Gwkog9Cws",
       "tags": [
         "accidents"
       ],
-      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg"
+      "date": "2026-12-15T19:14:31Z",
+      "url": "https://www.youtube.com/watch?v=p-Gwkog9Cws"
     },
     {
       "id": "YbKFy5L2Wm4",
       "title": "עם דגלים באמצע הכביש: קומץ של נערי גבעות חסמו את כביש 4",
-      "date": "2026-12-15T13:34:10Z",
       "source": "ynet",
       "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "reports",
-      "url": "https://www.youtube.com/watch?v=YbKFy5L2Wm4",
       "tags": [
         "reports"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-12-15T13:34:10Z",
+      "url": "https://www.youtube.com/watch?v=YbKFy5L2Wm4"
     },
     {
       "id": "BHTuVghdh94",
