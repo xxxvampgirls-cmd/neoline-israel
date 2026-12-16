@@ -1,9 +1,9 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-16T04:30:15Z",
+  "updated": "2026-12-16T15:36:20Z",
   "status": "ok",
-  "sourceCount": 9,
+  "sourceCount": 10,
   "searchUpdated": "2026-12-16T04:30:15Z",
   "sources": [
     {
@@ -33,6 +33,19 @@
     }
   ],
   "items": [
+    {
+      "id": "sPeZygAsNcY",
+      "title": "מכות ודחיפות על הכביש: עימותים ומעצרים אלימים בהפגנת הימין בירושלים",
+      "date": "2026-12-16T07:07:11Z",
+      "source": "ynet",
+      "publisher": "ynet",
+      "category": "reports",
+      "url": "https://www.youtube.com/watch?v=sPeZygAsNcY",
+      "tags": [
+        "reports"
+      ],
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
     {
       "id": "dZBM29oCY1s",
       "title": "הפקקים, התחבורה הציבורית והקטל בכבישים: האתגרים של שרת התחבורה החדשה",
