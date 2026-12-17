@@ -1,5 +1,5 @@
 {
-  "attempted": "2026-12-16T22:24:57.026744Z",
+  "attempted": "2026-12-17T02:30:28.083115Z",
   "feeds": {
     "Walla · Авто": 30,
     "Walla · Безопасность": 30,
@@ -35,7 +35,7 @@
   },
   "facebook": {},
   "facebookState": "not_configured",
-  "new": 53,
+  "new": 54,
   "retained": 300,
   "discardedGoogleLinks": 0,
   "errors": {
@@ -52,8 +52,8 @@
   "sourceCount": 17,
   "sources": {
     "Ихуд Ацала · Telegram": 65,
-    "Arutz Sheva · Israel National News": 7,
     "Maariv": 65,
+    "Arutz Sheva · Israel National News": 7,
     "Маген Давид Адом · ДТП · Telegram": 45,
     "News08": 45,
     "Алексей Железнов · Telegram": 4,
