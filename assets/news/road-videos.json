@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-17T10:26:12Z",
+  "updated": "2026-12-17T16:50:45Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-16T23:11:39Z",
+  "searchUpdated": "2026-12-17T16:50:45Z",
   "sources": [
     {
       "id": "news13",
@@ -33,6 +33,19 @@
     }
   ],
   "items": [
+    {
+      "id": "ytQDXA2rs6M",
+      "title": "אילת: רכב איבד שליטה, התנגש בחלון בזכוכית - וצנח על רכבים חונים",
+      "date": "2026-12-17T12:50:52Z",
+      "source": "ynet",
+      "publisher": "ynet",
+      "category": "accidents",
+      "url": "https://www.youtube.com/watch?v=ytQDXA2rs6M",
+      "tags": [
+        "accidents"
+      ],
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
     {
       "id": "i9HR7Dsq64k",
       "title": "תקרית חריגה בהפגנת הימין בקריית אתא: נער נדרס",
