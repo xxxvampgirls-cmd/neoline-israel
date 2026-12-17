@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-17T16:50:45Z",
+  "updated": "2026-12-17T21:27:20Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-17T16:50:45Z",
@@ -34,6 +34,32 @@
   ],
   "items": [
     {
+      "id": "v2_4jdSverI",
+      "title": "\"חשבתי שזה הסוף\": רכב התעופף באוויר בתאונה באילת - ריאיון עם הנהגת",
+      "date": "2026-12-17T18:56:23Z",
+      "source": "kan11",
+      "publisher": "כאן חדשות",
+      "category": "accidents",
+      "url": "https://www.youtube.com/watch?v=v2_4jdSverI",
+      "tags": [
+        "accidents"
+      ],
+      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg"
+    },
+    {
+      "id": "In-9T0Wa8aY",
+      "title": "נער מכה רכב עם מקל - ונעצר בידי שוטר שמפיל אותו לרצפה",
+      "date": "2026-12-17T17:53:38Z",
+      "source": "ynet",
+      "publisher": "ynet",
+      "category": "police",
+      "url": "https://www.youtube.com/watch?v=In-9T0Wa8aY",
+      "tags": [
+        "police"
+      ],
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
+    {
       "id": "ytQDXA2rs6M",
       "title": "אילת: רכב איבד שליטה, התנגש בחלון בזכוכית - וצנח על רכבים חונים",
       "date": "2026-12-17T12:50:52Z",
@@ -49,28 +75,30 @@
     {
       "id": "i9HR7Dsq64k",
       "title": "תקרית חריגה בהפגנת הימין בקריית אתא: נער נדרס",
-      "date": "2026-12-16T21:04:17Z",
       "source": "ynet",
       "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "accidents",
-      "url": "https://www.youtube.com/watch?v=i9HR7Dsq64k",
       "tags": [
         "accidents"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-12-16T21:04:17Z",
+      "url": "https://www.youtube.com/watch?v=i9HR7Dsq64k"
     },
     {
       "id": "eZRMNQA6BmE",
       "title": "במקביל, דווח כי מפגינים בקריית אתא שברו את מראת רכבו של נהג שעצר ויצא לצלם אותם (אורי סלע)",
-      "date": "2026-12-16T19:52:02Z",
       "source": "kan11",
       "publisher": "כאן חדשות",
+      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg",
+      "localVerified": false,
       "category": "police",
-      "url": "https://www.youtube.com/watch?v=eZRMNQA6BmE",
       "tags": [
         "police"
       ],
-      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg"
+      "date": "2026-12-16T19:52:02Z",
+      "url": "https://www.youtube.com/watch?v=eZRMNQA6BmE"
     },
     {
       "id": "sPeZygAsNcY",
