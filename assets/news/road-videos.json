@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-18T00:56:58Z",
+  "updated": "2026-12-18T07:04:00Z",
   "status": "ok",
-  "sourceCount": 10,
-  "searchUpdated": "2026-12-17T16:50:45Z",
+  "sourceCount": 2,
+  "searchUpdated": "2026-12-18T07:04:00Z",
   "sources": [
     {
       "id": "news13",
@@ -49,28 +49,30 @@
     {
       "id": "In-9T0Wa8aY",
       "title": "נער מכה רכב עם מקל - ונעצר בידי שוטר שמפיל אותו לרצפה",
-      "date": "2026-12-17T17:53:38Z",
       "source": "ynet",
       "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "police",
-      "url": "https://www.youtube.com/watch?v=In-9T0Wa8aY",
       "tags": [
         "police"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-12-17T17:53:38Z",
+      "url": "https://www.youtube.com/watch?v=In-9T0Wa8aY"
     },
     {
       "id": "ytQDXA2rs6M",
       "title": "אילת: רכב איבד שליטה, התנגש בחלון בזכוכית - וצנח על רכבים חונים",
-      "date": "2026-12-17T12:50:52Z",
       "source": "ynet",
       "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "accidents",
-      "url": "https://www.youtube.com/watch?v=ytQDXA2rs6M",
       "tags": [
         "accidents"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-12-17T12:50:52Z",
+      "url": "https://www.youtube.com/watch?v=ytQDXA2rs6M"
     },
     {
       "id": "i9HR7Dsq64k",
@@ -117,15 +119,16 @@
     {
       "id": "dZBM29oCY1s",
       "title": "הפקקים, התחבורה הציבורית והקטל בכבישים: האתגרים של שרת התחבורה החדשה",
-      "date": "2026-12-15T20:11:45Z",
       "source": "news13",
       "publisher": "חדשות 13",
+      "channelId": "UCvQmPpU20hw1Trss_CVwaew",
+      "localVerified": false,
       "category": "reports",
-      "url": "https://www.youtube.com/watch?v=dZBM29oCY1s",
       "tags": [
         "reports"
       ],
-      "channelId": "UCvQmPpU20hw1Trss_CVwaew"
+      "date": "2026-12-15T20:11:45Z",
+      "url": "https://www.youtube.com/watch?v=dZBM29oCY1s"
     },
     {
       "id": "p-Gwkog9Cws",
