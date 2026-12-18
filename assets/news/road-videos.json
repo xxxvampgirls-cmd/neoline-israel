@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-18T19:12:04Z",
+  "updated": "2026-12-18T22:59:56Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-18T19:12:04Z",
@@ -36,15 +36,16 @@
     {
       "id": "v2_4jdSverI",
       "title": "\"חשבתי שזה הסוף\": רכב התעופף באוויר בתאונה באילת - ריאיון עם הנהגת",
-      "date": "2026-12-17T18:56:23Z",
       "source": "kan11",
       "publisher": "כאן חדשות",
+      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg",
+      "localVerified": false,
       "category": "accidents",
-      "url": "https://www.youtube.com/watch?v=v2_4jdSverI",
       "tags": [
         "accidents"
       ],
-      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg"
+      "date": "2026-12-17T18:56:23Z",
+      "url": "https://www.youtube.com/watch?v=v2_4jdSverI"
     },
     {
       "id": "In-9T0Wa8aY",
