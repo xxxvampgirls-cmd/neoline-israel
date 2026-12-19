@@ -2,8 +2,27 @@
   "version": 1,
   "retentionDays": 30,
   "lawsRetentionMonths": 6,
-  "updated": "2026-12-19T12:00:48.960370Z",
+  "updated": "2026-12-19T13:38:56.516727Z",
   "items": [
+    {
+      "id": "c3eeef66480d66b97c67",
+      "titleOriginal": "כביש 386 סמוך לאבן ספיר: רוכב אופנוע כבן 20 נפצע באורח בינוני",
+      "sourceLanguage": "he",
+      "date": "2026-12-19T12:20:08Z",
+      "url": "https://www.news08.net/road-386-even-sapir-motorcyclist-injured-december-2026/",
+      "publisher": "News08",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "כביש 386 סמוך לאבן ספיר: רוכב אופנוע כבן 20 נפצע באורח בינוני",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        }
+      },
+      "title": "כביש 386 סמוך לאבן ספיר: רוכב אופנוע כבן 20 נפצע באורח בינוני",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": false
+    },
     {
       "id": "25ec0d74a74b0d8468b4",
       "titleOriginal": "נהגים מדווחים על עומס תנועה בכביש 1 בשל חפץ חשוד",
@@ -36,37 +55,6 @@
       "translated": true
     },
     {
-      "id": "086ec9742b40012e4719",
-      "titleOriginal": "כביש 3 סמוך למחלף שורק: רוכב אופנוע בן 27 נפצע באורח בינוני",
-      "sourceLanguage": "he",
-      "date": "2026-12-19T07:37:39Z",
-      "url": "https://www.news08.net/road-3-sorek-interchange-motorcyclist-injured-december-2026/",
-      "publisher": "News08",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "כביש 3 סמוך למחלף שורק: רוכב אופנוע בן 27 נפצע באורח בינוני",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "3-й маршрут возле развязки Сорек: 27-летний мотоциклист получил травмы средней степени тяжести",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "Route 3 near the Sorek interchange: a 27-year-old motorcyclist was moderately injured",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "شارع رقم 3 بالقرب من تقاطع سوريك: أصيب سائق دراجة نارية يبلغ من العمر 27 عاما بجروح متوسطة",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "3-й маршрут возле развязки Сорек: 27-летний мотоциклист получил травмы средней степени тяжести",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
       "id": "29075ac1c5f7d02caad7",
       "titleOriginal": "ДТП в Рахате; мужчина получил тяжелые травмы",
       "sourceLanguage": "en",
@@ -94,6 +82,37 @@
         }
       },
       "title": "ДТП в Рахате; мужчина получил тяжелые травмы",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
+    },
+    {
+      "id": "086ec9742b40012e4719",
+      "titleOriginal": "כביש 3 סמוך למחלף שורק: רוכב אופנוע בן 27 נפצע באורח בינוני",
+      "sourceLanguage": "he",
+      "date": "2026-12-19T07:37:39Z",
+      "url": "https://www.news08.net/road-3-sorek-interchange-motorcyclist-injured-december-2026/",
+      "publisher": "News08",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "כביש 3 סמוך למחלף שורק: רוכב אופנוע בן 27 נפצע באורח בינוני",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "3-й маршрут возле развязки Сорек: 27-летний мотоциклист получил травмы средней степени тяжести",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "Route 3 near the Sorek interchange: a 27-year-old motorcyclist was moderately injured",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "شارع رقم 3 بالقرب من تقاطع سوريك: أصيب سائق دراجة نارية يبلغ من العمر 27 عاما بجروح متوسطة",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "3-й маршрут возле развязки Сорек: 27-летний мотоциклист получил травмы средней степени тяжести",
       "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
       "translated": true
     },
@@ -129,37 +148,6 @@
       "translated": true
     },
     {
-      "id": "7df99f7623dad5c504d5",
-      "titleOriginal": "רהט: צעיר כבן 20 פונה במצב קשה לאחר שככל הנראה נפגע בתאונת דרכים",
-      "sourceLanguage": "he",
-      "date": "2026-12-19T06:16:33Z",
-      "url": "https://www.news08.net/rahat-young-man-seriously-injured-suspected-crash-december-2026/",
-      "publisher": "News08",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "רהט: צעיר כבן 20 פונה במצב קשה לאחר שככל הנראה נפגע בתאונת דרכים",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "Рахат: 20-летний мужчина был эвакуирован в тяжелом состоянии после, по-видимому, ранения в автокатастрофе.",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "Rahat: A 20-year-old man was evacuated in serious condition after apparently being injured in a car accident",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "رهط: تم إجلاء شاب يبلغ من العمر 20 عاما في حالة خطيرة بعد إصابته على ما يبدو في حادث سيارة",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "Рахат: 20-летний мужчина был эвакуирован в тяжелом состоянии после, по-видимому, ранения в автокатастрофе.",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
       "id": "3420889e668692d995ec",
       "titleOriginal": "יונדאי / משקיעה מיליארדים בהקמת דאטה סנטר, 20,000 מעבדים",
       "sourceLanguage": "he",
@@ -188,6 +176,37 @@
       },
       "title": "Hyundai/ инвестирует миллиарды в создание дата-центра, 20 000 процессоров",
       "summary": "Материал об автомобиле или автомобильном рынке Израиля. Подробности — на сайте издания.",
+      "translated": true
+    },
+    {
+      "id": "7df99f7623dad5c504d5",
+      "titleOriginal": "רהט: צעיר כבן 20 פונה במצב קשה לאחר שככל הנראה נפגע בתאונת דרכים",
+      "sourceLanguage": "he",
+      "date": "2026-12-19T06:16:33Z",
+      "url": "https://www.news08.net/rahat-young-man-seriously-injured-suspected-crash-december-2026/",
+      "publisher": "News08",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "רהט: צעיר כבן 20 פונה במצב קשה לאחר שככל הנראה נפגע בתאונת דרכים",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Рахат: 20-летний мужчина был эвакуирован в тяжелом состоянии после, по-видимому, ранения в автокатастрофе.",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "Rahat: A 20-year-old man was evacuated in serious condition after apparently being injured in a car accident",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "رهط: تم إجلاء شاب يبلغ من العمر 20 عاما في حالة خطيرة بعد إصابته على ما يبدو في حادث سيارة",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Рахат: 20-летний мужчина был эвакуирован в тяжелом состоянии после, по-видимому, ранения в автокатастрофе.",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
       "translated": true
     },
     {
@@ -9271,37 +9290,6 @@
       },
       "title": "В 12:14 на горячую линию 101 MDA в районе Гильбоа поступило сообщение о мужчине, который был доставлен в станцию ​​MDA в Кфар-Манде после того, как получил травму в автокатастрофе. Медики и фельдшеры МДА оказывают медицинскую помощь и направляют в Се",
       "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
-      "id": "8743f585aeede66fa917",
-      "titleOriginal": "פורסם הרכב הקבינט המדיני-ביטחוני של הממשלה בראשות איזנקוט",
-      "sourceLanguage": "he",
-      "date": "2026-12-10T10:21:12Z",
-      "url": "https://www.inn.co.il/flashes/1144938",
-      "publisher": "Arutz Sheva · Israel National News",
-      "category": "cars",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "פורסם הרכב הקבינט המדיני-ביטחוני של הממשלה בראשות איזנקוט",
-          "summary": "כתבה על מכוניות או שוק הרכב בישראל. פרטים באתר המקור."
-        },
-        "ru": {
-          "title": "Опубликован состав кабинета политической безопасности правительства, возглавляемого Айзенкотом",
-          "summary": "Материал об автомобиле или автомобильном рынке Израиля. Подробности — на сайте издания."
-        },
-        "en": {
-          "title": "The composition of the political-security cabinet of the government headed by Eisenkot was published",
-          "summary": "An update about vehicles or Israel's car market. Details are available at the source."
-        },
-        "ar": {
-          "title": "وتم نشر تشكيلة المجلس السياسي الأمني ​​للحكومة برئاسة آيزنكوت",
-          "summary": "تحديث عن السيارات أو سوق المركبات في إسرائيل. التفاصيل في المصدر."
-        }
-      },
-      "title": "Опубликован состав кабинета политической безопасности правительства, возглавляемого Айзенкотом",
-      "summary": "Материал об автомобиле или автомобильном рынке Израиля. Подробности — на сайте издания.",
       "translated": true
     }
   ]
