@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-19T15:34:33Z",
+  "updated": "2026-12-19T19:55:58Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-19T09:34:47Z",
@@ -34,6 +34,19 @@
   ],
   "items": [
     {
+      "id": "FGg_t5fjhR0",
+      "title": "כך נערכים במשטרה להתמודד עם חסימות הכבישים ומקרי אלימות במחאות הימין",
+      "date": "2026-12-19T19:48:08Z",
+      "source": "kan11",
+      "publisher": "כאן חדשות",
+      "category": "police",
+      "url": "https://www.youtube.com/watch?v=FGg_t5fjhR0",
+      "tags": [
+        "police"
+      ],
+      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg"
+    },
+    {
       "id": "v2_4jdSverI",
       "title": "\"חשבתי שזה הסוף\": רכב התעופף באוויר בתאונה באילת - ריאיון עם הנהגת",
       "source": "kan11",
@@ -50,15 +63,16 @@
     {
       "id": "In-9T0Wa8aY",
       "title": "נער מכה רכב עם מקל - ונעצר בידי שוטר שמפיל אותו לרצפה",
-      "date": "2026-12-17T17:53:38Z",
       "source": "ynet",
       "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "police",
-      "url": "https://www.youtube.com/watch?v=In-9T0Wa8aY",
       "tags": [
         "police"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-12-17T17:53:38Z",
+      "url": "https://www.youtube.com/watch?v=In-9T0Wa8aY"
     },
     {
       "id": "ytQDXA2rs6M",
