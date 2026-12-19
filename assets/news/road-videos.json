@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-19T19:55:58Z",
+  "updated": "2026-12-19T23:22:02Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-19T09:34:47Z",
+  "searchUpdated": "2026-12-19T23:22:02Z",
   "sources": [
     {
       "id": "news13",
