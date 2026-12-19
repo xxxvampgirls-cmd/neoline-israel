@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-19T09:34:47Z",
+  "updated": "2026-12-19T15:34:33Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-19T09:34:47Z",
@@ -462,20 +462,6 @@
       ],
       "date": "2026-11-20T06:53:38Z",
       "url": "https://www.youtube.com/watch?v=V4EVtjnCCKE"
-    },
-    {
-      "id": "Qqa0339oIRM",
-      "title": "ירושלים: שוטר רכב על אופנוע לתוך הפגנת החרדים - שפוזרה באמצעות אלות ורימוני הלם",
-      "source": "ynet",
-      "publisher": "ynet",
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
-      "localVerified": false,
-      "category": "police",
-      "tags": [
-        "police"
-      ],
-      "date": "2026-11-19T15:03:51Z",
-      "url": "https://www.youtube.com/watch?v=Qqa0339oIRM"
     }
   ]
 }
