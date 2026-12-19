@@ -1,5 +1,5 @@
 """Experimental direct local FreeVideo CLI runner. No shell or automatic installs."""
-import json, os, subprocess, threading, time, uuid, shutil, base64, math
+import json, os, subprocess, threading, time, uuid, shutil, base64, math, stat
 import studio90_store as store
 from pathlib import Path
 
@@ -325,19 +325,32 @@ def telemetry(job,running):
     else:state.pop('preview',None)
     return state,'\n\n'.join(tails)[-27000:]
 
+def terminal_result(job,code):
+    """Use one completion rule for the monitor and persistent queue."""
+    if job.get('stop'):return 'cancelled',''
+    if code!=0:return 'error',f'FreeVideo завершился с кодом {code}.'
+    try:
+        result=job['out'].stat()
+        if stat.S_ISREG(result.st_mode) and result.st_size>0:return 'finished',''
+    except OSError:pass
+    return 'error','FreeVideo завершился, но не создал непустой MP4. Настройки задания сохранены; проверьте журнал и повторите запуск.'
+
 def status():
     job=JOB
     if job is None:return {'state':'idle'}
     code=job['process'].poll();path=job['out']
-    state='running' if code is None or not job.get('finished_at') else 'cancelled' if job.get('stop') else 'finished' if code==0 and path.is_file() else 'error'
+    state,error=('running','') if code is None or not job.get('finished_at') else terminal_result(job,code)
     progress,tail=telemetry(job,code is None)
+    if error:tail=(tail+'\n\n'+error).strip()
     end=job.get('finished_at') or time.time()
     return {'id':job['id'],'state':state,'code':code,'output':str(path) if state=='finished' else '', 'expected_output':str(path),'uri':path.as_uri() if state=='finished' else '', 'log':tail,'seconds':round(end-job['started']),'progress':progress}
 
 def watch(job):
     code=job['process'].wait()
-    state='cancelled' if job['stop'] else 'finished' if code==0 and job['out'].is_file() else 'error'
-    try:store.change(job['id'],state,{'output':str(job['out']),'code':code})
+    state,error=terminal_result(job,code)
+    result={'output':str(job['out']),'code':code}
+    if error:result['error']=error
+    try:store.change(job['id'],state,result)
     finally:job['finished_at']=time.time()
 
 def stop():
