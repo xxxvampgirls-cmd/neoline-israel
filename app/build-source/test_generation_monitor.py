@@ -34,6 +34,37 @@ with tempfile.TemporaryDirectory() as tmp:
     assert 'preview' not in d.telemetry({'out':out,'log':log},False)[0]
     with worker.open('a') as f:f.write('{"event":"frame_preview_clear"}\n')
     assert 'preview' not in d.telemetry({'out':out,'log':log},True)[0]
+    # A clean process exit can leave an empty MP4. The monitor, queue and
+    # gallery must not disagree or automatically continue as if it succeeded.
+    import unittest.mock as mock
+    for content,code,stopped,expected in [
+        (None,0,False,'error'),
+        (b'',0,False,'error'),
+        (b'nonempty output fixture',0,False,'finished'),
+        (b'partial output',1,False,'error'),
+        (b'partial output',0,True,'cancelled'),
+    ]:
+        if out.exists():out.unlink()
+        if content is not None:out.write_bytes(content)
+        process=NS(poll=lambda:code,wait=lambda:code)
+        job={'id':'same-queued-task','process':process,'out':out,'log':log,
+             'started':time.time(),'finished_at':None,'stop':stopped}
+        with mock.patch.object(d,'JOB',job),mock.patch.object(d.store,'change') as change:
+            assert d.status()['state']=='running'  # not committed to queue history yet
+            d.watch(job)
+            current=d.status()
+            assert current['state']==expected,current
+            args=change.call_args.args
+            assert args[:2]==(job['id'],expected),args
+            assert args[2]['output']==current['expected_output']==str(out)
+            if expected=='finished':
+                assert current['output']==str(out) and current['uri']==out.as_uri()
+            else:
+                assert not current['output'] and not current['uri']
+            if expected=='error':
+                assert args[2]['error'] in current['log']
+            if expected=='error' and code==0:
+                assert 'непустой MP4' in current['log']
     cache=root/'prepared'/'ready';cache.mkdir(parents=True)
     (cache/'manifest.json').write_text('{"test":true}')
     d.context=lambda *a:(root,[],{})
