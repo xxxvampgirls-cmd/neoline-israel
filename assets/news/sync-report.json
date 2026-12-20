@@ -1,12 +1,12 @@
 {
-  "attempted": "2026-12-19T23:27:48.777940Z",
+  "attempted": "2026-12-20T02:19:08.543218Z",
   "feeds": {
     "Walla · Авто": 30,
     "Walla · Безопасность": 30,
     "Walla · Право и страхование": 30,
     "Walla · Все автомобили": 30,
     "Walla · Новости Израиля": 30,
-    "The Jerusalem Post": 26,
+    "The Jerusalem Post": 25,
     "Arutz Sheva · Israel National News": 10,
     "Wheel · Автоновости": 10,
     "TheCar · Автоновости": 100,
@@ -35,7 +35,7 @@
   },
   "facebook": {},
   "facebookState": "not_configured",
-  "new": 63,
+  "new": 59,
   "retained": 300,
   "discardedGoogleLinks": 0,
   "errors": {
