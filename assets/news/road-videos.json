@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-20T08:39:58Z",
+  "updated": "2026-12-20T15:24:46Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-19T23:22:02Z",
+  "searchUpdated": "2026-12-20T15:24:46Z",
   "sources": [
     {
       "id": "news13",
@@ -133,15 +133,16 @@
     {
       "id": "dZBM29oCY1s",
       "title": "הפקקים, התחבורה הציבורית והקטל בכבישים: האתגרים של שרת התחבורה החדשה",
-      "date": "2026-12-15T20:11:45Z",
       "source": "news13",
       "publisher": "חדשות 13",
+      "channelId": "UCvQmPpU20hw1Trss_CVwaew",
+      "localVerified": false,
       "category": "reports",
-      "url": "https://www.youtube.com/watch?v=dZBM29oCY1s",
       "tags": [
         "reports"
       ],
-      "channelId": "UCvQmPpU20hw1Trss_CVwaew"
+      "date": "2026-12-15T20:11:45Z",
+      "url": "https://www.youtube.com/watch?v=dZBM29oCY1s"
     },
     {
       "id": "p-Gwkog9Cws",
