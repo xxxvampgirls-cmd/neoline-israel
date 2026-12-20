@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-20T15:24:46Z",
+  "updated": "2026-12-20T19:30:26Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-20T15:24:46Z",
@@ -36,15 +36,16 @@
     {
       "id": "FGg_t5fjhR0",
       "title": "כך נערכים במשטרה להתמודד עם חסימות הכבישים ומקרי אלימות במחאות הימין",
-      "date": "2026-12-19T19:48:08Z",
       "source": "kan11",
       "publisher": "כאן חדשות",
+      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg",
+      "localVerified": false,
       "category": "police",
-      "url": "https://www.youtube.com/watch?v=FGg_t5fjhR0",
       "tags": [
         "police"
       ],
-      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg"
+      "date": "2026-12-19T19:48:08Z",
+      "url": "https://www.youtube.com/watch?v=FGg_t5fjhR0"
     },
     {
       "id": "v2_4jdSverI",
