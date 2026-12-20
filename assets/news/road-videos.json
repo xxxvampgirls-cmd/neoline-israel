@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-20T02:14:33Z",
+  "updated": "2026-12-20T08:39:58Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-19T23:22:02Z",
@@ -462,20 +462,6 @@
       ],
       "date": "2026-11-23T07:15:31Z",
       "url": "https://www.youtube.com/watch?v=rJLrnE8KqAc"
-    },
-    {
-      "id": "V4EVtjnCCKE",
-      "title": "במבצע אכיפה נרחב: המשטרה מבשרת לנהגים שקיבלו קנס - ב-SMS",
-      "source": "news13",
-      "publisher": "חדשות 13",
-      "channelId": "UCvQmPpU20hw1Trss_CVwaew",
-      "localVerified": false,
-      "category": "police",
-      "tags": [
-        "police"
-      ],
-      "date": "2026-11-20T06:53:38Z",
-      "url": "https://www.youtube.com/watch?v=V4EVtjnCCKE"
     }
   ]
 }
