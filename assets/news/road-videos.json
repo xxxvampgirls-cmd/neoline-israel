@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-20T19:30:26Z",
+  "updated": "2026-12-20T22:45:26Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-20T15:24:46Z",
@@ -33,6 +33,19 @@
     }
   ],
   "items": [
+    {
+      "id": "jsOEpo1eBDw",
+      "title": "המדרחובים כובשים את ת״א - האם הם יצליחו להחליף את הכבישים? | משחקי הכיס",
+      "date": "2026-12-20T19:40:23Z",
+      "source": "kan11",
+      "publisher": "כאן חדשות",
+      "category": "reports",
+      "url": "https://www.youtube.com/watch?v=jsOEpo1eBDw",
+      "tags": [
+        "reports"
+      ],
+      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg"
+    },
     {
       "id": "FGg_t5fjhR0",
       "title": "כך נערכים במשטרה להתמודד עם חסימות הכבישים ומקרי אלימות במחאות הימין",
