@@ -1,10 +1,10 @@
 {
   "source": "assets/catalog/catalog.json",
-  "products": 56,
-  "validImages": 259,
-  "distinctPaths": 259,
+  "products": 59,
+  "validImages": 265,
+  "distinctPaths": 265,
   "confirmedDuplicatesOrBroken": 0,
-  "manualReviewFlags": 55,
+  "manualReviewFlags": 59,
   "errors": [],
   "review": [
     {
@@ -269,6 +269,22 @@
       "reason": "Shared photo file data across products",
       "image_a": "./assets/catalog/images/84595738561-6.webp",
       "image_b": "./assets/catalog/images/869134258859-6.webp"
+    },
+    {
+      "product": "Сигнатурный радар-детектор Neoline X-COP 7100R",
+      "reason": "No verified photo"
+    },
+    {
+      "product": "Сигнатурный радар-детектор Neoline X-COP 7100R",
+      "reason": "Fewer than 5 authentic photos (0)"
+    },
+    {
+      "product": "Сигнатурный радар-детектор Neoline X-COP 8100R",
+      "reason": "No verified photo"
+    },
+    {
+      "product": "Сигнатурный радар-детектор Neoline X-COP 8100R",
+      "reason": "Fewer than 5 authentic photos (0)"
     },
     {
       "product": "Видеорегистратор Neoline Argus 4K",
