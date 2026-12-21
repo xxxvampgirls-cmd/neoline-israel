@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "https://neoline.ru/shop/",
-  "updated": "2026-12-14T20:59:29.794573+00:00",
+  "updated": "2026-12-21T11:54:26.041645+00:00",
   "products": [
     {
       "id": 133214697389,
@@ -2758,6 +2758,45 @@
       ]
     },
     {
+      "id": 445034140434,
+      "name": "Neoline Радар-детектор X-COP 7800s Wi-Fi Black RU",
+      "category": "radar",
+      "group": "Радар-детекторы",
+      "description": "Neoline Радар-детектор X-COP 7800s Wi-Fi Black RU — радар-детекторы. Модуль LNA EXD 2.5 специально разработан для детектирования всех радарных комплексов в России. Значительно усиливает слабые сигналы от всех маломощных радаров для достижения максимальной дальности детектирования. Особенно полезен для обнаружении радаров «в спину». Дальность детектирования на 150% выше, чем у радар-детекторов без усилителей. X-COP 7800s Wi-Fi Black заблаговременно детектирует все маломощные радары России. Основные параметры: Голосовой пакет (Мария, Пётр) для X-COP 7800s Wi-Fi Black RU: Скачать; Прошивка RD 1 для X-COP 7800s Wi-Fi Black RU: Скачать; Прошивка GPS 2 для X-COP 7800s Wi-Fi Black RU: Скачать; База",
+      "specs": [
+        {
+          "label": "Голосовой пакет (Мария, Пётр) для X-COP 7800s Wi-Fi Black RU",
+          "value": "Скачать"
+        },
+        {
+          "label": "Прошивка RD 1 для X-COP 7800s Wi-Fi Black RU",
+          "value": "Скачать"
+        },
+        {
+          "label": "Прошивка GPS 2 для X-COP 7800s Wi-Fi Black RU",
+          "value": "Скачать"
+        },
+        {
+          "label": "База радаров (РФ+СНГ) для X-COP 7800s Wi-Fi Black RU",
+          "value": "Ссылка"
+        }
+      ],
+      "source": "https://neoline.ru/shop/neoline-x-cop-7800s-wi-fi-black-ru/",
+      "images": [
+        "./assets/catalog/images/445034140434-1.webp",
+        "./assets/catalog/images/445034140434-2.webp",
+        "./assets/catalog/images/445034140434-3.webp",
+        "./assets/catalog/images/445034140434-4.webp",
+        "./assets/catalog/images/445034140434-5.webp",
+        "./assets/catalog/images/445034140434-6.webp"
+      ],
+      "spec": [
+        "Скачать",
+        "Скачать",
+        "Скачать"
+      ]
+    },
+    {
       "id": 1069082480124,
       "name": "Радар-детектор Neoline X-COP 6200s EXD2.5 Wi-Fi",
       "category": "radar",
@@ -3038,6 +3077,28 @@
         "Есть",
         "Есть"
       ]
+    },
+    {
+      "id": 368526610701,
+      "name": "Сигнатурный радар-детектор Neoline X-COP 7100R",
+      "category": "radar",
+      "group": "Аксессуары",
+      "description": "Сигнатурный радар-детектор Neoline X-COP 7100R — аксессуары.",
+      "specs": [],
+      "source": "https://neoline.ru/shop/signaturnyy-radar-detektor-neoline-x-cop-7100r-/",
+      "images": [],
+      "spec": []
+    },
+    {
+      "id": 775500965985,
+      "name": "Сигнатурный радар-детектор Neoline X-COP 8100R",
+      "category": "radar",
+      "group": "Аксессуары",
+      "description": "Сигнатурный радар-детектор Neoline X-COP 8100R — аксессуары.",
+      "specs": [],
+      "source": "https://neoline.ru/shop/signaturnyy-radar-detektor-neoline-x-cop-8100r-/",
+      "images": [],
+      "spec": []
     },
     {
       "id": 910715505247,

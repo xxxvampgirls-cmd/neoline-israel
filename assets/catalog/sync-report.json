@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-12-14T20:59:29.794573+00:00",
+  "timestamp": "2026-12-21T11:54:26.041645+00:00",
   "categories": {
     "gibridy": 7,
     "videoregistratory": 11,
-    "radar-detektory": 2,
-    "aksessuary": 31,
+    "radar-detektory": 3,
+    "aksessuary": 34,
     "akustika": 0,
     "discount": 0
   },
-  "discovered": 56,
+  "discovered": 59,
   "unparsedUrls": [],
-  "parsed": 56,
-  "photos": 259,
+  "parsed": 59,
+  "photos": 265,
   "uniquePhotosPerProduct": {
     "Neoline Fuse Cord X77 для X77 с креплением": 5,
     "Neoline Hardwire Kit (G-Tech X3x/X7x)": 4,
@@ -61,8 +61,11 @@
     "Гибрид видеорегистратора с радар-детектором Neoline X-COP CITYSMART": 6,
     "Гибрид видеорегистратора с радар-детектором Neoline X-COP ROADMASTER": 6,
     "Сигнатурный гибрид Neoline DEEPSCAN WI-FI BLACK": 6,
+    "Neoline Радар-детектор X-COP 7800s Wi-Fi Black RU": 6,
     "Радар-детектор Neoline X-COP 6200s EXD2.5 Wi-Fi": 6,
     "Радар-детектор Neoline X-COP 8700s EXD2.5 Wi-Fi": 6,
+    "Сигнатурный радар-детектор Neoline X-COP 7100R": 0,
+    "Сигнатурный радар-детектор Neoline X-COP 8100R": 0,
     "Видеорегистратор Neoline Argus 4K": 6,
     "Видеорегистратор Neoline Flash 2K Wi-Fi": 6,
     "Видеорегистратор Neoline Flash 4K": 6,
@@ -92,9 +95,13 @@
     "Компрессор автомобильный Neoline Dela-S",
     "Крепление к лобовому стеклу для радар-детекторов Х-СОР Neoline X-COP Holder",
     "Магнитное крепление для радар-детектора Neoline 6000s/c, 6200s",
-    "Поляризационный фильтр Neoline CPL 93"
+    "Поляризационный фильтр Neoline CPL 93",
+    "Сигнатурный радар-детектор Neoline X-COP 7100R",
+    "Сигнатурный радар-детектор Neoline X-COP 8100R"
   ],
   "withoutPhotos": [
-    "Компрессор автомобильный Neoline Dela-B"
+    "Компрессор автомобильный Neoline Dela-B",
+    "Сигнатурный радар-детектор Neoline X-COP 7100R",
+    "Сигнатурный радар-детектор Neoline X-COP 8100R"
   ]
 }
