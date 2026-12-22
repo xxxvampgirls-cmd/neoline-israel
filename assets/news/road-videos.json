@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-22T02:20:26Z",
+  "updated": "2026-12-22T09:26:26Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-22T02:20:26Z",
@@ -33,6 +33,19 @@
     }
   ],
   "items": [
+    {
+      "id": "e3BaPT3mVqk",
+      "title": "\"ללא שינוי באכיפה - המצב רק יחמיר\": שנה קטלנית בכבישים",
+      "date": "2026-12-22T07:29:18Z",
+      "source": "news13",
+      "publisher": "חדשות 13",
+      "category": "police",
+      "url": "https://www.youtube.com/watch?v=e3BaPT3mVqk",
+      "tags": [
+        "police"
+      ],
+      "channelId": "UCvQmPpU20hw1Trss_CVwaew"
+    },
     {
       "id": "i7wgLU2FrfY",
       "title": "שנה קטלנית בכבישים: 30 רוכבי דו-גלגלי חשמלי נהרגו, כפול מ-2025",
