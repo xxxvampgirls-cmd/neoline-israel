@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-23T18:07:37Z",
+  "updated": "2026-12-23T23:26:35Z",
   "status": "ok",
   "sourceTimeMeaning": "Telegram post timestamp; may differ from original external video upload",
   "sources": {
@@ -12,7 +12,7 @@
     "alexavni": 0
   },
   "errors": {},
-  "new": 1,
+  "new": 0,
   "items": [
     {
       "id": "17489a763fcc0462f1eb",

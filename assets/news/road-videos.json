@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-23T18:07:30Z",
+  "updated": "2026-12-23T23:26:21Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-23T10:44:18Z",
+  "searchUpdated": "2026-12-23T23:26:21Z",
   "sources": [
     {
       "id": "news13",
@@ -488,20 +488,6 @@
       ],
       "date": "2026-11-25T20:05:18Z",
       "url": "https://www.youtube.com/watch?v=jBazClkJ-Yg"
-    },
-    {
-      "id": "fQ6yMhHrUVg",
-      "title": "צפצפת? שילמת: הערים שמחלקות קנסות על צפירות מיותרות בכביש",
-      "source": "news13",
-      "publisher": "חדשות 13",
-      "channelId": "UCvQmPpU20hw1Trss_CVwaew",
-      "localVerified": false,
-      "category": "police",
-      "tags": [
-        "police"
-      ],
-      "date": "2026-11-23T21:11:33Z",
-      "url": "https://www.youtube.com/watch?v=fQ6yMhHrUVg"
     }
   ]
 }
