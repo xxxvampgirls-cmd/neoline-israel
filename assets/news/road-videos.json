@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-23T10:44:18Z",
+  "updated": "2026-12-23T18:07:30Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-23T10:44:18Z",
@@ -62,15 +62,16 @@
     {
       "id": "e3BaPT3mVqk",
       "title": "\"ללא שינוי באכיפה - המצב רק יחמיר\": שנה קטלנית בכבישים",
-      "date": "2026-12-22T07:29:18Z",
       "source": "news13",
       "publisher": "חדשות 13",
+      "channelId": "UCvQmPpU20hw1Trss_CVwaew",
+      "localVerified": false,
       "category": "police",
-      "url": "https://www.youtube.com/watch?v=e3BaPT3mVqk",
       "tags": [
         "police"
       ],
-      "channelId": "UCvQmPpU20hw1Trss_CVwaew"
+      "date": "2026-12-22T07:29:18Z",
+      "url": "https://www.youtube.com/watch?v=e3BaPT3mVqk"
     },
     {
       "id": "i7wgLU2FrfY",
@@ -501,21 +502,6 @@
       ],
       "date": "2026-11-23T21:11:33Z",
       "url": "https://www.youtube.com/watch?v=fQ6yMhHrUVg"
-    },
-    {
-      "id": "2mw0uo7Djh0",
-      "title": "רגע לפני התאונה הקשה: מפקד משטרת התנועה הארצית בבילוי קריוקי עם עינת שרוף",
-      "source": "ynet",
-      "publisher": "ynet",
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
-      "localVerified": false,
-      "category": "accidents",
-      "tags": [
-        "accidents",
-        "police"
-      ],
-      "date": "2026-11-23T13:30:29Z",
-      "url": "https://www.youtube.com/watch?v=2mw0uo7Djh0"
     }
   ]
 }
