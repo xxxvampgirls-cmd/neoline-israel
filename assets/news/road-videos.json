@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-23T02:48:52Z",
+  "updated": "2026-12-23T10:44:18Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-22T17:07:33Z",
+  "searchUpdated": "2026-12-23T10:44:18Z",
   "sources": [
     {
       "id": "news13",
@@ -33,6 +33,19 @@
     }
   ],
   "items": [
+    {
+      "id": "TVRLbrFmZfc",
+      "title": "מפגינים חרדים חסמו את כביש 4 והציתו עץ בגלל מעצר עריק",
+      "date": "2026-12-23T10:28:18Z",
+      "source": "ynet",
+      "publisher": "ynet",
+      "category": "reports",
+      "url": "https://www.youtube.com/watch?v=TVRLbrFmZfc",
+      "tags": [
+        "reports"
+      ],
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
     {
       "id": "g_QxYKxJ3Og",
       "title": "הרוג ופצוע קשה בהתהפכות רכב שטח בנגב",
@@ -503,20 +516,6 @@
       ],
       "date": "2026-11-23T13:30:29Z",
       "url": "https://www.youtube.com/watch?v=2mw0uo7Djh0"
-    },
-    {
-      "id": "rJLrnE8KqAc",
-      "title": "מפקד משטרת התנועה הארצית פגע עם רכב ברוכב אופניים, מצבו בינוני",
-      "source": "ynet",
-      "publisher": "ynet",
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
-      "localVerified": false,
-      "category": "police",
-      "tags": [
-        "police"
-      ],
-      "date": "2026-11-23T07:15:31Z",
-      "url": "https://www.youtube.com/watch?v=rJLrnE8KqAc"
     }
   ]
 }
