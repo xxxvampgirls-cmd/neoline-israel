@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-24T19:09:14Z",
+  "updated": "2026-12-24T23:42:18Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-24T11:52:03Z",
@@ -33,6 +33,19 @@
     }
   ],
   "items": [
+    {
+      "id": "S70-RgoXaQE",
+      "title": "מפגין נדרס בהפגנה ברחובות, בן גביר הגיע לעזרתו",
+      "date": "2026-12-24T19:27:06Z",
+      "source": "ynet",
+      "publisher": "ynet",
+      "category": "accidents",
+      "url": "https://www.youtube.com/watch?v=S70-RgoXaQE",
+      "tags": [
+        "accidents"
+      ],
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
     {
       "id": "TVRLbrFmZfc",
       "title": "מפגינים חרדים חסמו את כביש 4 והציתו עץ בגלל מעצר עריק",
