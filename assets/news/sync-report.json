@@ -1,5 +1,5 @@
 {
-  "attempted": "2026-12-23T22:08:06.989135Z",
+  "attempted": "2026-12-24T01:55:41.432403Z",
   "feeds": {
     "Walla · Авто": 30,
     "Walla · Безопасность": 30,
@@ -7,6 +7,7 @@
     "Walla · Все автомобили": 30,
     "Walla · Новости Израиля": 30,
     "The Jerusalem Post": 26,
+    "Arutz Sheva · Israel National News": 10,
     "Wheel · Автоновости": 10,
     "TheCar · Автоновости": 100,
     "Мицу · Камеры скорости": 2,
@@ -26,21 +27,20 @@
   "telegram": {
     "Дорожная полиция Израиля · Telegram": 0,
     "Полиция Израиля · Telegram": 0,
-    "Ихуд Ацала · Telegram": 85,
+    "Ихуд Ацала · Telegram": 83,
     "Алексей Железнов · Telegram": 1,
     "NEWSru.co.il · Telegram": 4,
     "Минтранс Израиля · Telegram": 3,
     "Calcalist · Telegram": 5,
-    "Маген Давид Адом · ДТП · Telegram": 71
+    "Маген Давид Адом · ДТП · Telegram": 72
   },
   "facebook": {},
   "facebookState": "not_configured",
-  "new": 49,
+  "new": 53,
   "retained": 300,
   "discardedGoogleLinks": 0,
   "errors": {
     "The Times of Israel": "HTTPError: 403 Client Error: Forbidden for url: https://www.timesofisrael.com/feed/",
-    "Arutz Sheva · Israel National News": "HTTPError: 403 Client Error: Forbidden for url: https://www.inn.co.il/Rss.aspx",
     "Davar · Национальные новости": "HTTPError: 403 Client Error: Forbidden for url: https://www.davar1.co.il/feed/",
     "Israel Hayom": "HTTPError: 403 Client Error: Forbidden for url: https://www.israelhayom.co.il/rss.xml",
     "Israel Hayom · English": "HTTPError: 403 Client Error: Forbidden for url: https://www.israelhayom.com/feed/"
@@ -51,20 +51,20 @@
   "lawsStories": 1,
   "sourceCount": 16,
   "sources": {
+    "Маген Давид Адом · ДТП · Telegram": 49,
+    "Ynet": 9,
+    "Arutz Sheva · Israel National News": 17,
+    "Maariv": 55,
+    "Walla": 8,
     "Ихуд Ацала · Telegram": 65,
-    "Маген Давид Адом · ДТП · Telegram": 50,
-    "Maariv": 56,
     "Autonews Israel": 6,
-    "News08": 59,
-    "Ynet": 8,
+    "News08": 58,
     "Srugim": 5,
     "NEWSru.co.il · Telegram": 10,
     "TheCar · Автоновости": 4,
     "The Jerusalem Post": 6,
     "Алексей Железнов · Telegram": 1,
-    "Arutz Sheva · Israel National News": 16,
     "Haaretz": 3,
-    "Walla": 7,
     "Calcalist · Telegram": 1,
     "Wheel · Автоновости": 3
   }
