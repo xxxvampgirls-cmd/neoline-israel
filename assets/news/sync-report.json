@@ -1,5 +1,5 @@
 {
-  "attempted": "2026-12-24T01:55:41.432403Z",
+  "attempted": "2026-12-24T02:29:40.943438Z",
   "feeds": {
     "Walla · Авто": 30,
     "Walla · Безопасность": 30,
@@ -36,7 +36,7 @@
   },
   "facebook": {},
   "facebookState": "not_configured",
-  "new": 53,
+  "new": 50,
   "retained": 300,
   "discardedGoogleLinks": 0,
   "errors": {
