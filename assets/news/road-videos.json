@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-25T15:03:29Z",
+  "updated": "2026-12-25T20:48:04Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-25T06:50:30Z",
+  "searchUpdated": "2026-12-25T20:48:04Z",
   "sources": [
     {
       "id": "news13",
@@ -33,6 +33,19 @@
     }
   ],
   "items": [
+    {
+      "id": "T0CtwHtYBTg",
+      "title": "פוחדים לצאת מהבית: נהגי מוניות ערבים מדברים על החשש מתקיפות גזעניות בכביש",
+      "date": "2026-12-25T19:55:27Z",
+      "source": "kan11",
+      "publisher": "כאן חדשות",
+      "category": "reports",
+      "url": "https://www.youtube.com/watch?v=T0CtwHtYBTg",
+      "tags": [
+        "reports"
+      ],
+      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg"
+    },
     {
       "id": "W7DtWKNrIDk",
       "title": "מצלמות הרכב חשפו: שוטרות תנועה פיברקו דו\"ח לחיילת",
@@ -503,20 +516,6 @@
       ],
       "date": "2026-11-26T10:16:10Z",
       "url": "https://www.youtube.com/watch?v=FveQm-Nl51s"
-    },
-    {
-      "id": "jBazClkJ-Yg",
-      "title": "מפגינים חרדים חסמו את התנועה בצומת גבעת משה בירושלים",
-      "source": "ynet",
-      "publisher": "ynet",
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
-      "localVerified": false,
-      "category": "reports",
-      "tags": [
-        "reports"
-      ],
-      "date": "2026-11-25T20:05:18Z",
-      "url": "https://www.youtube.com/watch?v=jBazClkJ-Yg"
     }
   ]
 }
