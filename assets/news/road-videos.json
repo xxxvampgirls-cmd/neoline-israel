@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-26T20:17:39Z",
+  "updated": "2026-12-26T23:56:04Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-26T08:57:03Z",
+  "searchUpdated": "2026-12-26T23:56:04Z",
   "sources": [
     {
       "id": "news13",
@@ -75,15 +75,16 @@
     {
       "id": "S70-RgoXaQE",
       "title": "מפגין נדרס בהפגנה ברחובות, בן גביר הגיע לעזרתו",
-      "date": "2026-12-24T19:27:06Z",
       "source": "ynet",
       "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "accidents",
-      "url": "https://www.youtube.com/watch?v=S70-RgoXaQE",
       "tags": [
         "accidents"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-12-24T19:27:06Z",
+      "url": "https://www.youtube.com/watch?v=S70-RgoXaQE"
     },
     {
       "id": "TVRLbrFmZfc",
