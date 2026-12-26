@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-26T08:57:03Z",
+  "updated": "2026-12-26T15:50:32Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-26T08:57:03Z",
@@ -502,20 +502,6 @@
       ],
       "date": "2026-11-26T18:27:56Z",
       "url": "https://www.youtube.com/watch?v=XRvc9a2jUJg"
-    },
-    {
-      "id": "FveQm-Nl51s",
-      "title": "מכלית דלק התהפכה, מכוניות עלו באש: 31 הרוגים באסון בכביש המהיר במצרים",
-      "source": "ynet",
-      "publisher": "ynet",
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
-      "localVerified": false,
-      "category": "accidents",
-      "tags": [
-        "accidents"
-      ],
-      "date": "2026-11-26T10:16:10Z",
-      "url": "https://www.youtube.com/watch?v=FveQm-Nl51s"
     }
   ]
 }
