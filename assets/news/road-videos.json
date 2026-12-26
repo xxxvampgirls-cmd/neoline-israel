@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-26T15:50:32Z",
+  "updated": "2026-12-26T20:17:39Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-26T08:57:03Z",
@@ -33,6 +33,19 @@
     }
   ],
   "items": [
+    {
+      "id": "FfQAOfuLFrE",
+      "title": "רצים על הכביש המהיר: מפגינים פרצו מחסומי משטרה בדרך לאיילון; פרשים הגיעו למקום",
+      "date": "2026-12-26T19:39:24Z",
+      "source": "ynet",
+      "publisher": "ynet",
+      "category": "police",
+      "url": "https://www.youtube.com/watch?v=FfQAOfuLFrE",
+      "tags": [
+        "police"
+      ],
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
     {
       "id": "T0CtwHtYBTg",
       "title": "פוחדים לצאת מהבית: נהגי מוניות ערבים מדברים על החשש מתקיפות גזעניות בכביש",
@@ -474,34 +487,6 @@
       ],
       "date": "2026-11-28T07:18:21Z",
       "url": "https://www.youtube.com/watch?v=Ykn109j_K9s"
-    },
-    {
-      "id": "hOUzkcf9w5c",
-      "title": "תאונה קשה במעלה אדומים: ליעם ויינשטיין בן השנתיים נהרג - חשד לפגע וברח",
-      "source": "kan11",
-      "publisher": "כאן חדשות",
-      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg",
-      "localVerified": false,
-      "category": "accidents",
-      "tags": [
-        "accidents"
-      ],
-      "date": "2026-11-26T19:07:52Z",
-      "url": "https://www.youtube.com/watch?v=hOUzkcf9w5c"
-    },
-    {
-      "id": "XRvc9a2jUJg",
-      "title": "פגע וברח במעלה אדומים: הובא למנוחות ליעם וויינשטיין בן השנתיים שנהרג בתאונת דרכים",
-      "source": "i24he",
-      "publisher": "i24NEWS עברית",
-      "channelId": "UCisowXt5wZkp2sR3rFh9lnQ",
-      "localVerified": false,
-      "category": "accidents",
-      "tags": [
-        "accidents"
-      ],
-      "date": "2026-11-26T18:27:56Z",
-      "url": "https://www.youtube.com/watch?v=XRvc9a2jUJg"
     }
   ]
 }
