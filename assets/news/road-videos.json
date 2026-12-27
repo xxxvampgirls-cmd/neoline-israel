@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-27T19:02:48Z",
+  "updated": "2026-12-27T23:09:53Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-27T13:52:02Z",
@@ -63,15 +63,16 @@
     {
       "id": "T0CtwHtYBTg",
       "title": "פוחדים לצאת מהבית: נהגי מוניות ערבים מדברים על החשש מתקיפות גזעניות בכביש",
-      "date": "2026-12-25T19:55:27Z",
       "source": "kan11",
       "publisher": "כאן חדשות",
+      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg",
+      "localVerified": false,
       "category": "reports",
-      "url": "https://www.youtube.com/watch?v=T0CtwHtYBTg",
       "tags": [
         "reports"
       ],
-      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg"
+      "date": "2026-12-25T19:55:27Z",
+      "url": "https://www.youtube.com/watch?v=T0CtwHtYBTg"
     },
     {
       "id": "W7DtWKNrIDk",
