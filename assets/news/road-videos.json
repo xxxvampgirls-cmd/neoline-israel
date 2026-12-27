@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-27T13:52:02Z",
+  "updated": "2026-12-27T19:02:48Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-27T13:52:02Z",
@@ -33,6 +33,19 @@
     }
   ],
   "items": [
+    {
+      "id": "B0UThLiNcuM",
+      "title": "\"שרפו את כל ת\"א\": הצתות, זריקת אבנים ועקירת רמזורים בהפגנות בקפלן",
+      "date": "2026-12-27T18:40:56Z",
+      "source": "kan11",
+      "publisher": "כאן חדשות",
+      "category": "reports",
+      "url": "https://www.youtube.com/watch?v=B0UThLiNcuM",
+      "tags": [
+        "reports"
+      ],
+      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg"
+    },
     {
       "id": "FfQAOfuLFrE",
       "title": "רצים על הכביש המהיר: מפגינים פרצו מחסומי משטרה בדרך לאיילון; פרשים הגיעו למקום",
