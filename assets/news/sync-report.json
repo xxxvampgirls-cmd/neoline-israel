@@ -1,5 +1,5 @@
 {
-  "attempted": "2026-12-26T22:44:08.013084Z",
+  "attempted": "2026-12-27T02:00:00.999538Z",
   "feeds": {
     "Walla · Авто": 30,
     "Walla · Безопасность": 30,
@@ -7,7 +7,6 @@
     "Walla · Все автомобили": 30,
     "Walla · Новости Израиля": 30,
     "The Jerusalem Post": 26,
-    "Arutz Sheva · Israel National News": 10,
     "Wheel · Автоновости": 10,
     "TheCar · Автоновости": 100,
     "Мицу · Камеры скорости": 2,
@@ -27,20 +26,21 @@
   "telegram": {
     "Дорожная полиция Израиля · Telegram": 0,
     "Полиция Израиля · Telegram": 0,
-    "Ихуд Ацала · Telegram": 87,
+    "Ихуд Ацала · Telegram": 86,
     "Алексей Железнов · Telegram": 1,
     "NEWSru.co.il · Telegram": 10,
     "Минтранс Израиля · Telegram": 3,
     "Calcalist · Telegram": 4,
-    "Маген Давид Адом · ДТП · Telegram": 75
+    "Маген Давид Адом · ДТП · Telegram": 74
   },
   "facebook": {},
   "facebookState": "not_configured",
-  "new": 80,
+  "new": 65,
   "retained": 300,
   "discardedGoogleLinks": 0,
   "errors": {
     "The Times of Israel": "HTTPError: 403 Client Error: Forbidden for url: https://www.timesofisrael.com/feed/",
+    "Arutz Sheva · Israel National News": "HTTPError: 403 Client Error: Forbidden for url: https://www.inn.co.il/Rss.aspx",
     "Davar · Национальные новости": "HTTPError: 403 Client Error: Forbidden for url: https://www.davar1.co.il/feed/",
     "Israel Hayom": "HTTPError: 403 Client Error: Forbidden for url: https://www.israelhayom.co.il/rss.xml",
     "Israel Hayom · English": "HTTPError: 403 Client Error: Forbidden for url: https://www.israelhayom.com/feed/"
@@ -52,14 +52,14 @@
   "sourceCount": 17,
   "sources": {
     "Arutz Sheva · Israel National News": 18,
+    "Ynet": 13,
     "Ихуд Ацала · Telegram": 65,
-    "News08": 47,
+    "News08": 46,
     "Maariv": 65,
     "Маген Давид Адом · ДТП · Telegram": 37,
     "Srugim": 8,
     "Walla": 8,
     "Autonews Israel": 6,
-    "Ynet": 12,
     "NEWSru.co.il · Telegram": 19,
     "TheCar · Автоновости": 3,
     "Mako · Израиль": 2,
