@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-28T12:15:21Z",
+  "updated": "2026-12-28T22:53:37Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-28T03:09:47Z",
+  "searchUpdated": "2026-12-28T22:53:37Z",
   "sources": [
     {
       "id": "news13",
@@ -34,17 +34,31 @@
   ],
   "items": [
     {
-      "id": "B0UThLiNcuM",
-      "title": "\"שרפו את כל ת\"א\": הצתות, זריקת אבנים ועקירת רמזורים בהפגנות בקפלן",
-      "date": "2026-12-27T18:40:56Z",
-      "source": "kan11",
-      "publisher": "כאן חדשות",
+      "id": "w9ZTA-OHtRo",
+      "title": "המהפכה הסינית: הרכבים שמציפים את הכבישים - ומובילים במכירות",
+      "date": "2026-12-28T15:11:37Z",
+      "source": "news13",
+      "publisher": "חדשות 13",
       "category": "reports",
-      "url": "https://www.youtube.com/watch?v=B0UThLiNcuM",
+      "url": "https://www.youtube.com/watch?v=w9ZTA-OHtRo",
       "tags": [
         "reports"
       ],
-      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg"
+      "channelId": "UCvQmPpU20hw1Trss_CVwaew"
+    },
+    {
+      "id": "B0UThLiNcuM",
+      "title": "\"שרפו את כל ת\"א\": הצתות, זריקת אבנים ועקירת רמזורים בהפגנות בקפלן",
+      "source": "kan11",
+      "publisher": "כאן חדשות",
+      "channelId": "UC_HwfTAcjBESKZRJq6BTCpg",
+      "localVerified": false,
+      "category": "reports",
+      "tags": [
+        "reports"
+      ],
+      "date": "2026-12-27T18:40:56Z",
+      "url": "https://www.youtube.com/watch?v=B0UThLiNcuM"
     },
     {
       "id": "FfQAOfuLFrE",
@@ -77,15 +91,16 @@
     {
       "id": "W7DtWKNrIDk",
       "title": "מצלמות הרכב חשפו: שוטרות תנועה פיברקו דו\"ח לחיילת",
-      "date": "2026-12-25T08:56:16Z",
       "source": "news13",
       "publisher": "חדשות 13",
+      "channelId": "UCvQmPpU20hw1Trss_CVwaew",
+      "localVerified": false,
       "category": "police",
-      "url": "https://www.youtube.com/watch?v=W7DtWKNrIDk",
       "tags": [
         "police"
       ],
-      "channelId": "UCvQmPpU20hw1Trss_CVwaew"
+      "date": "2026-12-25T08:56:16Z",
+      "url": "https://www.youtube.com/watch?v=W7DtWKNrIDk"
     },
     {
       "id": "S70-RgoXaQE",
@@ -475,20 +490,6 @@
       ],
       "date": "2026-11-29T12:17:33Z",
       "url": "https://www.youtube.com/watch?v=tWjCM1v1FTc"
-    },
-    {
-      "id": "eYjoqXefO2I",
-      "title": "ניצל ברגע האחרון: ניסה להספיק לרכבת שלו וכמעט נדרס ע\"י רכבת אחרת",
-      "source": "ynet",
-      "publisher": "ynet",
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
-      "localVerified": false,
-      "category": "accidents",
-      "tags": [
-        "accidents"
-      ],
-      "date": "2026-11-28T17:55:11Z",
-      "url": "https://www.youtube.com/watch?v=eYjoqXefO2I"
     }
   ]
 }
