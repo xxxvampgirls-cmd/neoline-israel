@@ -1,13 +1,13 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-29T04:50:13Z",
+  "updated": "2026-12-29T13:53:01Z",
   "status": "ok",
   "sourceTimeMeaning": "Telegram post timestamp; may differ from original external video upload",
   "sources": {
     "Atanpolice": 0,
     "israelpoliceforce": 0,
-    "uh1221": 1,
+    "uh1221": 0,
     "NEWSruIsrael": 0,
     "alexavni": 0
   },
