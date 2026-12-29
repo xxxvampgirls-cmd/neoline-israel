@@ -1,9 +1,9 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-28T22:53:37Z",
-  "status": "ok",
-  "sourceCount": 10,
+  "updated": "2026-12-29T04:50:12Z",
+  "status": "sources_unavailable",
+  "sourceCount": 0,
   "searchUpdated": "2026-12-28T22:53:37Z",
   "sources": [
     {
@@ -36,15 +36,16 @@
     {
       "id": "w9ZTA-OHtRo",
       "title": "המהפכה הסינית: הרכבים שמציפים את הכבישים - ומובילים במכירות",
-      "date": "2026-12-28T15:11:37Z",
       "source": "news13",
       "publisher": "חדשות 13",
+      "channelId": "UCvQmPpU20hw1Trss_CVwaew",
+      "localVerified": false,
       "category": "reports",
-      "url": "https://www.youtube.com/watch?v=w9ZTA-OHtRo",
       "tags": [
         "reports"
       ],
-      "channelId": "UCvQmPpU20hw1Trss_CVwaew"
+      "date": "2026-12-28T15:11:37Z",
+      "url": "https://www.youtube.com/watch?v=w9ZTA-OHtRo"
     },
     {
       "id": "B0UThLiNcuM",
@@ -329,15 +330,16 @@
     {
       "id": "BHTuVghdh94",
       "title": "שוטר תפס משטובה עם נהג ללא רישיון",
-      "date": "2026-12-15T11:03:16Z",
       "source": "police",
       "publisher": "משטרת ישראל",
+      "channelId": "UCrwyHUb4iIrpknhP6MTvnww",
+      "localVerified": false,
       "category": "police",
-      "url": "https://www.youtube.com/watch?v=BHTuVghdh94",
       "tags": [
         "police"
       ],
-      "channelId": "UCrwyHUb4iIrpknhP6MTvnww"
+      "date": "2026-12-15T11:03:16Z",
+      "url": "https://www.youtube.com/watch?v=BHTuVghdh94"
     },
     {
       "id": "sYwf_zC8Wzo",
@@ -356,15 +358,16 @@
     {
       "id": "zERGUzZZqWo",
       "title": "אכיפה נגד רוכבי קורקינטים חשמליים בחולון",
-      "date": "2026-12-13T13:00:31Z",
       "source": "police",
       "publisher": "משטרת ישראל",
+      "channelId": "UCrwyHUb4iIrpknhP6MTvnww",
+      "localVerified": false,
       "category": "police",
-      "url": "https://www.youtube.com/watch?v=zERGUzZZqWo",
       "tags": [
         "police"
       ],
-      "channelId": "UCrwyHUb4iIrpknhP6MTvnww"
+      "date": "2026-12-13T13:00:31Z",
+      "url": "https://www.youtube.com/watch?v=zERGUzZZqWo"
     },
     {
       "id": "1UenpZ_fuJw",
@@ -440,28 +443,30 @@
     {
       "id": "ItNuJJEB3Vs",
       "title": "חצה רמזורים אדומים, נסע נגד התנועה ונתפס",
-      "date": "2026-12-01T10:45:04Z",
       "source": "police",
       "publisher": "משטרת ישראל",
+      "channelId": "UCrwyHUb4iIrpknhP6MTvnww",
+      "localVerified": false,
       "category": "police",
-      "url": "https://www.youtube.com/watch?v=ItNuJJEB3Vs",
       "tags": [
         "police"
       ],
-      "channelId": "UCrwyHUb4iIrpknhP6MTvnww"
+      "date": "2026-12-01T10:45:04Z",
+      "url": "https://www.youtube.com/watch?v=ItNuJJEB3Vs"
     },
     {
       "id": "c7QBW8BMnCs",
       "title": "רחפן מתעד עבירות בכביש 31",
-      "date": "2026-11-30T13:37:21Z",
       "source": "police",
       "publisher": "משטרת ישראל",
+      "channelId": "UCrwyHUb4iIrpknhP6MTvnww",
+      "localVerified": false,
       "category": "police",
-      "url": "https://www.youtube.com/watch?v=c7QBW8BMnCs",
       "tags": [
         "police"
       ],
-      "channelId": "UCrwyHUb4iIrpknhP6MTvnww"
+      "date": "2026-11-30T13:37:21Z",
+      "url": "https://www.youtube.com/watch?v=c7QBW8BMnCs"
     },
     {
       "id": "KnoT4VaI_QE",
