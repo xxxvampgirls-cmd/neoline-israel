@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-29T13:52:48Z",
+  "updated": "2026-12-29T21:27:54Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-29T13:52:48Z",
@@ -34,17 +34,44 @@
   ],
   "items": [
     {
-      "id": "w9ZTA-OHtRo",
-      "title": "המהפכה הסינית: הרכבים שמציפים את הכבישים - ומובילים במכירות",
-      "date": "2026-12-28T15:11:37Z",
-      "source": "news13",
-      "publisher": "חדשות 13",
+      "id": "n3x5NPB4-4s",
+      "title": "הפקק עמד, נהג המשאית המשיך ב-50 קמ\"ש - ונאשם בגרימת מותן של 3 נשים",
+      "date": "2026-12-29T15:43:16Z",
+      "source": "ynet",
+      "publisher": "ynet",
       "category": "reports",
-      "url": "https://www.youtube.com/watch?v=w9ZTA-OHtRo",
+      "url": "https://www.youtube.com/watch?v=n3x5NPB4-4s",
       "tags": [
         "reports"
       ],
-      "channelId": "UCvQmPpU20hw1Trss_CVwaew"
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
+    {
+      "id": "WL3F2KffcHU",
+      "title": "אכיפה בלתי מתפשרת בכבישים",
+      "date": "2026-12-29T15:17:11Z",
+      "source": "police",
+      "publisher": "משטרת ישראל",
+      "category": "police",
+      "url": "https://www.youtube.com/watch?v=WL3F2KffcHU",
+      "tags": [
+        "police"
+      ],
+      "channelId": "UCrwyHUb4iIrpknhP6MTvnww"
+    },
+    {
+      "id": "w9ZTA-OHtRo",
+      "title": "המהפכה הסינית: הרכבים שמציפים את הכבישים - ומובילים במכירות",
+      "source": "news13",
+      "publisher": "חדשות 13",
+      "channelId": "UCvQmPpU20hw1Trss_CVwaew",
+      "localVerified": false,
+      "category": "reports",
+      "tags": [
+        "reports"
+      ],
+      "date": "2026-12-28T15:11:37Z",
+      "url": "https://www.youtube.com/watch?v=w9ZTA-OHtRo"
     },
     {
       "id": "B0UThLiNcuM",
