@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-30T17:54:43Z",
+  "updated": "2026-12-30T23:55:08Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2026-12-30T17:54:43Z",
@@ -36,15 +36,16 @@
     {
       "id": "n3x5NPB4-4s",
       "title": "הפקק עמד, נהג המשאית המשיך ב-50 קמ\"ש - ונאשם בגרימת מותן של 3 נשים",
-      "date": "2026-12-29T15:43:16Z",
       "source": "ynet",
       "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "reports",
-      "url": "https://www.youtube.com/watch?v=n3x5NPB4-4s",
       "tags": [
         "reports"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-12-29T15:43:16Z",
+      "url": "https://www.youtube.com/watch?v=n3x5NPB4-4s"
     },
     {
       "id": "WL3F2KffcHU",
