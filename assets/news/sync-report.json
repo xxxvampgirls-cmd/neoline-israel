@@ -1,5 +1,5 @@
 {
-  "attempted": "2026-12-30T09:51:40.888515Z",
+  "attempted": "2026-12-30T16:35:55.311678Z",
   "feeds": {
     "Walla · Авто": 30,
     "Walla · Безопасность": 30,
@@ -26,16 +26,16 @@
   "telegram": {
     "Дорожная полиция Израиля · Telegram": 0,
     "Полиция Израиля · Telegram": 0,
-    "Ихуд Ацала · Telegram": 97,
-    "Алексей Железнов · Telegram": 2,
-    "NEWSru.co.il · Telegram": 4,
+    "Ихуд Ацала · Telegram": 93,
+    "Алексей Железнов · Telegram": 3,
+    "NEWSru.co.il · Telegram": 7,
     "Минтранс Израиля · Telegram": 4,
     "Calcalist · Telegram": 3,
-    "Маген Давид Адом · ДТП · Telegram": 69
+    "Маген Давид Адом · ДТП · Telegram": 66
   },
   "facebook": {},
   "facebookState": "not_configured",
-  "new": 87,
+  "new": 90,
   "retained": 300,
   "discardedGoogleLinks": 0,
   "errors": {
@@ -51,20 +51,20 @@
   "lawsStories": 1,
   "sourceCount": 15,
   "sources": {
-    "Haaretz": 1,
-    "News08": 44,
-    "Ихуд Ацала · Telegram": 65,
-    "Ynet": 17,
-    "Маген Давид Адом · ДТП · Telegram": 35,
+    "Маген Давид Адом · ДТП · Telegram": 36,
     "Maariv": 65,
-    "NEWSru.co.il · Telegram": 27,
-    "Mako · Израиль": 4,
-    "Walla": 6,
+    "Ихуд Ацала · Telegram": 65,
+    "NEWSru.co.il · Telegram": 28,
+    "Mako · Израиль": 5,
+    "Walla": 7,
+    "TheCar · Автоновости": 2,
+    "News08": 42,
+    "Haaretz": 1,
+    "Ynet": 15,
     "Arutz Sheva · Israel National News": 16,
     "The Jerusalem Post": 2,
-    "Srugim": 9,
+    "Srugim": 8,
     "Autonews Israel": 7,
-    "Алексей Железнов · Telegram": 1,
-    "TheCar · Автоновости": 1
+    "Алексей Железнов · Telegram": 1
   }
 }
