@@ -1,5 +1,5 @@
 {
-  "attempted": "2026-12-30T01:20:32.322552Z",
+  "attempted": "2026-12-30T02:39:28.191231Z",
   "feeds": {
     "Walla · Авто": 30,
     "Walla · Безопасность": 30,
@@ -36,7 +36,7 @@
   },
   "facebook": {},
   "facebookState": "not_configured",
-  "new": 89,
+  "new": 86,
   "retained": 300,
   "discardedGoogleLinks": 0,
   "errors": {
@@ -51,19 +51,19 @@
   "lawsStories": 1,
   "sourceCount": 14,
   "sources": {
+    "Ихуд Ацала · Telegram": 65,
+    "Mako · Израиль": 4,
     "Ynet": 16,
     "Walla": 7,
     "Arutz Sheva · Israel National News": 17,
-    "Ихуд Ацала · Telegram": 65,
     "The Jerusalem Post": 2,
     "NEWSru.co.il · Telegram": 26,
     "Maariv": 65,
-    "Маген Давид Адом · ДТП · Telegram": 35,
+    "Маген Давид Адом · ДТП · Telegram": 34,
     "Srugim": 9,
     "News08": 45,
     "Autonews Israel": 8,
     "Алексей Железнов · Telegram": 1,
-    "Mako · Израиль": 3,
     "TheCar · Автоновости": 1
   }
 }
