@@ -2,8 +2,70 @@
   "version": 1,
   "retentionDays": 30,
   "lawsRetentionMonths": 6,
-  "updated": "2026-12-30T08:40:19.903581Z",
+  "updated": "2026-12-30T09:51:40.888515Z",
   "items": [
+    {
+      "id": "a285302340180bad05cc",
+      "titleOriginal": "Flydubai co-pilot faces terror charges over plot to crash plane into Israeli airport",
+      "sourceLanguage": "en",
+      "date": "2026-12-30T09:24:30Z",
+      "url": "https://www.haaretz.com/israel-news/israel-security/2026-12-30/ty-article/flydubai-co-pilot-faces-terror-charges-over-plot-to-crash-plane-into-ben-gurion/000001a2-c63b-da8c-a9e3-deff26840000",
+      "publisher": "Haaretz",
+      "category": "accidents",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "טייס המשנה ב-Flydubai עומד בפני האשמות טרור על תכנון התרסקות מטוס בשדה התעופה הישראלי",
+          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
+        },
+        "ru": {
+          "title": "Второму пилоту Flydubai предъявлены обвинения в терроризме за заговор с целью разбить самолет в израильском аэропорту",
+          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
+        },
+        "en": {
+          "title": "Flydubai co-pilot faces terror charges over plot to crash plane into Israeli airport",
+          "summary": "A reported road incident in Israel. Details and updates are in the original report."
+        },
+        "ar": {
+          "title": "يواجه مساعد طيار فلاي دبي اتهامات إرهابية بسبب التخطيط لسقوط طائرة في مطار إسرائيلي",
+          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
+        }
+      },
+      "title": "Второму пилоту Flydubai предъявлены обвинения в терроризме за заговор с целью разбить самолет в израильском аэропорту",
+      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
+      "translated": true
+    },
+    {
+      "id": "8947d6382b224cb6fab5",
+      "titleOriginal": "נתיבות ועוטף עזה: מתנדבי הכבאות תרגלו חילוץ לכודים וכיבוי כלי רכב בוערים",
+      "sourceLanguage": "he",
+      "date": "2026-12-30T09:19:58Z",
+      "url": "https://www.news08.net/netivot-gaza-envelope-fire-rescue-drill/",
+      "publisher": "News08",
+      "category": "cars",
+      "official": false,
+      "translations": {
+        "he": {
+          "title": "נתיבות ועוטף עזה: מתנדבי הכבאות תרגלו חילוץ לכודים וכיבוי כלי רכב בוערים",
+          "summary": "כתבה על מכוניות או שוק הרכב בישראל. פרטים באתר המקור."
+        },
+        "ru": {
+          "title": "Нативот и сектор Газа: волонтеры-пожарные отработали спасение застрявших людей и тушение горящих транспортных средств",
+          "summary": "Материал об автомобиле или автомобильном рынке Израиля. Подробности — на сайте издания."
+        },
+        "en": {
+          "title": "Nativot and Gaza Strip: Firefighter volunteers practiced rescuing trapped people and extinguishing burning vehicles",
+          "summary": "An update about vehicles or Israel's car market. Details are available at the source."
+        },
+        "ar": {
+          "title": "نتيفوت وقطاع غزة: متطوعو الإطفاء يتدربون على إنقاذ المحاصرين وإطفاء المركبات المحترقة",
+          "summary": "تحديث عن السيارات أو سوق المركبات في إسرائيل. التفاصيل في المصدر."
+        }
+      },
+      "title": "Нативот и сектор Газа: волонтеры-пожарные отработали спасение застрявших людей и тушение горящих транспортных средств",
+      "summary": "Материал об автомобиле или автомобильном рынке Израиля. Подробности — на сайте издания.",
+      "translated": true
+    },
     {
       "id": "7f8f1a9aacf79b358559",
       "titleOriginal": ": \"מדובר בתאונה עם מעורבות ורוכב קורקינט חשמלי. הענקנו סיוע רפואי בזירה לרוכב הקורקינט שלאחר מכן פונה לבית החולים סורוקה. מצבו בשלב זה מוגדר בינוני\".",
@@ -9239,68 +9301,6 @@
         }
       },
       "title": "Смертельная авария в Негеве: на 60-м шоссе погибла женщина-мотоциклистка",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
-      "id": "21d245f34e7a26c39fea",
-      "titleOriginal": "אשדוד: רוכב קורקינט נפצע בתאונה בשדרות הרב לוין",
-      "sourceLanguage": "he",
-      "date": "2026-12-24T06:53:39Z",
-      "url": "https://www.news08.net/ashdod-scooter-crash-rav-levin/",
-      "publisher": "News08",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "אשדוד: רוכב קורקינט נפצע בתאונה בשדרות הרב לוין",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "Ашдод: В результате аварии на бульваре Раввина Левина пострадал водитель скутера",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "Ashdod: A scooter rider was injured in an accident on Rabbi Levin Boulevard",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "أشدود: أصيب راكب دراجة نارية في حادث سير في شارع الحاخام ليفين",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "Ашдод: В результате аварии на бульваре Раввина Левина пострадал водитель скутера",
-      "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
-      "translated": true
-    },
-    {
-      "id": "9c71370c6772629fbdaa",
-      "titleOriginal": "רוכבת אופנוע נהרגה בתאונה בכביש 60 סמוך לעומר",
-      "sourceLanguage": "he",
-      "date": "2026-12-23T22:27:17Z",
-      "url": "https://www.inn.co.il/flashes/1147532",
-      "publisher": "Arutz Sheva · Israel National News",
-      "category": "accidents",
-      "official": false,
-      "translations": {
-        "he": {
-          "title": "רוכבת אופנוע נהרגה בתאונה בכביש 60 סמוך לעומר",
-          "summary": "דיווח על תאונת דרכים בישראל. פרטים ועדכונים בכתבת המקור."
-        },
-        "ru": {
-          "title": "Женщина-мотоциклистка погибла в результате аварии на трассе 60 недалеко от Омара.",
-          "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника."
-        },
-        "en": {
-          "title": "A female motorcyclist was killed in an accident on Route 60 near Omar",
-          "summary": "A reported road incident in Israel. Details and updates are in the original report."
-        },
-        "ar": {
-          "title": "لقيت سائقة دراجة نارية مصرعها في حادث سير على شارع رقم 60 بالقرب من عمر",
-          "summary": "تقرير عن حادث مروري في إسرائيل. التفاصيل والتحديثات في المصدر."
-        }
-      },
-      "title": "Женщина-мотоциклистка погибла в результате аварии на трассе 60 недалеко от Омара.",
       "summary": "Дорожное происшествие в Израиле. Обстоятельства и актуальные сведения — в материале источника.",
       "translated": true
     }
