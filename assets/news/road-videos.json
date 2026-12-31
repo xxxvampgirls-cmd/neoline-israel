@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2026-12-31T15:38:30Z",
+  "updated": "2026-12-31T22:04:58Z",
   "status": "ok",
   "sourceCount": 10,
-  "searchUpdated": "2026-12-31T07:08:04Z",
+  "searchUpdated": "2026-12-31T22:04:58Z",
   "sources": [
     {
       "id": "news13",
@@ -33,6 +33,19 @@
     }
   ],
   "items": [
+    {
+      "id": "bEMTkq_VHDM",
+      "title": "בעקבות פירוק מאחז: פורעים השחיתו רכבי פלסטינים וחסמו כביש בשומרון",
+      "date": "2026-12-31T17:24:06Z",
+      "source": "ynet",
+      "publisher": "ynet",
+      "category": "reports",
+      "url": "https://www.youtube.com/watch?v=bEMTkq_VHDM",
+      "tags": [
+        "reports"
+      ],
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+    },
     {
       "id": "n3x5NPB4-4s",
       "title": "הפקק עמד, נהג המשאית המשיך ב-50 קמ\"ש - ונאשם בגרימת מותן של 3 נשים",
