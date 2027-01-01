@@ -1,19 +1,35 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2027-01-01T03:05:23Z",
+  "updated": "2027-01-01T11:43:27Z",
   "status": "ok",
   "sourceTimeMeaning": "Telegram post timestamp; may differ from original external video upload",
   "sources": {
     "Atanpolice": 0,
     "israelpoliceforce": 0,
-    "uh1221": 0,
+    "uh1221": 1,
     "NEWSruIsrael": 0,
     "alexavni": 0
   },
   "errors": {},
-  "new": 0,
+  "new": 1,
   "items": [
+    {
+      "id": "d0896f6ea0b1c526a56d",
+      "title": "רוכב אופנוע נפצע קשה בתאונה בכביש 6 דוברות איחוד הצלה - מחוז דרום: צוותי הרפואה של איחוד הצלה העניקו סיוע רפואי לרוכב אופנוע (בן 33) שנפצע קשה בתאונה בכביש 6 סמוך למחלף קרית גת. ד\"ר מוחמד",
+      "publisher": "Ихуд Ацала",
+      "platform": "telegram",
+      "url": "https://t.me/uh1221/28582",
+      "sourcePost": "https://t.me/uh1221/28582",
+      "sourceChannel": "uh1221",
+      "date": "2027-01-01T09:14:04Z",
+      "dateKind": "source_post",
+      "category": "accidents",
+      "tags": [
+        "accidents"
+      ],
+      "localVerified": true
+    },
     {
       "id": "17489a763fcc0462f1eb",
       "title": "צוותי הרפואה של איחוד הצלה הוזעקו לכביש 5 סמוך לצומת כפר קסאם עקב דיווח על רכב שעולה באש.",

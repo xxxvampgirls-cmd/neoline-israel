@@ -1,10 +1,10 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2027-01-01T03:05:16Z",
+  "updated": "2027-01-01T11:43:18Z",
   "status": "ok",
-  "sourceCount": 8,
-  "searchUpdated": "2026-12-31T22:04:58Z",
+  "sourceCount": 10,
+  "searchUpdated": "2027-01-01T11:43:18Z",
   "sources": [
     {
       "id": "news13",
@@ -36,16 +36,15 @@
     {
       "id": "bEMTkq_VHDM",
       "title": "בעקבות פירוק מאחז: פורעים השחיתו רכבי פלסטינים וחסמו כביש בשומרון",
+      "date": "2026-12-31T17:24:06Z",
       "source": "ynet",
       "publisher": "ynet",
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
-      "localVerified": false,
       "category": "reports",
+      "url": "https://www.youtube.com/watch?v=bEMTkq_VHDM",
       "tags": [
         "reports"
       ],
-      "date": "2026-12-31T17:24:06Z",
-      "url": "https://www.youtube.com/watch?v=bEMTkq_VHDM"
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
     },
     {
       "id": "n3x5NPB4-4s",
@@ -464,20 +463,6 @@
       ],
       "date": "2026-12-03T18:51:40Z",
       "url": "https://www.youtube.com/watch?v=TDQjAPCTyzs"
-    },
-    {
-      "id": "UzcuEz1cqIg",
-      "title": "תאונה חריגה בנצרת: נהגת התנגשה ביותר מעשר מכוניות ונפצעה בינוני",
-      "source": "ynet",
-      "publisher": "ynet",
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
-      "localVerified": false,
-      "category": "accidents",
-      "tags": [
-        "accidents"
-      ],
-      "date": "2026-12-02T10:30:53Z",
-      "url": "https://www.youtube.com/watch?v=UzcuEz1cqIg"
     }
   ]
 }
