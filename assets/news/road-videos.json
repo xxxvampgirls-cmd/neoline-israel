@@ -1,7 +1,7 @@
 {
   "version": 1,
   "retentionDays": 30,
-  "updated": "2027-01-02T01:29:22Z",
+  "updated": "2027-01-02T08:24:11Z",
   "status": "ok",
   "sourceCount": 10,
   "searchUpdated": "2027-01-02T01:29:22Z",
@@ -36,15 +36,16 @@
     {
       "id": "bEMTkq_VHDM",
       "title": "בעקבות פירוק מאחז: פורעים השחיתו רכבי פלסטינים וחסמו כביש בשומרון",
-      "date": "2026-12-31T17:24:06Z",
       "source": "ynet",
       "publisher": "ynet",
+      "channelId": "UCpSSzrovhI4fA2PQNItecUA",
+      "localVerified": false,
       "category": "reports",
-      "url": "https://www.youtube.com/watch?v=bEMTkq_VHDM",
       "tags": [
         "reports"
       ],
-      "channelId": "UCpSSzrovhI4fA2PQNItecUA"
+      "date": "2026-12-31T17:24:06Z",
+      "url": "https://www.youtube.com/watch?v=bEMTkq_VHDM"
     },
     {
       "id": "n3x5NPB4-4s",
